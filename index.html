@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Scarcity &amp; Resource Optimization Calculators  Engineering, Finance, Construction &amp; Agri</title>
+<meta name="description" content="Free multi-currency engineering, financial, construction, and agricultural calculators designed to eliminate waste and optimize scarce resources worldwide.">
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--text:#0f172a;--muted:#475569;--border:#e2e8f0;--accent:#0f766e}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:0;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#fff;padding:48px 20px;text-align:center}
+.hero h1{font-size:32px;margin:0 0 12px;letter-spacing:-0.02em}
+.hero p{color:#cbd5e1;max-width:660px;margin:0 auto 24px;font-size:16px}
+.search-box{max-width:480px;margin:auto}
+.search-box input{width:100%;padding:13px 18px;border-radius:99px;border:none;font-size:15px;box-sizing:border-box;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.container{max-width:1020px;margin:32px auto;padding:0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.stat strong{display:block;font-size:24px;color:var(--text)}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:600}
+.hub{margin-bottom:34px}
+.hub-head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--border);padding-bottom:8px;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.hub-head h2{margin:0;font-size:20px}
+.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s,box-shadow .15s}
+.tool-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,23,42,.08);border-color:#94a3b8}
+.tool-card h3{margin:0 0 8px;font-size:16px;color:var(--text)}
+.tool-card p{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.tool-link{font-size:13px;font-weight:700;color:var(--accent)}
+footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:40px}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>Resource &amp; Scarcity Optimization Calculators</h1>
+<p>Free, multi-currency engineering, financial, construction, and agricultural calculators built to eliminate waste and maximize every unit of energy, capital, material, and yield.</p>
+<div class="search-box"><input type="text" id="filter" placeholder="Search 15 calculators (e.g. solar, debt, concrete, feed, tax)..." oninput="filterTools()"></div>
+</div>
+
+<div class="container">
+<div class="stats">
+<div class="stat"><strong>15</strong><span>Live Calculators</span></div>
+<div class="stat"><strong>5</strong><span>Specialized Hubs</span></div>
+<div class="stat"><strong>5+</strong><span>Global Currencies</span></div>
+<div class="stat"><strong>100%</strong><span>Free &amp; Instant</span></div>
+</div>
+
+<div class="hub" data-hub>
+<div class="hub-head"><h2>1. Solar &amp; Energy Scarcity Hub</h2><span class="badge" style="background:#0f766e">Energy &amp; Power</span></div>
+<div class="grid">
+<a class="tool-card" href="https://dprinz42p.github.io/solar-sizing-calculator/"><div><h3>Off-Grid Solar, Battery &amp; Inverter Sizer</h3><p>Calculate exact solar array kW, 400W panel count, LiFePO4 vs. lead-acid battery bank (kWh &amp; Ah), and inverter rating.</p></div><span class="tool-link">Open Calculator &rarr;</span></a>
+<a class="tool-card" href="https://dprinz42p.github.io/solar-sizing-calculator/appliance-wattage.html"><div><h3>Appliance Wattage &amp; Daily kWh Builder</h3><p>Sum household appliance wattages, compute monthly electricity bills in USD, GBP, EUR, AUD, or NGN, and export to solar.</p></div><span class="tool-link">Open Calculator &rarr;</span></a>
+<a class="tool-card" href="https://dprinz42p.github.io/solar-sizing-calculator/solar-payback.html"><div><h3>Solar System ROI &amp; Payback Calculator</h3><p>Measure payback period in years, first-year bill savings, and 15-year net profit against rising utility tariffs.</p></div><span class="tool-link">Open Calculator &rarr;</span></a>
+</div>
+</div>
+
+<div class="hub" data-hub>
+<div class="hub-head"><h2>2. Capital &amp; Debt Scarcity Hub</h2><span class="badge" style="background:#1d4ed8">Finance &amp; Runway</span></div>
+<div class="grid">
+<a class="tool-card" href="https://dprinz42p.github.io/capital-debt-optimizer/"><div><h3>Debt Avalanche vs. Snowball Optimizer</h3><p>Compare highest-APR vs. smallest-balance payoff schedules to calculate your debt-free date and interest saved.</p></div><span class="tool-link">Open Calculator &rarr;</span></a>
+<a class="tool-card" href="https://dprinz42p.github.io/capital-debt-optimizer/startup-runway.html"><div><h3>Startup Cash Runway &amp; Burn Rate</h3><p>Calculate net monthly burn rate, exact zero-cash date, and extra survival months gained from expense cuts.</p></div><span class="tool-link">Open Calculator &rarr;</span></a>
+<a class="tool-card" href="https://dprinz42p.github.io/capital-debt-optimizer/inflation-calculator.html"><div><h3>Inflation Purchasing Power Eroder</h3><p>Measure real future buying power of idle cash savings and the target balance required to preserve value.</p></div><span class="tool-link">Open Calculator &rarr;</span></a>
+</div>
+</div>
+
+<div class="hub" data-hub>
+<div class="hub-head"><h2>3. Construction &amp; Material Scarcity Hub</h2><span class="badge" style="background:#b45309">Building &amp; Property</span></div>
+<div class="grid">
+<a class="tool-card" href="https://dprinz42p.github.io/construction-material-estimator/"><div><h3>Concrete Slab, Block &amp; Mortar Estimator</h3><p>Calculate 1:2:4 concrete volume, 50kg cement bags, sand, granite, and masonry blocks in Metric or Imperial.</p></div><span class="tool-link">Open Calculator &rarr;</span></a>
+<a class="tool-card" href="https://dprinz42p.github.io/construction-material-estimator/roofing-lumber.html"><div><h3>Roofing Area, Pitch &amp; Sheet Calculator</h3><p>Apply roof pitch multipliers and overlap waste percentages to order exact roofing sheets or shingle bundles.</p></div><span class="tool-link">Open Calculator &rarr;</span></a>
+<a class="tool-card" href="https://dprinz42p.github.io/construction-material-estimator/rent-vs-buy.html"><div><h3>Rent vs. Buy Home Affordability Analyzer</h3><p>Model 10-year net housing wealth between renting and buying including mortgage P&amp;I and home equity growth.</p></div><span class="tool-link">Open Calculator &rarr;</span></a>
+</div>
+</div>
+
+<div class="hub" data-hub>
+<div class="hub-head"><h2>4. Agricultural &amp; Food Input Scarcity Hub</h2><span class="badge" style="background:#15803d">Agri &amp; Livestock</span></div>
+<div class="grid">
+<a class="tool-card" href="https://dprinz42p.github.io/farm-input-calculator/"><div><h3>Livestock &amp; Poultry Feed Formulator</h3><p>Use Pearson Square crude protein balancing to formulate broiler, layer, and fish rations at lowest batch cost.</p></div><span class="tool-link">Open Calculator &rarr;</span></a>
+<a class="tool-card" href="https://dprinz42p.github.io/farm-input-calculator/fertilizer-roi.html"><div><h3>Crop Fertilizer NPK &amp; Yield ROI</h3><p>Calculate exact 50kg fertilizer bags per hectare and net harvest profit return on fertilizer investment.</p></div><span class="tool-link">Open Calculator &rarr;</span></a>
+<a class="tool-card" href="https://dprinz42p.github.io/farm-input-calculator/irrigation-planner.html"><div><h3>Farm Irrigation Water &amp; Pump Sizer</h3><p>Compute daily gross water volume in liters and cubic meters across drip, sprinkler, and furrow systems.</p></div><span class="tool-link">Open Calculator &rarr;</span></a>
+</div>
+</div>
+
+<div class="hub" data-hub>
+<div class="hub-head"><h2>5. Regional Fintech &amp; SME Toolkit (Nigeria)</h2><span class="badge" style="background:#6d28d9">Fintech &amp; Tax</span></div>
+<div class="grid">
+<a class="tool-card" href="https://dprinz42p.github.io/nigeria-finance-calculators/"><div><h3>Nigerian Fintech, PAYE Tax &amp; SME Calculators</h3><p>Calculate Flutterwave payment fees, POS agent daily net profit, PAYE income tax, short-let ROI, and SME loans.</p></div><span class="tool-link">Open Toolkit &rarr;</span></a>
+</div>
+</div>
+</div>
+
+<footer>Built &amp; Maintained by Alugbara Prince &bull; All calculators run locally in your browser with zero data tracking.</footer>
+
+<script>
+function filterTools(){
+const q=document.getElementById('filter').value.toLowerCase();
+document.querySelectorAll('.tool-card').forEach(c=>{
+c.style.display=c.textContent.toLowerCase().includes(q)?'flex':'none';
+});
+document.querySelectorAll('[data-hub]').forEach(h=>{
+const vis=Array.from(h.querySelectorAll('.tool-card')).some(c=>c.style.display!=='none');
+h.style.display=vis?'block':'none';
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dprinz42p.github.io/sitemap.xml
