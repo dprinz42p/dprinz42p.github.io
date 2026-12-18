@@ -47,7 +47,7 @@ function sendBooking(){
   const dt = document.getElementById("cDate").value || "Flexible Date";
   const tm = document.getElementById("cTime").value || "12:00";
   const msg = "Hello Lekki Glow Spa, I want to book:%0A- Name: " + encodeURIComponent(name) + "%0A- Services: " + encodeURIComponent(items.join(", ")) + "%0A- Date/Time: " + encodeURIComponent(dt + " at " + tm) + "%0A- Total: NGN " + calc().toLocaleString();
-  window.open("https://wa.me" + msg, "_blank", "noopener");
+  window.open("https://wa.me/2348037482904?text=" + msg, "_blank", "noopener");
 }
 </script>
 </body>
