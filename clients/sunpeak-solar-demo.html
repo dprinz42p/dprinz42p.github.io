@@ -101,7 +101,7 @@ function calculateQuote() {
 
 function sendWhatsApp() {
   if (!latestSummary) calculateQuote();
-  window.open("https://wa.me" + latestSummary, "_blank", "noopener");
+  window.open("https://wa.me/2348037482904?text=" + latestSummary, "_blank", "noopener");
 }
 
 calculateQuote();
