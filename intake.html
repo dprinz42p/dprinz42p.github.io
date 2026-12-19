@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24/7 Async Client Project Intake | Nexus Ecosystem</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;max-width:760px;margin:28px auto;padding:16px}
+.hdr{background:#0f172a;color:#fff;padding:24px;border-radius:16px;margin-bottom:18px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;font-family:inherit}
+button{background:#16a34a;color:#fff;border:none;padding:13px 18px;border-radius:9px;font-weight:700;cursor:pointer;width:100%;font-size:15px;margin-top:14px}
+.pill{display:inline-block;background:#0d9488;color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <span class="pill">UNIFIED NEXUS ECOSYSTEM INTAKE &bull; NO PHONE CALLS NEEDED</span>
+  <h1 style="margin:10px 0 6px;font-size:23px">24/7 Self-Serve Project &amp; White-Label Intake</h1>
+  <p style="margin:0;color:#cbd5e1;font-size:14px">Works across all 10 Nexus AI Engines, 15 Resource Calculators, and 13 Everyday Apps. Submit your brief below?we review asynchronously and deliver within 24 hours.</p>
+</div>
+
+<div class="card">
+  <label>1. Which Nexus Solution Do You Need?</label>
+  <select id="pkg">
+    <option value="White-Label Business / Inventory / CRM App (NGN 25,000)">Business, Shop Inventory &amp; CRM App (?25,000 one-time)</option>
+    <option value="White-Label Booking / Spa / Clinic / Studio Portal (NGN 25,000)">Booking, Spa, Clinic, or Video Studio Portal (?25,000 one-time)</option>
+    <option value="White-Label WhatsApp Menu &amp; Storefront Cart (NGN 25,000)">WhatsApp Menu &amp; E-Commerce Storefront (?25,000 one-time)</option>
+    <option value="White-Label VAT Invoice, Quote or Proposal Generator (NGN 25,000)">VAT Invoice, Quote, or Proposal Generator (?25,000 one-time)</option>
+    <option value="White-Label Solar, Construction, Agri or Finance Calculator (NGN 25,000)">Custom Solar, Construction, Agri, or Finance Calculator (?25,000 one-time)</option>
+    <option value="White-Label Education CBT Exam or Lead Funnel App (NGN 25,000)">Education CBT Exam or Lead-Capture Funnel App (?25,000 one-time)</option>
+    <option value="Self-Serve 10-Engine AI Studio Pro License (NGN 2,500)">Self-Serve 10-Engine AI Studio Pro Access (?2,500)</option>
+    <option value="Custom Multi-App Ecosystem Build (Custom Quote)">Custom Multi-App Ecosystem Build (Request Quote)</option>
+  </select>
+
+  <label>2. Tool / Page That Inspired Your Request (Auto-Detected)</label>
+  <input id="refTool" placeholder="e.g., Off-Grid Solar Sizer / Shop Profit Register">
+
+  <label>3. Your Business or Organization Name</label>
+  <input id="bName" placeholder="e.g., SunPeak Energy Ltd / Lekki Glow Studio">
+
+  <label>4. Your WhatsApp Number (for receiving your live link &amp; written updates)</label>
+  <input id="cWa" placeholder="e.g., 0801 234 5678">
+
+  <label>5. Brand Color, Currency &amp; Key Items/Packages to Include</label>
+  <textarea id="details" rows="3" placeholder="Share your preferred colors, currency (NGN/USD/GBP), and main products, services, or formulas..."></textarea>
+
+  <label>6. Target Delivery Speed</label>
+  <select id="timeline">
+    <option value="Express 24-Hour Async Delivery">Express 24-Hour Async Delivery</option>
+    <option value="Within 2-3 Days">Within 2?3 Days</option>
+    <option value="Flexible / Exploring">Flexible / Exploring</option>
+  </select>
+
+  <button onclick="sendBrief()">Submit Brief to Nexus Async Queue &rarr;</button>
+  <p style="font-size:12px;color:#64748b;text-align:center;margin-top:10px">Zero phone calls required. You will receive written confirmation, payment instructions, and your live preview link in chat.</p>
+</div>
+
+<p style="text-align:center;font-size:12px;color:#64748b"><a href="index.html" style="color:#0d9488;font-weight:700">&larr; Back to Nexus Ecosystem Home</a></p>
+
+<script>
+const svc = new URLSearchParams(window.location.search).get("service");
+if (svc) document.getElementById("refTool").value = svc;
+
+function sendBrief(){
+  const pkg = document.getElementById("pkg").value;
+  const refTool = document.getElementById("refTool").value.trim() || "General Ecosystem";
+  const bName = document.getElementById("bName").value.trim() || "Not specified";
+  const cWa = document.getElementById("cWa").value.trim() || "Current chat";
+  const details = document.getElementById("details").value.trim() || "Standard setup";
+  const timeline = document.getElementById("timeline").value;
+  const msg = `NEXUS ECOSYSTEM ASYNC BRIEF:%0A- Solution: ${pkg}%0A- Reference Tool: ${refTool}%0A- Business Name: ${bName}%0A- Client WhatsApp: ${cWa}%0A- Timeline: ${timeline}%0A- Scope & Branding: ${details}`;
+  window.open("https://wa.me/2348037482904?text=" + encodeURIComponent(msg), "_blank", "noopener");
+}
+</script>
+</body>
+</html>
