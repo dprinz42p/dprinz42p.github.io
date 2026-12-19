@@ -159,7 +159,12 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
 
 <section style="max-width:1100px;margin:28px auto;padding:0 16px">
   <div style="text-align:center;margin-bottom:16px">
-    <span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0d9488">Nexus Everyday Apps Hub &bull; Free &amp; Zero-Login</span>
+    <span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0d9488"><div id="nx-resume" style="display:none;max-width:1100px;margin:14px auto 0;padding:10px 16px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;font-size:13px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+  <div><strong style="color:#0f766e">Welcome back &bull; Jump back in:</strong> <span id="nx-resume-links"></span></div>
+  <button onclick="localStorage.removeItem('nx_recent');document.getElementById('nx-resume').style.display='none'" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:12px">Clear</button>
+</div>
+
+Nexus Everyday Apps Hub &bull; Free &amp; Zero-Login</span>
     <h2 style="margin:6px 0;font-size:24px">Interactive Tools Built For Everyday Return Use</h2>
     <p style="color:#64748b;max-width:680px;margin:0 auto;font-size:14px">Beyond calculators: persistent browser apps across Finance, Productivity, Business, and Learning with zero sign-up required.</p>
   </div>
@@ -277,6 +282,29 @@ function filterTools() {
   document.getElementById('emptyState').style.display = totalVisible === 0 ? 'block' : 'none';
 }
 </script>
+
+<script>
+(function(){
+  const KEY = "nx_recent";
+  document.querySelectorAll('a[href^="apps/"], a[href^="clients/"]').forEach(a => {
+    a.addEventListener("click", () => {
+      const card = a.closest("div");
+      const title = card && card.querySelector("h3") ? card.querySelector("h3").textContent.trim() : a.textContent.trim();
+      let list = JSON.parse(localStorage.getItem(KEY) || "[]").filter(x => x.href !== a.getAttribute("href"));
+      list.unshift({ title, href: a.getAttribute("href") });
+      localStorage.setItem(KEY, JSON.stringify(list.slice(0, 3)));
+    });
+  });
+  const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+  if (saved.length) {
+    const bar = document.getElementById("nx-resume");
+    const box = document.getElementById("nx-resume-links");
+    box.innerHTML = saved.map(s => `<a href="${s.href}" style="margin-left:10px;color:#0f172a;font-weight:700;text-decoration:underline">${s.title}</a>`).join("");
+    bar.style.display = "flex";
+  }
+})();
+</script>
+
 </body>
 </html>
 
