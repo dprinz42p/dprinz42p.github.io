@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1-to-5 Content Atomizer &amp; Social Hook Studio | Nexus Creative</title>
+<style>body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;max-width:840px;margin:24px auto;padding:16px}.hdr{background:#311042;color:#fff;padding:22px;border-radius:14px;margin-bottom:16px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin-bottom:14px}input,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;margin:6px 0 12px}button{background:#9333ea;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer}pre{white-space:pre-wrap;background:#faf5ff;padding:12px;border-radius:8px;border:1px solid #e9d5ff;font-family:inherit;font-size:13px}</style>
+</head><body>
+<div class="hdr"><span style="font-size:11px;color:#e9d5ff;font-weight:700">NEXUS CREATIVITY &amp; CONTENT CREATION</span><h1 style="margin:4px 0;font-size:22px">1-to-5 Content Atomizer &amp; Social Hook Studio</h1><p style="margin:4px 0 0;color:#f3e8ff;font-size:13px">Turn one core insight into ready-to-edit formats for LinkedIn, X/Twitter, WhatsApp Status, and Short Video.</p></div>
+<div class="card"><input id="topic" placeholder="Core Topic (e.g., Why Nigerian SMEs lose profit without daily stock tracking)"><input id="aud" placeholder="Target Audience (e.g., Shop owners & entrepreneurs)"><button onclick="atomize()">Generate 5 Content Angles</button></div>
+<div id="out"></div>
+<p style="text-align:center;font-size:12px;color:#64748b"><a href="../index.html" style="color:#9333ea;font-weight:700">&larr; Back to Nexus Labs</a> &bull; Need AI beats &amp; lyrics? <a href="https://nexus-gemini-compiler-1.onrender.com/" style="color:#9333ea;font-weight:700">Open AI Music Studio &rarr;</a></p>
+<script>function atomize(){const t=document.getElementById("topic").value.trim()||"Smart Resource Optimization",a=document.getElementById("aud").value.trim()||"Professionals";const blocks=[["1. LinkedIn Authority Post",`Most ${a} overlook ${t}.
+
+Here are 3 practical shifts that change the outcome immediately:
+1. Measure daily inputs before spending.
+2. Replace guesswork with simple repeatable systems.
+3. Track net results every week.
+
+Which of these are you applying right now?`],["2. X / Twitter Thread Opener",`Hot take for ${a}:
+
+If you want better results with ${t}, stop adding complexity.
+
+Here is the exact 3-step breakdown (thread):`],["3. 30-Second Reels / TikTok Script",`[HOOK 0-3s]: Stop making this costly mistake with ${t}.
+[VALUE 3-22s]: Here is what top ${a} do instead...
+[CTA 22-30s]: Save this and try it today.`],["4. WhatsApp Broadcast / Status Copy",`Quick tip for ${a} today:
+
+Mastering ${t} saves time and protects your cash flow. Reply "GUIDE" if you want our free checklist.`]];document.getElementById("out").innerHTML=blocks.map(b=>`<div class="card"><strong>${b[0]}</strong><pre>${b[1]}</pre></div>`).join("");}atomize();</script></body></html>
