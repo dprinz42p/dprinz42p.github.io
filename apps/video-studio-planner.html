@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video &amp; Skit Production Studio Rate-Card, Call Sheet &amp; Deposit Planner | Nexus Creative</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;max-width:880px;margin:24px auto;padding:16px}
+.hdr{background:linear-gradient(135deg,#1e1b4b,#581c87);color:#fff;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;padding:14px;border-radius:12px;border:1px solid #e2e8f0}
+.kpi span{font-size:11px;color:#64748b;text-transform:uppercase;font-weight:700}
+.kpi strong{display:block;font-size:20px;margin-top:4px}
+.pkg{display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid #e2e8f0;border-radius:9px;margin:7px 0;cursor:pointer}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+input,select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;margin:5px 0 10px}
+button{background:#7e22ce;color:#fff;border:none;padding:10px 15px;border-radius:8px;font-weight:700;cursor:pointer}
+.shoot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px;border:1px solid #e2e8f0;border-radius:9px;margin:8px 0}
+@media print{.no-print{display:none}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+    <div>
+      <span style="font-size:11px;color:#e9d5ff;font-weight:800;letter-spacing:.06em">NEXUS CREATIVITY &amp; PRODUCTION ECOSYSTEM</span>
+      <h1 style="margin:4px 0;font-size:22px">Video, Movie &amp; Skit Production Studio Planner</h1>
+    </div>
+    <select id="cur" onchange="calc()" style="width:auto;background:#3b0764;color:#fff;border-color:#6b21a8">
+      <option value="?">NGN (?)</option>
+      <option value="$">USD ($)</option>
+      <option value="?">GBP (?)</option>
+      <option value="?">EUR (?)</option>
+    </select>
+  </div>
+  <p style="margin:6px 0 0;color:#f3e8ff;font-size:13px">Price skit, music video, and film shoots, compute 50% booking deposits, print PDF call sheets, and manage your shoot schedule locally.</p>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><span>Total Shoot Quote</span><strong id="kTot">?0</strong></div>
+  <div class="kpi"><span>50% Booking Deposit</span><strong id="kDep" style="color:#7e22ce">?0</strong></div>
+  <div class="kpi"><span>Balance on Wrap</span><strong id="kBal" style="color:#059669">?0</strong></div>
+  <div class="kpi"><span>Saved Shoots</span><strong id="kCnt">0</strong></div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">1. Select Studio Packages &amp; Crew Add-Ons</h3>
+  <div id="pkgs"></div>
+  <div class="no-print" style="display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin-top:10px">
+    <input id="cDesc" placeholder="Custom Gear / Location / Actor Fee" style="margin:0">
+    <input id="cRate" type="number" placeholder="Rate" style="margin:0">
+    <button onclick="addCustomPkg()">+ Add</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">2. Shoot Call Sheet &amp; Client Details</h3>
+  <div class="grid2">
+    <input id="projTitle" placeholder="Project / Skit Title (e.g., Lagos Weekend Comedy Skit)">
+    <input id="clientName" placeholder="Client / Creator Name">
+    <input id="shootDate" type="date">
+    <input id="callTime" type="time" value="09:00">
+    <input id="location" placeholder="Location (e.g., Lekki Phase 1 Soundstage)">
+    <input id="studioWa" value="2348037482904" placeholder="Studio WhatsApp Number">
+  </div>
+  <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+    <button onclick="saveShoot()">Save to Shoot Schedule</button>
+    <button onclick="window.print()" style="background:#334155">Print / Save PDF Call Sheet</button>
+    <button onclick="sendWa()" style="background:#16a34a">Send Booking on WhatsApp &rarr;</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">3. Upcoming Production Schedule (Saved on Device)</h3>
+  <div id="sched"></div>
+</div>
+
+<p class="no-print" style="text-align:center;font-size:12px;color:#64748b">
+  <a href="../index.html" style="color:#7e22ce;font-weight:700">&larr; Back to Nexus Labs</a> &bull;
+  Need custom Afrobeats background music? <a href="https://nexus-gemini-compiler-1.onrender.com/" style="color:#7e22ce;font-weight:700">Open AI Music Studio &rarr;</a> &bull;
+  Want this branded for your film/content studio? <a href="../contact.html?plan=whitelabel-25k" style="color:#7e22ce;font-weight:700">Order White-Label App (?25,000) &rarr;</a>
+</p>
+
+<script>
+const KEY = "nx_video_shoots_v1";
+const packages = [
+  { name: "Skit / Reels Studio Session (2 Hrs + Continuous Lighting)", rate: 45000, on: true },
+  { name: "Music Video / Commercial Shoot (Half-Day + 4K Cinema Camera)", rate: 180000, on: false },
+  { name: "Full-Day Movie / Soundstage Production + Crew", rate: 350000, on: false },
+  { name: "Podcast / YouTube Multi-Cam Setup (3 Angles + Lapel Mics)", rate: 75000, on: false },
+  { name: "Post-Production Editing, Sound Design & Color Grade", rate: 35000, on: true }
+];
+let shoots = JSON.parse(localStorage.getItem(KEY) || "[]");
+
+function renderPkgs(){
+  const el = document.getElementById("pkgs");
+  el.innerHTML = "";
+  packages.forEach((p, i) => {
+    el.innerHTML += `<label class="pkg"><span><input type="checkbox" style="width:auto;margin-right:8px" ${p.on?"checked":""} onchange="togPkg(${i})"><strong>${p.name}</strong></span><strong>${document.getElementById("cur").value}${p.rate.toLocaleString()}</strong></label>`;
+  });
+}
+function togPkg(i){ packages[i].on = !packages[i].on; calc(); }
+function addCustomPkg(){
+  const name = document.getElementById("cDesc").value.trim(), rate = Number(document.getElementById("cRate").value) || 0;
+  if(!name || rate <= 0) return;
+  packages.push({ name, rate, on: true });
+  document.getElementById("cDesc").value = ""; document.getElementById("cRate").value = "";
+  calc();
+}
+function calc(){
+  renderPkgs();
+  const cur = document.getElementById("cur").value;
+  const tot = packages.filter(p => p.on).reduce((s, p) => s + p.rate, 0);
+  const dep = Math.round(tot * 0.5);
+  document.getElementById("kTot").textContent = cur + tot.toLocaleString();
+  document.getElementById("kDep").textContent = cur + dep.toLocaleString();
+  document.getElementById("kBal").textContent = cur + (tot - dep).toLocaleString();
+  document.getElementById("kCnt").textContent = shoots.length;
+  return { cur, tot, dep };
+}
+function saveShoot(){
+  const { cur, tot, dep } = calc();
+  const title = document.getElementById("projTitle").value.trim() || "Untitled Shoot";
+  const client = document.getElementById("clientName").value.trim() || "Creator";
+  const dt = document.getElementById("shootDate").value || "TBD";
+  const tm = document.getElementById("callTime").value || "09:00";
+  const loc = document.getElementById("location").value.trim() || "Main Studio";
+  const items = packages.filter(p => p.on).map(p => p.name);
+  shoots.unshift({ title, client, dt, tm, loc, cur, tot, dep, items, paid: false });
+  localStorage.setItem(KEY, JSON.stringify(shoots));
+  renderShoots(); calc();
+}
+function togglePaid(i){ shoots[i].paid = !shoots[i].paid; localStorage.setItem(KEY, JSON.stringify(shoots)); renderShoots(); }
+function delShoot(i){ shoots.splice(i, 1); localStorage.setItem(KEY, JSON.stringify(shoots)); renderShoots(); calc(); }
+function renderShoots(){
+  const el = document.getElementById("sched");
+  el.innerHTML = shoots.length ? "" : "<div style='color:#64748b;font-size:13px'>No shoots scheduled yet. Configure packages above and click Save to Shoot Schedule.</div>";
+  shoots.forEach((s, i) => {
+    el.innerHTML += `<div class="shoot-row"><div><strong>${s.title}</strong> &bull; ${s.client}<div style="font-size:12px;color:#64748b">${s.dt} at ${s.tm} &bull; ${s.loc} &bull; Total: ${s.cur}${s.tot.toLocaleString()} (Deposit: ${s.cur}${s.dep.toLocaleString()})</div></div><div class="no-print" style="display:flex;gap:6px"><button onclick="togglePaid(${i})" style="background:${s.paid?"#16a34a":"#d97706"};font-size:11px;padding:6px 10px">${s.paid?"Deposit Paid":"Mark Deposit Paid"}</button><button onclick="delShoot(${i})" style="background:#e2e8f0;color:#334155;font-size:11px;padding:6px 9px">x</button></div></div>`;
+  });
+}
+function sendWa(){
+  const { cur, tot, dep } = calc();
+  const title = document.getElementById("projTitle").value.trim() || "Video / Skit Shoot";
+  const client = document.getElementById("clientName").value.trim() || "Creator";
+  const dt = document.getElementById("shootDate").value || "TBD";
+  const tm = document.getElementById("callTime").value || "09:00";
+  const items = packages.filter(p => p.on).map(p => p.name).join(", ") || "Studio Session";
+  const wa = (document.getElementById("studioWa").value || "2348037482904").replace(/[^0-9]/g, "");
+  const msg = `Studio Shoot Booking:%0A- Project: ${title}%0A- Client: ${client}%0A- Date & Call Time: ${dt} @ ${tm}%0A- Packages: ${items}%0A- Total: ${cur}${tot.toLocaleString()} (50% Deposit: ${cur}${dep.toLocaleString()})`;
+  window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+}
+calc(); renderShoots();
+</script>
+</body>
+</html>
