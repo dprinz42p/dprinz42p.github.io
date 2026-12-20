@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart WhatsApp Order, Delivery Zone &amp; Transfer Checkout | Nexus Commerce</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;max-width:860px;margin:24px auto;padding:16px}
+.hdr{background:linear-gradient(135deg,#064e3b,#0f172a);color:#fff;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:14px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;gap:10px}
+.qty-box{display:flex;align-items:center;gap:8px}
+.qbtn{background:#e2e8f0;color:#0f172a;border:none;width:30px;height:30px;border-radius:8px;font-weight:800;cursor:pointer}
+.cta{background:#16a34a;color:#fff;border:none;padding:13px 18px;border-radius:10px;font-weight:800;cursor:pointer;font-size:14px}
+input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;margin:5px 0 10px}
+.bank{background:#ecfdf5;border:1px dashed #10b981;padding:14px;border-radius:10px;margin:10px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+@media print{.no-print{display:none}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <span style="font-size:11px;color:#6ee7b7;font-weight:800;letter-spacing:.06em">LIVE DEMO &bull; WHITE-LABEL READY FOR NIGERIAN VENDORS (25,000)</span>
+  <h1 style="margin:6px 0 4px;font-size:23px">Abuja &amp; Lagos Smart WhatsApp Order &amp; Delivery Checkout</h1>
+  <p style="margin:0;color:#d1fae5;font-size:13px">Let customers build their cart, calculate exact Abuja/Lagos dispatch fees, copy your bank account in 1 click, and send a complete WhatsApp order receipt.</p>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">1. Tap Products / Packages to Order (NGN )</h3>
+  <div id="catalog"></div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">2. Select Abuja / Lagos Dispatch Zone &amp; Delivery Details</h3>
+  <div class="grid2">
+    <div>
+      <label style="font-size:12px;font-weight:700">Dispatch Zone</label>
+      <select id="zone" onchange="recalc()">
+        <option value="0">Store Pickup (Abuja / Lagos)  0</option>
+        <option value="2500" selected>Abuja Central (Wuse 2, Maitama, Garki, Utako)  2,500</option>
+        <option value="3500">Abuja Outer (Gwarinpa, Kubwa, Lugbe, Lokogoma)  3,500</option>
+        <option value="3000">Lagos Mainland (Ikeja, Yaba, Surulere, Maryland)  3,000</option>
+        <option value="4500">Lagos Island (Lekki Phase 1, VI, Ikoyi, Ajah)  4,500</option>
+        <option value="6000">Interstate Waybill (Nationwide Park Delivery)  6,000</option>
+      </select>
+    </div>
+    <div>
+      <label style="font-size:12px;font-weight:700">Customer Name</label>
+      <input id="custName" placeholder="e.g., Amina Yusuf">
+    </div>
+    <div>
+      <label style="font-size:12px;font-weight:700">Customer Phone</label>
+      <input id="custPhone" placeholder="e.g., 0803 000 0000">
+    </div>
+    <div>
+      <label style="font-size:12px;font-weight:700">Street Address / Landmark</label>
+      <input id="custAddr" placeholder="e.g., Plot 14 Adetokunbo Ademola, Wuse 2">
+    </div>
+  </div>
+
+  <div style="background:#f8fafc;padding:14px;border-radius:10px;border:1px solid #e2e8f0;margin-top:8px">
+    <div style="display:flex;justify-content:space-between;font-size:14px"><span>Items Subtotal:</span><strong id="subTot">0</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-top:4px"><span>Dispatch Fee:</span><strong id="delFee">2,500</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:20px;margin-top:8px;padding-top:8px;border-top:1px solid #cbd5e1"><span>Grand Total Due:</span><strong id="grandTot" style="color:#059669">2,500</strong></div>
+  </div>
+
+  <div class="bank">
+    <div style="font-size:12px;font-weight:800;color:#065f46">INSTANT BANK TRANSFER DETAILS (REPLACE WITH YOUR CLIENT'S ACCOUNT)</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px">
+      <div><strong>Moniepoint / GTBank</strong> &bull; <span id="acctNum" style="font-family:monospace;font-size:16px;font-weight:800">8037482904</span> &bull; <span>Nexus Sample Store</span></div>
+      <button type="button" class="no-print" onclick="copyAcct()" style="background:#059669;color:#fff;border:none;padding:7px 12px;border-radius:7px;font-weight:700;cursor:pointer">Copy Account</button>
+    </div>
+    <span id="copyMsg" style="font-size:11px;color:#047857"></span>
+  </div>
+
+  <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+    <button type="button" class="cta" onclick="sendOrder()">Send Order &amp; Payment Receipt on WhatsApp &rarr;</button>
+    <button type="button" onclick="window.print()" style="background:#334155;color:#fff;border:none;padding:13px 16px;border-radius:10px;font-weight:700;cursor:pointer">Print / Save Dispatch Receipt</button>
+  </div>
+</div>
+
+<div class="no-print" style="background:#0f172a;color:#f8fafc;padding:16px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+  <div>
+    <strong style="color:#2dd4bf">Sell or License This Exact Tool for Your Business  25,000 One-Time</strong>
+    <div style="font-size:12px;color:#cbd5e1">Includes your logo, product list, Abuja/Lagos delivery rates, bank details &amp; direct WhatsApp checkout. Delivered in 24 hours.</div>
+  </div>
+  <a href="../intake.html?service=Abuja%20and%20Lagos%20Smart%20WhatsApp%20Order%20Checkout" style="background:#14b8a6;color:#0f172a;padding:10px 15px;border-radius:9px;font-weight:800;text-decoration:none">Order White-Label Version &rarr;</a>
+</div>
+
+<p class="no-print" style="text-align:center;font-size:12px;color:#64748b"><a href="../index.html" style="color:#0d9488;font-weight:700">&larr; Back to Nexus Ecosystem Home</a></p>
+
+<script>
+const items = [
+  { name: "Signature Ankara / Ready-to-Wear Set", price: 28000, qty: 1 },
+  { name: "Luxury Perfume Oil &amp; Body Mist Combo", price: 14500, qty: 0 },
+  { name: "20,000mAh Fast-Charge Power Bank", price: 24000, qty: 0 },
+  { name: "Weekend Party Platter / Grill Box", price: 18500, qty: 0 }
+];
+
+function renderCatalog(){
+  const el = document.getElementById("catalog");
+  el.innerHTML = "";
+  items.forEach((it, idx) => {
+    el.innerHTML += `<div class="item"><div><strong>${it.name}</strong><div style="font-size:13px;color:#059669;font-weight:700">${it.price.toLocaleString()}</div></div><div class="qty-box"><button type="button" class="qbtn" onclick="chg(${idx},-1)">-</button><strong>${it.qty}</strong><button type="button" class="qbtn" onclick="chg(${idx},1)">+</button></div></div>`;
+  });
+}
+function chg(i, d){ items[i].qty = Math.max(0, items[i].qty + d); recalc(); }
+function recalc(){
+  renderCatalog();
+  const sub = items.reduce((s, it) => s + it.price * it.qty, 0);
+  const del = Number(document.getElementById("zone").value) || 0;
+  document.getElementById("subTot").textContent = "" + sub.toLocaleString();
+  document.getElementById("delFee").textContent = "" + del.toLocaleString();
+  document.getElementById("grandTot").textContent = "" + (sub + del).toLocaleString();
+  return { sub, del, grand: sub + del };
+}
+function copyAcct(){
+  const acct = document.getElementById("acctNum").textContent;
+  navigator.clipboard?.writeText(acct);
+  document.getElementById("copyMsg").textContent = "Account number copied: " + acct;
+}
+function sendOrder(){
+  const { sub, del, grand } = recalc();
+  const chosen = items.filter(i => i.qty > 0).map(i => `${i.qty}x ${i.name.replace(/&amp;/g,"&")} (${(i.price*i.qty).toLocaleString()})`).join("%0A- ");
+  if (!chosen) { alert("Please select at least 1 item to order."); return; }
+  const zSel = document.getElementById("zone");
+  const zoneLabel = zSel.options[zSel.selectedIndex].text;
+  const cname = document.getElementById("custName").value.trim() || "Customer";
+  const cphone = document.getElementById("custPhone").value.trim() || "N/A";
+  const caddr = document.getElementById("custAddr").value.trim() || "N/A";
+  const msg = `NEW STORE ORDER RECEIPT:%0A- ${chosen}%0A%0ADispatch: ${zoneLabel}%0ASubtotal: ${sub.toLocaleString()}%0ADelivery: ${del.toLocaleString()}%0ATOTAL PAID/DUE: ${grand.toLocaleString()}%0A%0ACustomer: ${cname} (${cphone})%0AAddress: ${caddr}`;
+  window.open("https://wa.me/2348037482904?text=" + encodeURIComponent(msg), "_blank", "noopener");
+}
+recalc();
+</script>
+</body>
+</html>
