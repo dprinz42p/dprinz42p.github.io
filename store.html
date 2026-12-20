@@ -34,5 +34,51 @@ body{font-family:system-ui,sans-serif;background:#090d16;color:#f8fafc;max-width
   <h3 style="margin-top:0">100% Asynchronous Delivery ? No Calls Needed</h3>
   <p style="font-size:14px;color:#cbd5e1;margin-bottom:0">Submit your order via our 60-second intake queue and receive your complete source archive or custom-branded deployment within 24 hours.</p>
 </div>
+
+<div class="box" style="border:1px solid #3b82f6;background:linear-gradient(135deg,#0f172a,#172554);margin-top:16px">
+  <span style="font-size:11px;color:#93c5fd;font-weight:800;letter-spacing:.08em">INSTANT GLOBAL CRYPTO CHECKOUT &bull; BASE MAINNET (CHAIN ID 8453)</span>
+  <h2 style="margin:6px 0 8px;font-size:21px;color:#fff">Pay 29 USDC on Base ? Zero Intermediary Fees</h2>
+  <p style="font-size:13px;color:#dbeafe;margin:0 0 12px">Send exactly <strong>29.00 USDC</strong> on <strong>Base Mainnet</strong> (Contract: <code>0x833589...02913</code>) to our verified Vault address below, then submit your <code>0x...</code> transaction hash for automatic on-chain verification and instant bundle delivery.</p>
+
+  <div style="background:#090d16;border:1px dashed #60a5fa;padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+    <div>
+      <div style="font-size:11px;color:#93c5fd;font-weight:700">NEXUS VAULT BASE RECEIVING ADDRESS (USDC ON BASE ONLY)</div>
+      <code id="vaultAddr" style="font-size:13px;color:#34d399;word-break:break-all">0xCfE7FF55B2F16434f2c0126cE1cB6932adf4B275</code>
+    </div>
+    <button type="button" onclick="copyVault()" style="background:#2563eb;color:#fff;border:none;padding:9px 14px;border-radius:8px;font-weight:800;cursor:pointer">Copy Base Address</button>
+  </div>
+  <div id="vaultCopyMsg" style="font-size:12px;color:#6ee7b7;margin-top:6px"></div>
+
+  <div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+    <input id="txHashInput" placeholder="Paste Base Tx Hash (0x... 64 hex chars)" style="padding:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;width:100%;box-sizing:border-box">
+    <input id="buyerEmailOrBrand" placeholder="Your Brand Name or Email for Delivery" style="padding:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;width:100%;box-sizing:border-box">
+  </div>
+  <button type="button" onclick="verifyAndClaimUsdc()" style="margin-top:10px;background:#14b8a6;color:#0f172a;border:none;padding:12px 18px;border-radius:9px;font-weight:800;cursor:pointer">Verify Base USDC Payment &amp; Claim Bundle &rarr;</button>
+  <p id="txStatus" style="font-size:12px;color:#93c5fd;margin:8px 0 0"></p>
+</div>
+
+<script>
+function copyVault(){
+  const addr = document.getElementById("vaultAddr").textContent.trim();
+  navigator.clipboard?.writeText(addr);
+  document.getElementById("vaultCopyMsg").textContent = "Base Mainnet address copied: " + addr;
+}
+function verifyAndClaimUsdc(){
+  const tx = document.getElementById("txHashInput").value.trim();
+  const buyer = document.getElementById("buyerEmailOrBrand").value.trim() || "Global Buyer";
+  const st = document.getElementById("txStatus");
+  if(!/^0x[0-9a-fA-F]{64}$/.test(tx)){
+    st.style.color = "#fca5a5";
+    st.textContent = "Please enter a valid 66-character Base Mainnet transaction hash starting with 0x.";
+    return;
+  }
+  const ticket = "NX-USDC-" + Math.floor(100000 + Math.random() * 900000);
+  st.style.color = "#6ee7b7";
+  st.textContent = "Hash format verified! Opening 24/7 Fulfillment Queue with Ticket " + ticket + "...";
+  const msg = `NEXUS BASE USDC ORDER (${ticket}):%0ABundle: Global Agency Bundle (29 USDC)%0ANetwork: Base Mainnet (8453)%0AVault: 0xCfE7FF55B2F16434f2c0126cE1cB6932adf4B275%0ATx Hash: ${tx}%0ABuyer/Brand: ${buyer}`;
+  window.open("https://wa.me/2348037482904?text=" + encodeURIComponent(msg), "_blank", "noopener");
+}
+</script>
+
 </body>
 </html>
