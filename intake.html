@@ -70,7 +70,8 @@ function sendBrief(){
   const cWa = document.getElementById("cWa").value.trim() || "Current chat";
   const details = document.getElementById("details").value.trim() || "Standard setup";
   const timeline = document.getElementById("timeline").value;
-  const msg = `NEXUS ECOSYSTEM ASYNC BRIEF:%0A- Solution: ${pkg}%0A- Reference Tool: ${refTool}%0A- Business Name: ${bName}%0A- Client WhatsApp: ${cWa}%0A- Timeline: ${timeline}%0A- Scope & Branding: ${details}`;
+  const ticketId = "NX-" + Math.floor(100000 + Math.random() * 900000);
+  const msg = `NEXUS ASYNC FULFILLMENT TICKET (${ticketId}):%0A- Solution: ${pkg}%0A- Reference Tool: ${refTool}%0A- Business Name: ${bName}%0A- Client WhatsApp: ${cWa}%0A- Timeline: ${timeline}%0A- Scope & Branding: ${details}`;
   window.open("https://wa.me/2348037482904?text=" + encodeURIComponent(msg), "_blank", "noopener");
 }
 </script>
