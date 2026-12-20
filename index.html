@@ -50,6 +50,44 @@ footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px;bor
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <meta property="og:image" content="https://dprinz42p.github.io/og-image.png">
+<style id="nexus-dynamic-fx">
+.card, .stat, .pill, [style*="border-radius:14px"] {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card:hover, [style*="border:1px solid #e2e8f0"]:hover, [style*="border:1px solid #cbd5e1"]:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.10);
+  border-color: #14b8a6 !important;
+}
+.nx-cluster-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0 20px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  align-items: center;
+}
+.nx-jump-btn {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  padding: 7px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+.nx-jump-btn:hover, .nx-jump-btn.active {
+  background: #0f172a;
+  color: #2dd4bf;
+  border-color: #0f172a;
+}
+</style>
 </head>
 <body>
 <div id="nexus_lang_bar" style="position:fixed;top:10px;right:12px;z-index:9999;background:#0f172a;color:#fff;padding:5px 10px;border-radius:8px;border:1px solid #334155;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.2);">
@@ -70,10 +108,18 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
 
 <div class="container">
 <div class="stats">
-<div class="stat"><strong>15</strong><span>Live Calculators</span></div>
-<div class="stat"><strong>5</strong><span>Specialized Hubs</span></div>
-<div class="stat"><strong>5+</strong><span>Global Currencies</span></div>
-<div class="stat"><strong>100%</strong><span>Free &amp; Private</span></div>
+<div class="stat"><strong>42+</strong><span>Live Tools &amp; Apps</span></div>
+<div class="stat"><strong>12</strong><span>AI Studio Engines</span></div>
+<div class="stat"><strong>6</strong><span>B2B Client Demos</span></div>
+<div class="stat"><strong>100%</strong><span>Free &amp; Zero-Calls</span></div>
+</div>
+<div class="nx-cluster-bar">
+  <span style="font-size:11px;font-weight:800;color:#0d9488;text-transform:uppercase;letter-spacing:.05em">Jump to Cluster:</span>
+  <a href="#nx-ai-studio" class="nx-jump-btn active">12-Engine AI Studio</a>
+  <a href="#nx-calculators" class="nx-jump-btn">15 Calculators</a>
+  <a href="#nx-everyday-apps" class="nx-jump-btn">13 Everyday Apps</a>
+  <a href="#nx-client-demos" class="nx-jump-btn">6 Client Demos (?25k)</a>
+  <a href="store.html" class="nx-jump-btn" style="background:#ecfdf5;border-color:#10b981;color:#065f46">Global Agency Bundle ($29) &rarr;</a>
 </div>
 
 <div class="filter-pills" id="categoryPills">
@@ -93,8 +139,8 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
 <div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;border-radius:14px;padding:22px 24px;margin-bottom:28px;border:1px solid #334155;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
   <div style="max-width:640px">
     <span style="display:inline-block;background:#14b8a6;color:#0f172a;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;text-transform:uppercase;margin-bottom:8px">New Live App &bull; Nexus Labs</span>
-    <h2>Nexus 11-Engine Universal AI Application Studio</h2>
-<p>Describe what you need in plain English and compile a live, downloadable web application in seconds across <strong>11 specialized engines</strong>:</p>
+    <h2 id="nx-ai-studio">Nexus 12-Engine Universal AI Application Studio</h2>
+<p>Describe what you need in plain English and compile a live, downloadable web application in seconds across <strong>12 specialized engines</strong>:</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0">
   <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>1. Business App Engine</strong><br><span style="opacity:.85">Shop inventory, sales &amp; profit ledgers</span></div>
   <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>2. Booking &amp; Order Engine</strong><br><span style="opacity:.85">Service menus &amp; WhatsApp checkout</span></div>
@@ -107,13 +153,14 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
   <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>9. Lead Funnel Engine</strong><br><span style="opacity:.85">Qualification quizzes &amp; WhatsApp leads</span></div>
   <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>10. Proposal &amp; Contract Engine</strong><br><span style="opacity:.85">Milestone quotes &amp; client approval</span></div>
   <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>11. AI Video Studio</strong><br><span style="opacity:.85">Animated storyboards &amp; .webm video</span></div>
+  <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>12. AI Voicing Studio</strong><br><span style="opacity:.85">Vocal booth FX &amp; master mixdown</span></div>
 </div>
   </div>
   <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="display:inline-block;background:#14b8a6;color:#0f172a;font-weight:700;padding:12px 20px;border-radius:999px;text-decoration:none;font-size:14px;white-space:nowrap">Open 11-Engine AI Studio &rarr;</a>
 </div>
 
 <div class="hub" data-hub data-category="solar">
-<div class="hub-head"><h2>1. Solar &amp; Energy Scarcity Hub</h2><span class="badge" style="background:#0f766e">Energy &amp; Power</span></div>
+<div class="hub-head"><h2 id="nx-calculators">1. Solar &amp; Energy Scarcity Hub</h2><span class="badge" style="background:#0f766e">Energy &amp; Power</span></div>
 <div class="grid">
 <a class="tool-card" href="https://dprinz42p.github.io/solar-sizing-calculator/"><div><span class="tag-popular">Most Popular</span><h3>Off-Grid Solar, Battery &amp; Inverter Sizer</h3><p>Calculate exact solar array kW, 400W panel count, LiFePO4 vs. lead-acid battery bank (kWh &amp; Ah), and inverter rating.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
 <a class="tool-card" href="https://dprinz42p.github.io/solar-sizing-calculator/appliance-wattage.html"><div><h3>Appliance Wattage &amp; Daily kWh Builder</h3><p>Sum household appliance wattages, compute monthly electricity bills in USD, GBP, EUR, AUD, or NGN, and export to solar.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
