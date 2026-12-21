@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus 13-Engine AI Studio Showcase | 1-Click Prompts &amp; Live App Blueprints</title>
+<meta name="description" content="Explore 1-click plain-English prompts across all 13 Nexus AI Studio engines: business apps, WhatsApp storefronts, Afrobeats music, VAT invoices, promo videos, and science labs.">
+<link rel="canonical" href="https://dprinz42p.github.io/showcase.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:1040px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#064e3b 50%,#1e1b4b 100%);border:1px solid #14b8a6;padding:28px;border-radius:18px;margin-bottom:18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fbtn{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:9px 15px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
+.fbtn.active{background:var(--accent);color:#06201e;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.prompt-box{background:#050811;border:1px solid #1e293b;border-radius:10px;padding:11px;font-family:ui-monospace,monospace;font-size:12px;color:#cbd5e1;margin:10px 0 14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--accent);color:#06201e;border:none;padding:9px 13px;border-radius:8px;font-weight:800;cursor:pointer;font-size:12px;text-decoration:none;display:inline-block}
+.btn-sec{background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:9px 13px;border-radius:8px;font-weight:700;cursor:pointer;font-size:12px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#5eead4;letter-spacing:.08em">NEXUS UNIVERSAL AI COMPILER &bull; 13 ENGINES IN ACTION</span>
+  <h1 style="margin:6px 0 8px;font-size:27px">13-Engine AI Studio Showcase &amp; 1-Click Prompt Gallery</h1>
+  <p style="margin:0 0 14px;color:#e2e8f0;font-size:14px">Pick any blueprint below, copy the plain-English prompt, or launch it directly inside the Nexus 13-Engine Studio to compile a downloadable standalone web app, track, video, or virtual science lab in seconds.</p>
+  <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" class="btn">Open Blank 13-Engine Studio &rarr;</a>
+  <a href="index.html" class="btn-sec" style="text-decoration:none;margin-left:6px">&larr; Back to Nexus Labs Hub</a>
+</div>
+
+<div class="filters">
+  <button class="fbtn active" onclick="filterCards('all', this)">All 13 Engines</button>
+  <button class="fbtn" onclick="filterCards('business', this)">Business, Storefronts &amp; Leads</button>
+  <button class="fbtn" onclick="filterCards('finance', this)">Finance, VAT &amp; Calculators</button>
+  <button class="fbtn" onclick="filterCards('media', this)">Music, Video &amp; Voicing</button>
+  <button class="fbtn" onclick="filterCards('science', this)">Education &amp; Science Labs</button>
+</div>
+
+<div class="grid" id="galleryGrid"></div>
+
+<p style="text-align:center;font-size:13px;color:#64748b;margin-top:22px">Want a custom white-label version deployed on your own domain in 24 hours? <a href="intake.html?service=Custom%20AI%20Studio%20Build" style="color:#2dd4bf;font-weight:700;text-decoration:none">Submit a 60-Second Async Brief (&#8358;25,000 / 29 USDC) &rarr;</a></p>
+
+<script>
+const STUDIO_BASE = "https://nexus-gemini-compiler-1.onrender.com";
+const engines = [
+  {
+    num: 1, key: "business", cat: "business", tag: "BUSINESS APP ENGINE", color: "#2dd4bf",
+    title: "Pharmacy & Retail Inventory Profit Ledger",
+    desc: "Tracks product stock levels, cost vs. selling price, daily cash/transfer sales, and low-stock alerts.",
+    prompt: "Build a pharmacy and mini-mart inventory and daily profit tracker in Naira with low-stock alerts, cost price vs selling price margin calculator, and CSV export."
+  },
+  {
+    num: 2, key: "booking", cat: "business", tag: "BOOKING & ORDER ENGINE", color: "#38bdf8",
+    title: "Spa, Dental Clinic & Salon Appointment Portal",
+    desc: "Service menu selector with therapist/doctor slots, deposit summary, and 1-tap WhatsApp confirmation.",
+    prompt: "Create an appointment booking portal for a Lekki dental and wellness clinic with service packages, date/time picker, 50% booking deposit summary, and WhatsApp confirmation."
+  },
+  {
+    num: 3, key: "education", cat: "science", tag: "EDUCATION & CBT ENGINE", color: "#c084fc",
+    title: "WAEC / JAMB Self-Grading CBT Practice Exam",
+    desc: "Timed multiple-choice exam simulator with instant score breakdown and step-by-step explanations.",
+    prompt: "Build a 10-question self-grading WAEC and JAMB Physics and Chemistry CBT practice quiz with countdown timer, instant score grading, and answer explanations."
+  },
+  {
+    num: 4, key: "calculator", cat: "finance", tag: "AST CALCULATOR COMPILER", color: "#f59e0b",
+    title: "Solar Inverter, Battery & Generator Fuel Comparison",
+    desc: "Deterministic engineering & financial math comparing 5-year generator petrol spend vs. LiFePO4 solar ROI.",
+    prompt: "Build an AST-verified calculator comparing monthly petrol generator fuel cost against a 5kVA LiFePO4 solar system payback period in NGN and USD."
+  },
+  {
+    num: 5, key: "music", cat: "media", tag: "AI MUSIC STUDIO (.WAV)", color: "#fb7185",
+    title: "Afrobeats Log-Drum & Ampiano Instrumental Generator",
+    desc: "Synthesizes multi-track Afrobeats drum grooves, chord progressions, and downloadable .wav stems.",
+    prompt: "Compose an upbeat 112 BPM Lagos Afrobeats instrumental with log drum bassline, warm electric piano chords, shaker groove, and .wav export."
+  },
+  {
+    num: 6, key: "invoice", cat: "finance", tag: "INVOICE & RECEIPT ENGINE", color: "#2dd4bf",
+    title: "7.5% VAT Client Invoice & WhatsApp Receipt App",
+    desc: "Itemized billing generator with automatic Nigeria 7.5% VAT calculation, PDF print, and WhatsApp share.",
+    prompt: "Create a professional Naira invoice and receipt generator with itemized line items, automatic 7.5% VAT toggle, bank transfer details, print-to-PDF, and WhatsApp share."
+  },
+  {
+    num: 7, key: "custom", cat: "business", tag: "CUSTOM WORKFLOW ENGINE", color: "#38bdf8",
+    title: "Construction Site Daily Material & Artisan Log",
+    desc: "Tracks daily cement bags, granite trips, artisan attendance, and milestone budget burn on site.",
+    prompt: "Build an offline construction site daily log tracking cement bags used, sand/granite deliveries, artisan daily wages, and remaining project budget."
+  },
+  {
+    num: 8, key: "storefront", cat: "business", tag: "STOREFRONT & MENU ENGINE", color: "#10b981",
+    title: "Restaurant & Cloud Kitchen WhatsApp Cart",
+    desc: "Mobile menu catalog with add-to-cart, Lagos/Abuja delivery zone fees, and instant WhatsApp checkout.",
+    prompt: "Build a mobile restaurant menu and WhatsApp checkout storefront with meal combos, Mainland vs Island delivery fee selector, and instant order summary."
+  },
+  {
+    num: 9, key: "funnel", cat: "business", tag: "LEAD FUNNEL ENGINE", color: "#f59e0b",
+    title: "Solar & Real Estate Buyer Qualification Quiz",
+    desc: "Interactive 4-step qualification quiz that recommends the right package and routes warm leads to WhatsApp.",
+    prompt: "Create a 4-question solar buyer qualification funnel that recommends a 3kVA, 5kVA, or 10kVA package based on appliances and sends the quote to WhatsApp."
+  },
+  {
+    num: 10, key: "proposal", cat: "finance", tag: "PROPOSAL & CONTRACT ENGINE", color: "#c084fc",
+    title: "Web & Software Agency Milestone Proposal Builder",
+    desc: "Generates scope of work, 50/30/20 milestone payment schedule, and client sign-off agreement.",
+    prompt: "Generate a client project proposal and milestone contract builder with scope deliverables, 50% upfront / 50% delivery payment schedule, and client approval button."
+  },
+  {
+    num: 11, key: "video", cat: "media", tag: "AI VIDEO STUDIO (.WEBM)", color: "#fb7185",
+    title: "Product Launch Animated Storyboard & .WebM Video",
+    desc: "Renders kinetic typography scenes, animated visual overlays, and exports browser-recorded .webm video.",
+    prompt: "Create an animated 15-second promo video storyboard for a fintech savings app with kinetic headlines, animated growth chart, and .webm video export."
+  },
+  {
+    num: 12, key: "voicing", cat: "media", tag: "AI VOICING STUDIO", color: "#38bdf8",
+    title: "Podcast & Ad Voiceover Booth FX Mixdown",
+    desc: "Browser vocal booth with EQ warmth, studio compression, background bed mixing, and master export.",
+    prompt: "Open a vocal booth audio mixer with studio voice compressor, warm EQ preset, Afrobeats background bed ducking, and master .wav mixdown."
+  },
+  {
+    num: 13, key: "science", cat: "science", tag: "ENGINE #13 ? SCIENCE LAB ENGINE", color: "#2dd4bf",
+    title: "Interactive Pendulum, Photosynthesis & pH Virtual Lab",
+    desc: "Compiles animated HTML5 <canvas> simulations with real-time variable sliders and everyday science takeaways.",
+    prompt: "Build an interactive virtual science lab simulating photosynthesis rate vs light intensity, CO2 concentration, and temperature with live canvas animation."
+  }
+];
+
+function renderGallery(filter){
+  const grid = document.getElementById('galleryGrid');
+  const items = filter === 'all' ? engines : engines.filter(e => e.cat === filter);
+  grid.innerHTML = items.map((e, idx) => {
+    const launchHref = `${STUDIO_BASE}/?engine=${encodeURIComponent(e.key)}&prompt=${encodeURIComponent(e.prompt)}`;
+    return `
+      <div class="card">
+        <div>
+          <span style="font-size:11px;font-weight:800;color:${e.color};letter-spacing:.06em">${e.num}. ${e.tag}</span>
+          <h3 style="margin:6px 0;font-size:18px">${e.title}</h3>
+          <p style="margin:0;font-size:13px;color:#94a3b8">${e.desc}</p>
+          <div class="prompt-box" id="p-${e.num}">${e.prompt}</div>
+        </div>
+        <div class="actions">
+          <a href="${launchHref}" target="_blank" rel="noopener" class="btn">Compile in Studio &rarr;</a>
+          <button class="btn-sec" onclick="copyPrompt(${e.num}, this)">Copy Prompt</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function filterCards(cat, btn){
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery(cat);
+}
+
+function copyPrompt(num, btn){
+  const txt = document.getElementById('p-' + num).textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => btn.textContent = orig, 1400);
+  });
+}
+
+renderGallery('all');
+</script>
+</body>
+</html>
