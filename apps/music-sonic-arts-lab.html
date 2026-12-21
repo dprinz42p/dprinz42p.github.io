@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Musical Scales, Chord Progressions &amp; Afrobeats Polyrhythm Lab</title>
+<meta name="description" content="Interactive music theory and sonic arts simulator with Web Audio scale & chord progression playback and an 8-step Afrobeats polyrhythm beat sequencer.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/music-sonic-arts-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--purple:#a855f7;--amber:#f59e0b;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#4c1d95 55%,#831843 100%);border:1px solid #a855f7;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.btn{background:var(--accent);color:#06201e;border:none;padding:10px 15px;border-radius:9px;font-weight:800;cursor:pointer;font-size:12px;margin:3px}
+.btn-alt{background:#7c3aed;color:#fff;border:none;padding:10px 15px;border-radius:9px;font-weight:800;cursor:pointer;font-size:12px;margin:3px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+.step-row{display:grid;grid-template-columns:95px repeat(8,1fr);gap:6px;align-items:center;margin-bottom:8px}
+.step-cell{height:34px;border-radius:7px;border:1px solid #334155;background:#090f1d;cursor:pointer;font-size:11px;font-weight:800;color:#94a3b8}
+.step-cell.on{background:#14b8a6;color:#06201e;border-color:#2dd4bf}
+.step-cell.now{outline:2px solid #f59e0b}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#d8b4fe;letter-spacing:.08em">NEXUS MUSIC &amp; SONIC ARTS SUITE &bull; SCALES, CHORDS &amp; POLYRHYTHMS LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Musical Scales, Chord Progressions &amp; Afrobeats Polyrhythm Lab</h1>
+  <p style="margin:0;color:#f3e8ff;font-size:14px">Music unites mathematical frequency ratios with human emotion and rhythm. Audition major, minor, and pentatonic scales, play 4-chord progressions, and program syncopated polyrhythms live.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Harmonic Scale &amp; 4-Chord Progression Synthesizer</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Root Key</label>
+      <select id="rootKey" onchange="updateMusicInfo()">
+        <option value="261.63" selected>C Major / C Minor (261.6 Hz)</option>
+        <option value="293.66">D (293.7 Hz)</option>
+        <option value="329.63">E (329.6 Hz)</option>
+        <option value="349.23">F (349.2 Hz)</option>
+        <option value="392.00">G (392.0 Hz)</option>
+        <option value="440.00">A (440.0 Hz)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Scale &amp; Emotional Color</label>
+      <select id="scaleMode" onchange="updateMusicInfo()">
+        <option value="major" selected>Major Scale (Bright, Uplifting &amp; Celebratory)</option>
+        <option value="minor">Natural Minor (Soulful, Reflective &amp; Dramatic)</option>
+        <option value="pentatonic">Major Pentatonic (West African Highlife &amp; Folk Melody)</option>
+      </select>
+
+      <button class="btn" onclick="playScale()">Play Scale Notes</button>
+      <button class="btn-alt" onclick="playProgression()">Play 4-Chord Progression</button>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">HARMONIC STRUCTURE &amp; CHORD FORMULA</div>
+        <div id="chordStat" style="font-size:17px;font-weight:800;color:#2dd4bf">I &ndash; V &ndash; vi &ndash; IV (Pop &amp; Afropop Anthem Progression)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">SONIC ARTS &amp; ACOUSTIC HARMONY INSIGHT</div>
+        <div id="musicNote" style="font-size:13px;color:#cbd5e1">Consonant chords lock simple frequency ratios together?a Perfect Fifth (3:2) and Major Third (5:4) feel stable and uplifting to the human ear.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Interactive 8-Step Afrobeats Polyrhythm &amp; Groove Sequencer</h2>
+  <label style="font-size:13px;font-weight:700">Tempo: <span id="bpmVal" style="color:#f59e0b">112 BPM</span></label>
+  <input type="range" id="bpmSlider" min="85" max="135" step="1" value="112" oninput="document.getElementById('bpmVal').textContent=this.value+' BPM'">
+
+  <div id="seqGrid"></div>
+  <div style="margin-top:10px">
+    <button class="btn" id="seqBtn" onclick="toggleSeq()">Start Polyrhythm Loop</button>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="spatial-architecture-arts-lab.html" style="color:#fcd34d;font-weight:700;text-decoration:none">&larr; Spatial &amp; Architecture Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+let audioCtx = null;
+function getCtx(){
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+const scales = {
+  major: [0, 2, 4, 5, 7, 9, 11, 12],
+  minor: [0, 2, 3, 5, 7, 8, 10, 12],
+  pentatonic: [0, 2, 4, 7, 9, 12]
+};
+
+function updateMusicInfo(){
+  const mode = document.getElementById('scaleMode').value;
+  const st = document.getElementById('chordStat');
+  const nt = document.getElementById('musicNote');
+  if(mode === 'major'){
+    st.textContent = "I ? V ? vi ? IV (Uplifting Pop & Afropop Progression)";
+    nt.textContent = "Major scales use whole-whole-half step spacing, creating bright melodic resolution and energetic dance momentum.";
+  } else if(mode === 'minor'){
+    st.textContent = "i ? VI ? III ? VII (Emotional & Cinematic Progression)";
+    nt.textContent = "Lowering the 3rd, 6th, and 7th degrees creates rich emotional tension ideal for storytelling and soulful ballads.";
+  } else {
+    st.textContent = "5-Note Pentatonic (Zero Half-Step Dissonance)";
+    nt.textContent = "Found across West African highlife, folk, and global traditions?every note blends harmoniously over rhythmic grooves.";
+  }
+}
+
+function playToneAt(freq, start, dur, type='triangle', gainVal=0.14){
+  const ac = getCtx();
+  const osc = ac.createOscillator(), g = ac.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, start);
+  g.gain.setValueAtTime(gainVal, start);
+  g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+  osc.connect(g); g.connect(ac.destination);
+  osc.start(start); osc.stop(start + dur + 0.02);
+}
+
+function playScale(){
+  const ac = getCtx();
+  const root = parseFloat(document.getElementById('rootKey').value);
+  const mode = document.getElementById('scaleMode').value;
+  const steps = scales[mode];
+  steps.forEach((semi, i) => {
+    const f = root * Math.pow(2, semi / 12);
+    playToneAt(f, ac.currentTime + i * 0.22, 0.25, 'sine', 0.16);
+  });
+}
+
+function playProgression(){
+  const ac = getCtx();
+  const root = parseFloat(document.getElementById('rootKey').value);
+  const mode = document.getElementById('scaleMode').value;
+  const chords = mode === 'minor'
+    ? [[0,3,7], [8,12,15], [3,7,10], [10,14,17]]
+    : [[0,4,7], [7,11,14], [9,12,16], [5,9,12]];
+  chords.forEach((triad, ci) => {
+    triad.forEach(semi => {
+      const f = root * Math.pow(2, semi / 12);
+      playToneAt(f, ac.currentTime + ci * 0.65, 0.6, 'triangle', 0.09);
+    });
+  });
+}
+
+const tracks = [
+  {name: "Kick (4/4)", freq: 68, steps: [1,0,0,0, 1,0,0,0]},
+  {name: "Rim / Clave", freq: 420, steps: [0,0,1,0, 0,1,0,0]},
+  {name: "Log / Bell", freq: 145, steps: [1,0,0,1, 0,0,1,0]}
+];
+
+function renderSeq(){
+  const host = document.getElementById('seqGrid');
+  host.innerHTML = tracks.map((tr, ti) => `
+    <div class="step-row">
+      <span style="font-size:12px;font-weight:700;color:#cbd5e1">${tr.name}</span>
+      ${tr.steps.map((on, si) => `<button class="step-cell ${on ? 'on' : ''}" id="cell-${ti}-${si}" onclick="toggleStep(${ti}, ${si})">${si + 1}</button>`).join('')}
+    </div>
+  `).join('');
+}
+
+function toggleStep(ti, si){
+  tracks[ti].steps[si] = tracks[ti].steps[si] ? 0 : 1;
+  renderSeq();
+}
+
+let seqTimer = null, curStep = 0;
+function toggleSeq(){
+  const btn = document.getElementById('seqBtn');
+  if(seqTimer){
+    clearInterval(seqTimer); seqTimer = null;
+    btn.textContent = "Start Polyrhythm Loop";
+    document.querySelectorAll('.step-cell').forEach(c => c.classList.remove('now'));
+    return;
+  }
+  btn.textContent = "Stop Loop";
+  const tick = () => {
+    const ac = getCtx();
+    document.querySelectorAll('.step-cell').forEach(c => c.classList.remove('now'));
+    tracks.forEach((tr, ti) => {
+      const cell = document.getElementById(`cell-${ti}-${curStep}`);
+      if(cell) cell.classList.add('now');
+      if(tr.steps[curStep]){
+        playToneAt(tr.freq, ac.currentTime, ti === 1 ? 0.08 : 0.16, ti === 1 ? 'square' : 'sine', ti === 0 ? 0.25 : 0.14);
+      }
+    });
+    curStep = (curStep + 1) % 8;
+  };
+  tick();
+  const bpm = parseInt(document.getElementById('bpmSlider').value, 10);
+  seqTimer = setInterval(tick, (60 / bpm / 2) * 1000);
+}
+
+updateMusicInfo();
+renderSeq();
+</script>
+</body>
+</html>
