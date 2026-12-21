@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Cellular Circadian Rhythm, Sleep &amp; Light-Signaling Lab</title>
+<meta name="description" content="Interactive cellular circadian clock simulator modeling how morning sunlight and nighttime blue light shape melatonin, cortisol, cellular DNA repair, and 90-minute sleep cycles.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/circadian-sleep-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--indigo:#818cf8;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 60%,#064e3b 100%);border:1px solid #4f46e5;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:260px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],input[type=time]{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+.cycle-pill{display:inline-block;background:#1e293b;border:1px solid #818cf8;color:#e0e7ff;padding:6px 11px;border-radius:9px;font-weight:700;font-size:13px;margin:4px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#a5b4fc;letter-spacing:.08em">NEXUS LIFE SCIENCES &amp; CELLULAR LAB &bull; CIRCADIAN CHRONOBIOLOGY</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Cellular Circadian Clock, Light-Signaling &amp; Sleep Repair Lab</h1>
+  <p style="margin:0;color:#cbd5e1;font-size:14px">Every cell in your body runs a 24-hour molecular clock (<code>CLOCK/BMAL1</code>) synchronized by light-sensitive retinal cells (<code>ipRGCs</code>). Explore how daily light habits shape melatonin signaling, alertness, and cellular repair.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. 24-Hour Cellular Hormone &amp; Repair Curve Simulator</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="circadianCanvas" width="460" height="260"></canvas>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:8px">
+        <span style="color:#f59e0b;font-weight:700">&#9632; Cortisol (Cellular Alertness)</span>
+        <span style="color:#818cf8;font-weight:700">&#9632; Melatonin (Sleep &amp; Repair Signal)</span>
+        <span style="color:#2dd4bf;font-weight:700">&#9632; Cellular Autophagy Window</span>
+      </div>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Morning Sunlight Exposure (within 60 mins of waking): <span id="sunVal" style="color:#f59e0b">30 mins</span></label>
+      <input type="range" id="sunSlider" min="0" max="60" step="5" value="30" oninput="updateCircadian()">
+
+      <label style="font-size:13px;font-weight:700">Late-Night Bright Screen / Blue Light (after 9 PM): <span id="blueVal" style="color:#38bdf8">15 mins</span></label>
+      <input type="range" id="blueSlider" min="0" max="180" step="15" value="15" oninput="updateCircadian()">
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CIRCADIAN SYNCHRONIZATION SCORE</div>
+        <div id="syncScore" style="font-size:22px;font-weight:800;color:#2dd4bf">92 / 100 (Strongly Entrained)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CELLULAR MECHANISM &amp; EVERYDAY IMPACT</div>
+        <div id="circInsight" style="font-size:13px;color:#cbd5e1">Strong morning photons trigger ipRGC signals to anchor your morning cortisol peak and time pineal melatonin release ~14 hours later for deep cellular repair.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. 90-Minute Ultradian Sleep &amp; Cellular Restoration Planner</h2>
+  <p style="font-size:13px;color:#94a3b8;margin-top:0">Human sleep progresses in ~90-minute cycles of light sleep, deep slow-wave tissue repair, and REM memory consolidation. Pick your target wake-up time to see ideal sleep start windows (including 15 minutes to fall asleep):</p>
+  <div style="max-width:260px">
+    <label style="font-size:12px;font-weight:700">Target Wake-Up Time</label>
+    <input type="time" id="wakeTime" value="06:00" oninput="calcCycles()">
+  </div>
+  <div id="cycleOut" style="margin-top:8px"></div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="cellular-bio-lab.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Open Cell Membrane &amp; DNA Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+const cCanvas = document.getElementById('circadianCanvas');
+const cCtx = cCanvas.getContext('2d');
+
+function updateCircadian(){
+  const sun = parseInt(document.getElementById('sunSlider').value, 10);
+  const blue = parseInt(document.getElementById('blueSlider').value, 10);
+  document.getElementById('sunVal').textContent = sun + " mins";
+  document.getElementById('blueVal').textContent = blue + " mins";
+
+  const score = Math.max(25, Math.min(100, Math.round(65 + sun * 0.55 - blue * 0.22)));
+  const scEl = document.getElementById('syncScore');
+  const inEl = document.getElementById('circInsight');
+  if(score >= 80){
+    scEl.textContent = score + " / 100 (Strongly Entrained)";
+    scEl.style.color = "#2dd4bf";
+    inEl.textContent = "Morning sunlight activates melanopsin retinal cells, locking in a crisp morning cortisol rise and robust nighttime melatonin secretion for DNA repair and autophagy.";
+  } else if(score >= 55){
+    scEl.textContent = score + " / 100 (Moderate Phase Drift)";
+    scEl.style.color = "#f59e0b";
+    inEl.textContent = "Late-evening blue light partially suppresses pineal melatonin onset, delaying deep slow-wave cellular recovery by 45?90 minutes.";
+  } else {
+    scEl.textContent = score + " / 100 (Circadian Desynchrony)";
+    scEl.style.color = "#fb7185";
+    inEl.textContent = "Low morning light plus heavy late-night blue light flattens cortisol rhythms and blunts nocturnal melatonin, reducing overnight cellular cleanup.";
+  }
+
+  drawCurves(sun, blue);
+}
+
+function drawCurves(sun, blue){
+  const w = cCanvas.width, h = cCanvas.height;
+  cCtx.clearRect(0, 0, w, h);
+
+  // Grid lines for 00:00, 06:00, 12:00, 18:00, 24:00
+  cCtx.strokeStyle = "#1e293b";
+  cCtx.lineWidth = 1;
+  [0, 6, 12, 18, 24].forEach(hr => {
+    const x = (hr / 24) * (w - 40) + 20;
+    cCtx.beginPath(); cCtx.moveTo(x, 18); cCtx.lineTo(x, h - 26); cCtx.stroke();
+    cCtx.fillStyle = "#64748b";
+    cCtx.font = "11px system-ui";
+    cCtx.fillText(String(hr).padStart(2, '0') + ":00", x - 14, h - 10);
+  });
+
+  const sunBoost = 0.75 + (sun / 60) * 0.35;
+  const blueSuppress = Math.max(0.35, 1 - (blue / 180) * 0.58);
+  const phaseShift = (blue / 180) * 1.8;
+
+  // Cortisol curve (peaks ~08:00)
+  cCtx.beginPath(); cCtx.strokeStyle = "#f59e0b"; cCtx.lineWidth = 2.5;
+  for(let px = 0; px <= w - 40; px += 4){
+    const hr = (px / (w - 40)) * 24;
+    const val = Math.exp(-Math.pow((hr - (8 + phaseShift * 0.4)) / 3.4, 2)) * sunBoost;
+    const y = (h - 32) - Math.min(1, val) * (h - 58);
+    if(px === 0) cCtx.moveTo(px + 20, y); else cCtx.lineTo(px + 20, y);
+  }
+  cCtx.stroke();
+
+  // Melatonin curve (peaks ~02:00 / 23:00-04:00)
+  cCtx.beginPath(); cCtx.strokeStyle = "#818cf8"; cCtx.lineWidth = 2.5;
+  for(let px = 0; px <= w - 40; px += 4){
+    const hr = (px / (w - 40)) * 24;
+    const distNight = hr < 12 ? hr - (2 + phaseShift) : (hr - 24) - (2 + phaseShift);
+    const val = Math.exp(-Math.pow(distNight / 3.2, 2)) * blueSuppress;
+    const y = (h - 32) - Math.min(1, val) * (h - 58);
+    if(px === 0) cCtx.moveTo(px + 20, y); else cCtx.lineTo(px + 20, y);
+  }
+  cCtx.stroke();
+
+  // Cellular Repair / Autophagy curve (follows melatonin closely)
+  cCtx.beginPath(); cCtx.strokeStyle = "#2dd4bf"; cCtx.lineWidth = 2; cCtx.setLineDash([5, 4]);
+  for(let px = 0; px <= w - 40; px += 4){
+    const hr = (px / (w - 40)) * 24;
+    const distNight = hr < 12 ? hr - (2.5 + phaseShift) : (hr - 24) - (2.5 + phaseShift);
+    const val = Math.exp(-Math.pow(distNight / 2.8, 2)) * blueSuppress * 0.9;
+    const y = (h - 32) - Math.min(1, val) * (h - 58);
+    if(px === 0) cCtx.moveTo(px + 20, y); else cCtx.lineTo(px + 20, y);
+  }
+  cCtx.stroke();
+  cCtx.setLineDash([]);
+}
+
+function calcCycles(){
+  const val = document.getElementById('wakeTime').value || "06:00";
+  const [hh, mm] = val.split(':').map(Number);
+  const wakeMins = hh * 60 + mm;
+  const out = document.getElementById('cycleOut');
+  out.innerHTML = '';
+  [6, 5, 4].forEach(cycles => {
+    let bedMins = (wakeMins - cycles * 90 - 15) % 1440;
+    if(bedMins < 0) bedMins += 1440;
+    const bh = String(Math.floor(bedMins / 60)).padStart(2, '0');
+    const bm = String(bedMins % 60).padStart(2, '0');
+    const hrs = (cycles * 1.5).toFixed(1);
+    out.innerHTML += `<span class="cycle-pill">${bh}:${bm} (${cycles} cycles &bull; ${hrs} hrs)</span>`;
+  });
+}
+
+updateCircadian();
+calcCycles();
+</script>
+</body>
+</html>
