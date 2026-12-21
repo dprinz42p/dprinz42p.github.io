@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Science in Everyday Living | 16-Lab Curriculum &amp; Interactive Study Portal</title>
+<meta name="description" content="Structured interactive science curriculum across Biology, Chemistry, Physics, Earth Science, and Unified Living Systems with 16 browser wet-labs and self-check quizzes.">
+<link rel="canonical" href="https://dprinz42p.github.io/science.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:1040px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#064e3b 45%,#0369a1 80%,#3b0764 100%);border:1px solid #14b8a6;padding:28px;border-radius:18px;margin-bottom:18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fbtn{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:9px 15px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
+.fbtn.active{background:var(--accent);color:#06201e;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.pill{display:inline-block;background:#090f1d;border:1px solid #334155;color:#7dd3fc;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;margin:2px 4px 6px 0}
+.btn{background:var(--accent);color:#06201e;padding:9px 13px;border-radius:8px;font-weight:800;text-decoration:none;font-size:12px;display:inline-block;margin-right:6px}
+.btn-sec{background:#1e293b;color:#e2e8f0;padding:9px 13px;border-radius:8px;font-weight:700;text-decoration:none;font-size:12px;display:inline-block}
+.quiz-box{background:var(--card);border:1px solid #1e293b;border-radius:16px;padding:22px}
+.q-item{background:#090f1d;border:1px solid #1e293b;padding:14px;border-radius:12px;margin-bottom:12px}
+select{width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#5eead4;letter-spacing:.08em">NEXUS STEM CURRICULUM &amp; STUDY PORTAL &bull; 16 ZERO-LOGIN WET-LABS</span>
+  <h1 style="margin:6px 0 8px;font-size:27px">Science in Everyday Living: Interactive Curriculum &amp; Study Portal</h1>
+  <p style="margin:0 0 14px;color:#e2e8f0;font-size:14px">Master Biology, Chemistry, Physics, and Earth Science from first principles. Every module pairs core syllabus equations and mechanisms with a live interactive browser simulator.</p>
+  <a href="apps/unified-living-systems-lab.html" class="btn">Launch 4-Science Grand Synthesis Lab &rarr;</a>
+  <a href="clients/school-stem-virtual-lab.html" class="btn-sec">School &amp; EdTech Portal Demo</a>
+  <a href="index.html" class="btn-sec" style="margin-left:6px">&larr; Hub Home</a>
+</div>
+
+<div class="filters">
+  <button class="fbtn active" onclick="filterLabs('all', this)">All 16 Science Labs</button>
+  <button class="fbtn" onclick="filterLabs('bio', this)">Biology (6 Labs)</button>
+  <button class="fbtn" onclick="filterLabs('chem', this)">Chemistry (3 Labs)</button>
+  <button class="fbtn" onclick="filterLabs('phys', this)">Physics (3 Labs)</button>
+  <button class="fbtn" onclick="filterLabs('earth', this)">Earth Science (3 Labs)</button>
+  <button class="fbtn" onclick="filterLabs('unity', this)">Unified Systems (1 Lab)</button>
+</div>
+
+<div class="grid" id="labGrid"></div>
+
+<div class="quiz-box">
+  <h2 style="margin-top:0;font-size:20px">First-Principles Self-Check Quiz (5 Cross-Science Questions)</h2>
+  <p style="font-size:13px;color:#94a3b8;margin-top:0">Test your grasp of how Physics, Chemistry, Biology, and Earth Science govern everyday life.</p>
+  <div id="quizContainer"></div>
+  <button class="btn" style="border:none;cursor:pointer;font-size:13px;padding:11px 18px" onclick="gradeQuiz()">Check My Score</button>
+  <div id="quizResult" style="margin-top:12px;font-weight:800;font-size:15px;color:#2dd4bf"></div>
+</div>
+
+<script>
+const labs = [
+  {num:"01", dept:"bio", tag:"BIOLOGY &bull; CELLULAR", color:"#c084fc", title:"Cell Membrane, ATP Energy & DNA Codon Lab", syllabus:["Osmosis & Tonicity","Aerobic ATP (30 vs 2)","mRNA Codons"], principle:"Semi-permeable phospholipid membranes regulate water balance while mitochondria convert glucose + O2 into 30 ATP.", app:"apps/cellular-bio-lab.html", seo:"tools/interactive-cell-biology-lab.html"},
+  {num:"02", dept:"bio", tag:"BIOLOGY &bull; CHRONOBIOLOGY", color:"#c084fc", title:"Circadian Rhythm, Sunlight & Sleep Cycle Lab", syllabus:["SCN Master Clock","Melatonin Phase","90-Min Sleep Cycles"], principle:"Morning short-wavelength sunlight anchors cortisol awakening and sets evening melatonin release ~14 hours later.", app:"apps/circadian-sleep-lab.html", seo:"tools/circadian-rhythm-sleep-lab.html"},
+  {num:"03", dept:"bio", tag:"BIOLOGY &bull; IMMUNOLOGY", color:"#c084fc", title:"Immune Cell Defense & Pathogen Response Lab", syllabus:["Macrophage Phagocytosis","B-Cell Antibodies","Memory Response"], principle:"Innate macrophages engulf microbes immediately while memory B-cells accelerate antibody neutralization on repeat exposure.", app:"apps/immune-defense-lab.html", seo:"tools/immune-system-virtual-lab.html"},
+  {num:"04", dept:"bio", tag:"BIOLOGY &bull; NEUROSCIENCE", color:"#c084fc", title:"Neural Synapse, Focus & Plasticity Lab", syllabus:["Action Potentials","Myelin Conduction","Synaptic Plasticity"], principle:"Myelin insulation speeds electrical impulses while focused repetition strengthens synaptic receptor density.", app:"apps/neural-synapse-lab.html", seo:"tools/neural-synapse-virtual-lab.html"},
+  {num:"05", dept:"bio", tag:"BIOLOGY &bull; MICROBIOME", color:"#c084fc", title:"Gut Microbiome & Cellular Nutrition Lab", syllabus:["Fiber Fermentation","Butyrate SCFAs","Tight Junctions"], principle:"Beneficial gut bacteria ferment prebiotic fiber into butyrate, supplying ~70% of colonocyte ATP fuel.", app:"apps/microbiome-nutrition-lab.html", seo:"tools/gut-microbiome-virtual-lab.html"},
+  {num:"06", dept:"bio", tag:"BIOLOGY &bull; PHYSIOLOGY", color:"#c084fc", title:"Red Blood Cell Oxygen & Capillary Flow Lab", syllabus:["Hemoglobin HbO2","Plasma Viscosity","Tissue Respiration"], principle:"Hydration keeps blood viscosity low so hemoglobin-packed erythrocytes unload O2 rapidly into active tissues.", app:"apps/oxygen-circulation-lab.html", seo:"tools/oxygen-circulation-virtual-lab.html"},
+  {num:"07", dept:"chem", tag:"CHEMISTRY &bull; ELECTROCHEMISTRY", color:"#38bdf8", title:"Acid/Base pH, Water & Battery Chemistry Lab", syllabus:["pH Scale (H+/OH-)","Potable Water 6.5-8.5","LiFePO4 Redox"], principle:"Balanced pH prevents pipe corrosion while covalent P-O bonds allow LiFePO4 batteries to outlast lead-acid 5x.", app:"apps/chemistry-everyday-lab.html", seo:"tools/chemistry-everyday-virtual-lab.html"},
+  {num:"08", dept:"chem", tag:"CHEMISTRY &bull; FOOD SCIENCE", color:"#38bdf8", title:"Food Chemistry, Cooking Heat & Preservation Lab", syllabus:["Maillard Reaction 140?C","Water Activity (aw)","Acid/Salt Curing"], principle:"Surface dehydration above 140?C unlocks Maillard flavor while pH <= 4.6 or salt locks free water against spoilage.", app:"apps/food-chemistry-lab.html", seo:"tools/food-chemistry-virtual-lab.html"},
+  {num:"09", dept:"chem", tag:"CHEMISTRY &bull; SOIL & IONS", color:"#38bdf8", title:"Soil pH Nutrient Lockout & Hard Water Ion Lab", syllabus:["Soil pH 6.2-6.8","N-P-K Solubility","Ca2+/Mg2+ Hardness"], principle:"Neutral soil pH maximizes N-P-K absorption while softening Ca2+/Mg2+ ions prevents soap scum and kettle scale.", app:"apps/soil-water-chemistry-lab.html", seo:"tools/soil-water-chemistry-virtual-lab.html"},
+  {num:"10", dept:"phys", tag:"PHYSICS &bull; CIRCUITS & WAVES", color:"#f59e0b", title:"Solar Circuits, Sound Waves & Water Pressure Lab", syllabus:["Ohm's Law (I=P/V)","Wave Frequency (Hz)","Hydrostatic P=?gh"], principle:"Raising solar bus voltage from 12V to 48V cuts I?R cable heat loss by 16x; every 10m tank height adds ~1 bar.", app:"apps/physics-everyday-lab.html", seo:"tools/physics-everyday-virtual-lab.html"},
+  {num:"11", dept:"phys", tag:"PHYSICS &bull; THERMODYNAMICS", color:"#f59e0b", title:"Solar Heat, Building Insulation & Cooling Lab", syllabus:["Heat Gain Q=U*A*dT","Cool-Roof Albedo","Latent Vaporization"], principle:"Reflective roofs and insulation slash conductive heat entry while evaporation absorbs 2,260 J/g for passive cooling.", app:"apps/thermodynamics-heat-lab.html", seo:"tools/thermodynamics-heat-virtual-lab.html"},
+  {num:"12", dept:"phys", tag:"PHYSICS &bull; OPTICS & PHOTONS", color:"#f59e0b", title:"Solar Photons, Bandgap & Lens Optics Lab", syllabus:["Photon Energy E=hc/?","Silicon 1.12 eV","Thin-Lens 1/f=1/do+1/di"], principle:"Visible sunlight exceeds silicon's 1.12 eV bandgap to generate electricity while focal length shapes camera optics.", app:"apps/optics-photons-lab.html", seo:"tools/optics-photons-virtual-lab.html"},
+  {num:"13", dept:"earth", tag:"EARTH SCIENCE &bull; HYDROLOGY", color:"#10b981", title:"Water Cycle, Rainwater Harvesting & Aquifer Lab", syllabus:["Catchment Yield","Aquifer Percolation","Urban Runoff"], principle:"1 mm of rain across 1 m? yields 1 liter; permeable soil recharges groundwater aquifers instead of street flooding.", app:"apps/water-cycle-aquifer-lab.html", seo:"tools/water-cycle-virtual-lab.html"},
+  {num:"14", dept:"earth", tag:"EARTH SCIENCE &bull; SOIL CARBON", color:"#10b981", title:"Soil Carbon, Composting & Ecosystem Lab", syllabus:["Aerobic C:N 30:1","Soil Water Sponge","Carbon Sequestration"], principle:"Balancing carbon browns and nitrogen greens at ~30:1 builds humus that holds 165,000 L/ha extra rainwater.", app:"apps/soil-carbon-compost-lab.html", seo:"tools/soil-carbon-virtual-lab.html"},
+  {num:"15", dept:"earth", tag:"EARTH SCIENCE &bull; ATMOSPHERE", color:"#10b981", title:"Solar Irradiance & Microgrid Resilience Lab", syllabus:["Peak Sun Hours","Cloud Transmittance","Battery Autonomy"], principle:"Pairing latitude Peak Sun Hours with 2-day battery autonomy sustains clean power across overcast storm cycles.", app:"apps/solar-weather-microgrid-lab.html", seo:"tools/solar-weather-virtual-lab.html"},
+  {num:"16", dept:"unity", tag:"GRAND SYNTHESIS &bull; ALL 4 SCIENCES", color:"#2dd4bf", title:"Unified Living Systems Lab (All 4 Sciences)", syllabus:["Earth + Physics","Chemistry + Biology","Closed-Loop Systems"], principle:"Unites solar photons, 48V LiFePO4 storage, potable water pH, living soil humus, and human cellular ATP vitality.", app:"apps/unified-living-systems-lab.html", seo:"tools/unified-living-systems-virtual-lab.html"}
+];
+
+function renderLabs(dept){
+  const grid = document.getElementById('labGrid');
+  const list = dept === 'all' ? labs : labs.filter(l => l.dept === dept);
+  grid.innerHTML = list.map(l => `
+    <div class="card">
+      <div>
+        <span style="font-size:11px;font-weight:800;color:${l.color};letter-spacing:.06em">LAB ${l.num} &bull; ${l.tag}</span>
+        <h3 style="margin:6px 0;font-size:18px">${l.title}</h3>
+        <div>${l.syllabus.map(s => `<span class="pill">${s}</span>`).join('')}</div>
+        <p style="font-size:13px;color:#cbd5e1;margin:8px 0 14px">${l.principle}</p>
+      </div>
+      <div>
+        <a href="${l.app}" class="btn">Launch Lab &rarr;</a>
+        <a href="${l.seo}" class="btn-sec">Embed &amp; Guide</a>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterLabs(dept, btn){
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLabs(dept);
+}
+
+const questions = [
+  {q:"1. [Physics] By how much does upgrading a solar battery bus from 12V to 48V reduce resistive copper cable heat loss (I?R) for the same power load?", opts:["2x reduction","4x reduction","16x reduction"], ans:2},
+  {q:"2. [Chemistry] Why does applying NPK fertilizer to strongly acidic soil (pH 4.8) give poor crop yield?", opts:["Phosphorus becomes chemically locked out","Nitrogen evaporates immediately","Potassium turns into pure metal"], ans:0},
+  {q:"3. [Biology] How many ATP molecules does aerobic cellular respiration produce per glucose molecule compared to anaerobic glycolysis?", opts:["2 ATP vs 2 ATP","~30 ATP vs 2 ATP","100 ATP vs 50 ATP"], ans:1},
+  {q:"4. [Earth Science] How much rainwater falls onto a 100 m? roof during a 10 mm rain shower (before runoff loss)?", opts:["100 Liters","1,000 Liters","10,000 Liters"], ans:1},
+  {q:"5. [Food Chemistry] Above what surface temperature does Maillard browning create roasted flavor compounds once surface water boils off?", opts:["60?C","100?C","140?C"], ans:2}
+];
+
+document.getElementById('quizContainer').innerHTML = questions.map((item, idx) => `
+  <div class="q-item">
+    <strong style="font-size:14px">${item.q}</strong>
+    <select id="q-${idx}">
+      <option value="-1">-- Select your answer --</option>
+      ${item.opts.map((o, oi) => `<option value="${oi}">${o}</option>`).join('')}
+    </select>
+  </div>
+`).join('');
+
+function gradeQuiz(){
+  let score = 0;
+  questions.forEach((item, idx) => {
+    const val = parseInt(document.getElementById('q-' + idx).value, 10);
+    if(val === item.ans) score++;
+  });
+  const el = document.getElementById('quizResult');
+  el.textContent = `You scored ${score} / ${questions.length}! ` + (score === 5 ? "First-principles mastery across all 4 sciences!" : "Review any highlighted lab above and try again.");
+}
+
+renderLabs('all');
+</script>
+</body>
+</html>
