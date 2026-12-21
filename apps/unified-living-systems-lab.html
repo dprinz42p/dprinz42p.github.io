@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Unified Living Systems Lab | Physics + Chemistry + Biology + Earth Science</title>
+<meta name="description" content="Grand synthesis simulator uniting Earth Science, Physics, Chemistry, and Cellular Biology to model self-sustaining energy, clean water, soil fertility, and human health.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/unified-living-systems-lab.html">
+<style>
+:root{--bg:#060a12;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--emerald:#10b981;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:1020px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#064e3b 35%,#0369a1 70%,#3b0764 100%);border:1px solid #14b8a6;padding:28px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:center}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+canvas{width:100%;height:260px;background:#04070e;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range]{width:100%;padding:8px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:4px 0 10px}
+.pillar{background:#090f1d;border:1px solid #1e293b;padding:14px;border-radius:12px}
+.nav-pill{display:inline-block;background:#1e293b;color:#e2e8f0;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;margin:3px}
+.nav-pill:hover{background:#14b8a6;color:#06201e}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#5eead4;letter-spacing:.08em">NEXUS GRAND SYNTHESIS &bull; PHYSICS + CHEMISTRY + BIOLOGY + EARTH SCIENCE</span>
+  <h1 style="margin:6px 0 8px;font-size:27px">Unified Living Systems Lab: How All Four Sciences Power Everyday Life</h1>
+  <p style="margin:0;color:#e2e8f0;font-size:14px">Nature never separates Physics, Chemistry, Biology, and Earth Science. Adjust solar radiation, rainfall, soil humus, and clean storage below to watch energy, water, nutrients, and cellular life flow as one connected system.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Closed-Loop Energy, Water, Soil &amp; Cellular Vitality Simulator</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="sysCanvas" width="460" height="260"></canvas>
+      <div style="text-align:center;margin-top:8px">
+        <span style="font-size:12px;color:#94a3b8;font-weight:700">UNIFIED LIVING SYSTEMS RESILIENCE INDEX: </span>
+        <strong id="unityScore" style="font-size:18px;color:#2dd4bf">92% &bull; Thriving Closed-Loop Ecosystem</strong>
+      </div>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">1. [Earth + Physics] Daily Solar Irradiance: <span id="uSunVal" style="color:#f59e0b">5.5 Peak Sun Hours</span></label>
+      <input type="range" id="uSun" min="2.0" max="6.5" step="0.5" value="5.5" oninput="updateUnity()">
+
+      <label style="font-size:13px;font-weight:700">2. [Earth + Chemistry] Rainwater Capture &amp; pH Filtration: <span id="uWaterVal" style="color:#38bdf8">85% Clean Potable</span></label>
+      <input type="range" id="uWater" min="30" max="100" step="5" value="85" oninput="updateUnity()">
+
+      <label style="font-size:13px;font-weight:700">3. [Chemistry + Earth] Soil Humus &amp; N-P-K Solubility: <span id="uSoilVal" style="color:#10b981">80% Balanced</span></label>
+      <input type="range" id="uSoil" min="25" max="100" step="5" value="80" oninput="updateUnity()">
+
+      <label style="font-size:13px;font-weight:700">4. [Physics + Chemistry] 48V LiFePO&#8324; Storage &amp; Insulation: <span id="uStoreVal" style="color:#c084fc">90% Efficient</span></label>
+      <input type="range" id="uStore" min="30" max="100" step="5" value="90" oninput="updateUnity()">
+    </div>
+  </div>
+
+  <div class="grid4">
+    <div class="pillar" style="border-top:3px solid #38bdf8">
+      <div style="font-size:11px;font-weight:800;color:#38bdf8">EARTH SCIENCE</div>
+      <div id="earthOut" style="font-size:14px;font-weight:700;margin-top:4px">Aquifer &amp; Topsoil Recharged</div>
+      <div style="font-size:12px;color:#94a3b8;margin-top:4px">Captures solar radiation and rainfall into groundwater and soil carbon.</div>
+    </div>
+    <div class="pillar" style="border-top:3px solid #f59e0b">
+      <div style="font-size:11px;font-weight:800;color:#f59e0b">APPLIED PHYSICS</div>
+      <div id="physOut" style="font-size:14px;font-weight:700;margin-top:4px">48V Clean Power &amp; Gravity Flow</div>
+      <div style="font-size:12px;color:#94a3b8;margin-top:4px">Converts photons (eV) into low-loss electricity and passive cooling.</div>
+    </div>
+    <div class="pillar" style="border-top:3px solid #10b981">
+      <div style="font-size:11px;font-weight:800;color:#10b981">APPLIED CHEMISTRY</div>
+      <div id="chemOut" style="font-size:14px;font-weight:700;margin-top:4px">pH 7.0 Water &amp; LiFePO&#8324; Redox</div>
+      <div style="font-size:12px;color:#94a3b8;margin-top:4px">Stores electrons safely, purifies water ions, and unlocks soil N-P-K.</div>
+    </div>
+    <div class="pillar" style="border-top:3px solid #c084fc">
+      <div style="font-size:11px;font-weight:800;color:#c084fc">CELLULAR BIOLOGY</div>
+      <div id="bioOut" style="font-size:14px;font-weight:700;margin-top:4px">Isotonic Cells &amp; 30-ATP Vitality</div>
+      <div style="font-size:12px;color:#94a3b8;margin-top:4px">Fuels human hydration, gut microbiome SCFAs, sleep repair, and immunity.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:18px">Explore All 15 Individual Nexus Science Labs</h2>
+  <div>
+    <a href="cellular-bio-lab.html" class="nav-pill">1. Cell Membrane &amp; DNA Lab</a>
+    <a href="circadian-sleep-lab.html" class="nav-pill">2. Circadian Sleep Lab</a>
+    <a href="immune-defense-lab.html" class="nav-pill">3. Immune Defense Lab</a>
+    <a href="neural-synapse-lab.html" class="nav-pill">4. Neural Synapse Lab</a>
+    <a href="microbiome-nutrition-lab.html" class="nav-pill">5. Gut Microbiome Lab</a>
+    <a href="oxygen-circulation-lab.html" class="nav-pill">6. Red Blood Cell Oxygen Lab</a>
+    <a href="chemistry-everyday-lab.html" class="nav-pill">7. pH, Water &amp; Battery Chemistry</a>
+    <a href="food-chemistry-lab.html" class="nav-pill">8. Food &amp; Preservation Chemistry</a>
+    <a href="soil-water-chemistry-lab.html" class="nav-pill">9. Soil pH &amp; Hard Water Chemistry</a>
+    <a href="physics-everyday-lab.html" class="nav-pill">10. Circuits, Waves &amp; Fluid Physics</a>
+    <a href="thermodynamics-heat-lab.html" class="nav-pill">11. Thermodynamics &amp; Insulation</a>
+    <a href="optics-photons-lab.html" class="nav-pill">12. Solar Photons &amp; Lens Optics</a>
+    <a href="water-cycle-aquifer-lab.html" class="nav-pill">13. Water Cycle &amp; Aquifer Lab</a>
+    <a href="soil-carbon-compost-lab.html" class="nav-pill">14. Soil Carbon &amp; Composting</a>
+    <a href="solar-weather-microgrid-lab.html" class="nav-pill">15. Solar Irradiance &amp; Microgrid</a>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">&larr; Back to Nexus Labs Ecosystem Home</a></p>
+
+<script>
+const canvas = document.getElementById('sysCanvas');
+const ctx = canvas.getContext('2d');
+let flowAngle = 0;
+
+function getMetrics(){
+  const sun = parseFloat(document.getElementById('uSun').value);
+  const water = parseInt(document.getElementById('uWater').value, 10);
+  const soil = parseInt(document.getElementById('uSoil').value, 10);
+  const store = parseInt(document.getElementById('uStore').value, 10);
+  const sunPct = Math.round((sun / 6.5) * 100);
+  const total = Math.round((sunPct + water + soil + store) / 4);
+  return {sun, water, soil, store, total};
+}
+
+function updateUnity(){
+  const {sun, water, soil, store, total} = getMetrics();
+  document.getElementById('uSunVal').textContent = sun.toFixed(1) + " Peak Sun Hours";
+  document.getElementById('uWaterVal').textContent = water + "% Clean Potable";
+  document.getElementById('uSoilVal').textContent = soil + "% Balanced";
+  document.getElementById('uStoreVal').textContent = store + "% Efficient";
+
+  const uEl = document.getElementById('unityScore');
+  uEl.textContent = total >= 80
+    ? `${total}% ? Thriving Closed-Loop Ecosystem`
+    : (total >= 55 ? `${total}% ? Moderate System Balance` : `${total}% ? Resource Bottleneck Detected`);
+  uEl.style.color = total >= 80 ? "#2dd4bf" : (total >= 55 ? "#f59e0b" : "#fb7185");
+
+  document.getElementById('earthOut').textContent = water >= 70 && soil >= 70 ? "Aquifer & Topsoil Recharged" : "Low Soil Moisture / Runoff";
+  document.getElementById('physOut').textContent = sun >= 4.5 && store >= 70 ? "48V Clean Power & Gravity Flow" : "Constrained Photon / Storage Yield";
+  document.getElementById('chemOut').textContent = water >= 70 && store >= 70 ? "pH 7.0 Water & LiFePO4 Redox" : "Suboptimal Ion / Redox Buffer";
+  document.getElementById('bioOut').textContent = total >= 75 ? "Isotonic Cells & 30-ATP Vitality" : "Cellular Hydration / Energy Stress";
+}
+
+function drawLoop(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const {total} = getMetrics();
+  const cx = canvas.width / 2, cy = canvas.height / 2, r = 84;
+
+  // Connecting energy/matter loop ring
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.lineWidth = 3; ctx.strokeStyle = "rgba(45, 212, 191, 0.25)"; ctx.stroke();
+
+  // Flowing energy packets around all 4 nodes
+  const speed = 0.01 + (total / 100) * 0.025;
+  flowAngle = (flowAngle + speed) % (Math.PI * 2);
+  for(let i = 0; i < 8; i++){
+    const a = flowAngle + (i / 8) * Math.PI * 2;
+    ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 4, 0, Math.PI * 2);
+    ctx.fillStyle = "#2dd4bf"; ctx.fill();
+  }
+
+  const nodes = [
+    {label: "EARTH", sub: "Sun & Rain", ang: -Math.PI / 2, color: "#38bdf8"},
+    {label: "PHYSICS", sub: "Photons & 48V", ang: 0, color: "#f59e0b"},
+    {label: "CHEMISTRY", sub: "pH & LiFePO4", ang: Math.PI / 2, color: "#10b981"},
+    {label: "BIOLOGY", sub: "Cells & ATP", ang: Math.PI, color: "#c084fc"}
+  ];
+
+  nodes.forEach(n => {
+    const nx = cx + Math.cos(n.ang) * r;
+    const ny = cy + Math.sin(n.ang) * r;
+    ctx.beginPath(); ctx.arc(nx, ny, 34, 0, Math.PI * 2);
+    ctx.fillStyle = "#090f1d"; ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = n.color; ctx.stroke();
+    ctx.fillStyle = n.color; ctx.font = "bold 10px system-ui"; ctx.textAlign = "center";
+    ctx.fillText(n.label, nx, ny - 2);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "9px system-ui";
+    ctx.fillText(n.sub, nx, ny + 11);
+  });
+
+  ctx.fillStyle = "#f8fafc"; ctx.font = "bold 12px system-ui"; ctx.textAlign = "center";
+  ctx.fillText("EVERYDAY", cx, cy - 4);
+  ctx.fillText("LIVING", cx, cy + 12);
+
+  requestAnimationFrame(drawLoop);
+}
+
+updateUnity();
+drawLoop();
+</script>
+</body>
+</html>
