@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Architectural Proportion, Interior Flow &amp; Geometric Pattern Lab</title>
+<meta name="description" content="Interactive spatial arts and architecture simulator exploring room aspect ratios, daylighting balance, ergonomic flow, and rotational geometric pattern symmetry.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/spatial-architecture-arts-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--rose:#f43f5e;--sky:#38bdf8;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#78350f 50%,#881337 100%);border:1px solid #f59e0b;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:260px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#fcd34d;letter-spacing:.08em">NEXUS VISUAL &amp; SPATIAL ARTS SUITE &bull; ARCHITECTURE &amp; GEOMETRIC PATTERN LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Architectural Proportion, Interior Spatial Flow &amp; Geometric Pattern Lab</h1>
+  <p style="margin:0;color:#fef3c7;font-size:14px">Architecture is habitable sculpture. Explore how room proportions, window daylighting ratios, and rotational geometric symmetry create calm, functional, and inspiring spaces.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Room Proportion, Daylighting &amp; Ergonomic Flow Simulator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Room Length: <span id="lenVal" style="color:#f59e0b">6.5 meters</span></label>
+      <input type="range" id="lenSlider" min="3.0" max="12.0" step="0.5" value="6.5" oninput="updateRoom()">
+
+      <label style="font-size:13px;font-weight:700">Room Width: <span id="widVal" style="color:#38bdf8">4.0 meters</span></label>
+      <input type="range" id="widSlider" min="2.5" max="10.0" step="0.5" value="4.0" oninput="updateRoom()">
+
+      <label style="font-size:13px;font-weight:700">Window-to-Floor Glazing Ratio: <span id="winVal" style="color:#2dd4bf">22%</span></label>
+      <input type="range" id="winSlider" min="8" max="45" step="2" value="22" oninput="updateRoom()">
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">FLOOR AREA &amp; ARCHITECTURAL ASPECT RATIO</div>
+        <div id="roomStat" style="font-size:19px;font-weight:800;color:#2dd4bf">26.0 m&sup2; &bull; 1 : 1.63 (Golden Rectangle Harmony)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">DAYLIGHTING &amp; SPATIAL COMFORT INSIGHT</div>
+        <div id="roomNote" style="font-size:13px;color:#cbd5e1">A 20%&ndash;25% window-to-floor ratio floods rooms with soft natural daylight while avoiding excessive solar heat gain; maintaining 0.9m walkways prevents furniture bottlenecks.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Rotational Geometric Tessellation &amp; Rosette Symmetry Studio</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="geoCanvas" width="460" height="260"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Rotational Symmetry Order: <span id="symVal" style="color:#f59e0b">8-Fold Octagonal Symmetry</span></label>
+      <input type="range" id="symSlider" min="4" max="16" step="2" value="8" oninput="drawGeo()">
+
+      <label style="font-size:13px;font-weight:700">Concentric Geometric Rings: <span id="ringVal" style="color:#38bdf8">4 Layers</span></label>
+      <input type="range" id="ringSlider" min="2" max="7" step="1" value="4" oninput="drawGeo()">
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CULTURAL &amp; MATHEMATICAL DESIGN TRADITION</div>
+        <div style="font-size:13px;color:#cbd5e1">From West African Adinkra &amp; woven Kente geometry to Islamic tilework and Gothic rose windows, rotational symmetry creates visual rhythm and meditative balance.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="visual-color-arts-lab.html" style="color:#fda4af;font-weight:700;text-decoration:none">&larr; Color &amp; Typography Lab</a> &bull; <a href="perspective-light-arts-lab.html" style="color:#f0abfc;font-weight:700;text-decoration:none">Perspective Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateRoom(){
+  const l = parseFloat(document.getElementById('lenSlider').value);
+  const w = parseFloat(document.getElementById('widSlider').value);
+  const win = parseInt(document.getElementById('winSlider').value, 10);
+  document.getElementById('lenVal').textContent = l.toFixed(1) + " meters";
+  document.getElementById('widVal').textContent = w.toFixed(1) + " meters";
+  document.getElementById('winVal').textContent = win + "%";
+
+  const area = l * w;
+  const ratio = Math.max(l, w) / Math.min(l, w);
+  const propLabel = ratio <= 1.15 ? "Balanced Square" : (ratio <= 1.75 ? "Golden / Harmonic Rectangle" : "Elongated Gallery Corridor");
+  document.getElementById('roomStat').innerHTML = `${area.toFixed(1)} m&sup2; &bull; 1 : ${ratio.toFixed(2)} (${propLabel})`;
+}
+
+function drawGeo(){
+  const c = document.getElementById('geoCanvas');
+  const ctx = c.getContext('2d');
+  const n = parseInt(document.getElementById('symSlider').value, 10);
+  const layers = parseInt(document.getElementById('ringSlider').value, 10);
+  document.getElementById('symVal').textContent = `${n}-Fold Rotational Symmetry`;
+  document.getElementById('ringVal').textContent = `${layers} Layers`;
+
+  ctx.clearRect(0, 0, c.width, c.height);
+  const cx = c.width / 2, cy = c.height / 2;
+  const colors = ["#14b8a6", "#f59e0b", "#f43f5e", "#38bdf8", "#a855f7", "#10b981", "#eab308"];
+
+  for(let layer = layers; layer >= 1; layer--){
+    const rad = (layer / layers) * 105;
+    ctx.strokeStyle = colors[(layer - 1) % colors.length];
+    ctx.lineWidth = 1.8;
+
+    for(let i = 0; i < n; i++){
+      const a1 = (i / n) * Math.PI * 2;
+      const a2 = ((i + 1) / n) * Math.PI * 2;
+      const midA = (a1 + a2) / 2;
+      const x1 = cx + Math.cos(a1) * rad, y1 = cy + Math.sin(a1) * rad;
+      const x2 = cx + Math.cos(a2) * rad, y2 = cy + Math.sin(a2) * rad;
+      const xm = cx + Math.cos(midA) * (rad * 0.62), ym = cy + Math.sin(midA) * (rad * 0.62);
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x1, y1);
+      ctx.lineTo(xm, ym);
+      ctx.lineTo(x2, y2);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+}
+
+updateRoom();
+drawGeo();
+</script>
+</body>
+</html>
