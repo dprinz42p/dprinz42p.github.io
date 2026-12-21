@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Red Blood Cell Oxygen Transport &amp; Capillary Flow Lab</title>
+<meta name="description" content="Interactive cellular physiology simulator visualizing red blood cell hemoglobin oxygen binding, capillary flow velocity, hydration viscosity, and tissue O2 delivery.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/oxygen-circulation-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--crimson:#ef4444;--indigo:#6366f1;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#7f1d1d 55%,#1e1b4b 100%);border:1px solid #ef4444;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:280px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#fca5a5;letter-spacing:.08em">NEXUS LIFE SCIENCES &amp; CELLULAR LAB &bull; CELLULAR RESPIRATION &amp; CIRCULATION</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Red Blood Cell Oxygen Transport &amp; Capillary Flow Lab</h1>
+  <p style="margin:0;color:#fee2e2;font-size:14px">Every mitochondrion across your 37 trillion cells depends on red blood cells (erythrocytes) packed with hemoglobin to ferry oxygen from your lungs to active tissues. Explore how breathing, hydration, and nutrition drive cellular oxygenation.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Interactive Microvascular Loop &amp; Hemoglobin O&#8322; Unloading</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="oxyCanvas" width="460" height="280"></canvas>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:8px">
+        <span style="color:#ef4444;font-weight:700">&#9679; Oxygenated RBC (HbO&#8322;)</span>
+        <span style="color:#818cf8;font-weight:700">&#9679; Deoxygenated RBC (Venous)</span>
+        <span style="color:#38bdf8;font-weight:700">&#9679; Diffusing O&#8322; Molecules</span>
+      </div>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Physical Activity &amp; Tissue O&#8322; Demand</label>
+      <select id="actMode" onchange="updateOxy()">
+        <option value="rest">Resting &amp; Steady Nasal Breathing (Balanced Flow)</option>
+        <option value="walk">Brisk Walking / Light Movement (Elevated Cardiac Output)</option>
+        <option value="sprint">High-Intensity Sprint (Peak Tissue O&#8322; Extraction)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Hydration &amp; Microvascular Fluidity: <span id="hydVal" style="color:#38bdf8">90% (Optimal Viscosity)</span></label>
+      <input type="range" id="hydSlider" min="35" max="100" step="5" value="90" oninput="updateOxy()">
+
+      <label style="font-size:13px;font-weight:700">Hemoglobin / Iron O&#8322;-Carrying Density: <span id="hbVal" style="color:#ef4444">95%</span></label>
+      <input type="range" id="hbSlider" min="50" max="100" step="5" value="95" oninput="updateOxy()">
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">TISSUE CELLULAR OXYGENATION INDEX</div>
+        <div id="oxyStat" style="font-size:20px;font-weight:800;color:#2dd4bf">94% &bull; Full Mitochondrial O&#8322; Supply</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CELLULAR MECHANISM &amp; EVERYDAY LIVING INSIGHT</div>
+        <div id="oxyNote" style="font-size:13px;color:#cbd5e1">Each red blood cell carries ~270 million hemoglobin molecules; steady hydration keeps plasma fluid so RBCs glide single-file through microscopic capillaries.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="cellular-bio-lab.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Cell &amp; DNA Lab</a> &bull; <a href="circadian-sleep-lab.html" style="color:#a5b4fc;font-weight:700;text-decoration:none">Circadian Lab</a> &bull; <a href="immune-defense-lab.html" style="color:#fb7185;font-weight:700;text-decoration:none">Immune Lab</a> &bull; <a href="neural-synapse-lab.html" style="color:#d8b4fe;font-weight:700;text-decoration:none">Neural Lab</a> &bull; <a href="microbiome-nutrition-lab.html" style="color:#6ee7b7;font-weight:700;text-decoration:none">Microbiome Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Home &rarr;</a></p>
+
+<script>
+const canvas = document.getElementById('oxyCanvas');
+const ctx = canvas.getContext('2d');
+const rbcs = Array.from({length: 14}, (_, i) => ({t: i / 14}));
+let o2Sparks = [];
+
+function getOxyMetrics(){
+  const mode = document.getElementById('actMode').value;
+  const hyd = parseInt(document.getElementById('hydSlider').value, 10);
+  const hb = parseInt(document.getElementById('hbSlider').value, 10);
+  const demandBoost = mode === 'sprint' ? 1.55 : (mode === 'walk' ? 1.25 : 1.0);
+  const flowSpeed = (0.0022 * demandBoost) * (0.55 + (hyd / 100) * 0.55);
+  const index = Math.max(30, Math.min(100, Math.round((hb * 0.55 + hyd * 0.45) - (mode === 'sprint' && hyd < 65 ? 12 : 0))));
+  return {mode, hyd, hb, flowSpeed, index};
+}
+
+function updateOxy(){
+  const {mode, hyd, hb, index} = getOxyMetrics();
+  document.getElementById('hydVal').textContent = hyd + (hyd >= 75 ? "% (Optimal Viscosity)" : "% (Higher Viscosity)");
+  document.getElementById('hbVal').textContent = hb + "%";
+
+  const sEl = document.getElementById('oxyStat');
+  const nEl = document.getElementById('oxyNote');
+  if(index >= 80){
+    sEl.textContent = `${index}% ? Full Mitochondrial O2 Supply`;
+    sEl.style.color = "#2dd4bf";
+    nEl.textContent = "Low plasma viscosity and healthy hemoglobin allow rapid oxygen unloading into muscle and brain mitochondria for peak aerobic ATP output.";
+  } else if(index >= 60){
+    sEl.textContent = `${index}% ? Moderate Microvascular Delivery`;
+    sEl.style.color = "#f59e0b";
+    nEl.textContent = "Increasing water intake lowers blood viscosity, helping red blood cells traverse narrow capillaries faster during physical exertion.";
+  } else {
+    sEl.textContent = `${index}% ? Constrained Capillary O2 Flow`;
+    sEl.style.color = "#fb7185";
+    nEl.textContent = "Dehydration thickens plasma and slows capillary transit, reducing oxygen delivery per minute to working cells.";
+  }
+}
+
+function loopPoint(t){
+  // Rounded stadium capillary loop: top = arterial (lungs -> tissue), bottom = venous (tissue -> lungs)
+  const cx = canvas.width / 2, cy = canvas.height / 2;
+  const rx = 165, ry = 76;
+  const ang = t * Math.PI * 2;
+  return {
+    x: cx + Math.cos(ang) * rx,
+    y: cy + Math.sin(ang) * ry,
+    ang
+  };
+}
+
+function drawOxy(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const {flowSpeed, hb} = getOxyMetrics();
+  const cx = canvas.width / 2, cy = canvas.height / 2;
+
+  // Draw Alveolar Lung Zone (left) and Active Tissue Zone (right)
+  ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
+  ctx.beginPath(); ctx.arc(62, cy, 48, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#7dd3fc"; ctx.font = "bold 11px system-ui";
+  ctx.fillText("LUNGS (O2 IN)", 22, cy - 54);
+
+  ctx.fillStyle = "rgba(20, 184, 166, 0.12)";
+  ctx.beginPath(); ctx.arc(canvas.width - 62, cy, 48, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#5eead4";
+  ctx.fillText("TISSUE CELLS", canvas.width - 102, cy - 54);
+
+  // Capillary vessel track
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 165, 76, 0, 0, Math.PI * 2);
+  ctx.lineWidth = 22;
+  ctx.strokeStyle = "rgba(30, 41, 59, 0.85)";
+  ctx.stroke();
+
+  // Move & draw Red Blood Cells
+  rbcs.forEach(r => {
+    r.t = (r.t + flowSpeed) % 1;
+    const pt = loopPoint(r.t);
+    // Top half (t in 0.5..1.0) is oxygenated arterial; bottom half (0..0.5) is venous return
+    const isOxygenated = r.t > 0.5;
+    ctx.beginPath();
+    ctx.ellipse(pt.x, pt.y, 9, 5.5, pt.ang + Math.PI / 2, 0, Math.PI * 2);
+    ctx.fillStyle = isOxygenated ? "#ef4444" : "#818cf8";
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = isOxygenated ? "#fca5a5" : "#c7d2fe";
+    ctx.stroke();
+
+    // Unload O2 molecule when passing right-hand tissue zone (t near 0.0 / 1.0)
+    if((r.t > 0.96 || r.t < 0.03) && Math.random() < 0.18 * (hb / 100)){
+      o2Sparks.push({x: pt.x + 10, y: pt.y + (Math.random() - 0.5) * 14, vx: 1.1 + Math.random(), life: 26});
+    }
+  });
+
+  // Draw diffusing O2 molecules entering tissue cells
+  for(let i = o2Sparks.length - 1; i >= 0; i--){
+    const s = o2Sparks[i];
+    s.x += s.vx; s.life--;
+    ctx.beginPath(); ctx.arc(s.x, s.y, 3, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(56, 189, 248, ${s.life / 26})`; ctx.fill();
+    if(s.life <= 0) o2Sparks.splice(i, 1);
+  }
+
+  requestAnimationFrame(drawOxy);
+}
+
+updateOxy();
+drawOxy();
+</script>
+</body>
+</html>
