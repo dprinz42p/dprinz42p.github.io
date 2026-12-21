@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Food Chemistry, Cooking Heat &amp; Preservation Lab</title>
+<meta name="description" content="Interactive food chemistry simulator exploring Maillard browning temperatures, osmotic &amp; acidic food preservation without refrigeration, and protein/starch cooking science.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/food-chemistry-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--sky:#38bdf8;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#7c2d12 55%,#064e3b 100%);border:1px solid #f59e0b;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#fed7aa;letter-spacing:.08em">NEXUS APPLIED CHEMISTRY SUITE &bull; FOOD &amp; KITCHEN CHEMISTRY LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Food Chemistry, Cooking Heat &amp; Preservation Lab</h1>
+  <p style="margin:0;color:#ffedd5;font-size:14px">Every kitchen is a molecular laboratory. Explore how temperature triggers protein denaturation and Maillard browning?and how water activity (a&#8343;), salt, and acidity preserve food safely without constant refrigeration.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Thermal Cooking Chemistry Thermometer (60&deg;C &ndash; 220&deg;C)</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Cooking Surface / Core Temperature: <span id="tempVal" style="color:#f59e0b">150&deg;C</span></label>
+      <input type="range" id="tempSlider" min="55" max="220" step="5" value="150" oninput="updateHeat()">
+      <p style="font-size:13px;color:#94a3b8">Water boils at 100&deg;C?so Maillard flavor browning only begins once surface moisture evaporates above 140&deg;C.</p>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">DOMINANT MOLECULAR REACTION</div>
+        <div id="heatStage" style="font-size:18px;font-weight:800;color:#2dd4bf">Maillard Reaction (Amino Acids + Reducing Sugars)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">EVERYDAY KITCHEN SCIENCE INSIGHT</div>
+        <div id="heatNote" style="font-size:13px;color:#cbd5e1">Between 140&deg;C and 165&deg;C, amino acids react with reducing sugars to create hundreds of golden-brown aroma and flavor compounds without burning.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Off-Grid Food Preservation &amp; Water Activity (a&#8343;) Simulator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Salt / Sugar Curing Concentration: <span id="saltVal" style="color:#38bdf8">10%</span></label>
+      <input type="range" id="saltSlider" min="0" max="25" step="1" value="10" oninput="updatePreserve()">
+
+      <label style="font-size:13px;font-weight:700">Acidity / Fermentation Level (pH): <span id="foodPhVal" style="color:#2dd4bf">pH 4.4</span></label>
+      <input type="range" id="foodPhSlider" min="3.2" max="7.0" step="0.2" value="4.4" oninput="updatePreserve()">
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">SPOILAGE MICROBE INHIBITION &amp; SHELF STABILITY</div>
+        <div id="shelfStat" style="font-size:18px;font-weight:800;color:#2dd4bf">High Stability (pH &le; 4.6 + Osmotic Lock)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">PRESERVATION MECHANISM</div>
+        <div id="shelfNote" style="font-size:13px;color:#cbd5e1">Lowering pH below 4.6 (via vinegar or natural lactic acid fermentation) plus salt/drying binds free water molecules so spoilage bacteria cannot multiply.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="chemistry-everyday-lab.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; pH &amp; Battery Chemistry Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateHeat(){
+  const t = parseInt(document.getElementById('tempSlider').value, 10);
+  document.getElementById('tempVal').innerHTML = t + "&deg;C";
+  const st = document.getElementById('heatStage');
+  const nt = document.getElementById('heatNote');
+  if(t < 85){
+    st.textContent = "Protein Unfolding & Denaturation (60?C ? 80?C)";
+    st.style.color = "#38bdf8";
+    nt.textContent = "Gentle heat uncoils folded egg and meat proteins so they bond into tender gels without squeezing out moisture.";
+  } else if(t <= 105){
+    st.textContent = "Starch Gelatinization & Simmering (85?C ? 100?C)";
+    st.style.color = "#2dd4bf";
+    nt.textContent = "Starch granules in rice, yam, and garri absorb hot water and swell into digestible gels; temperature stays pinned at 100?C until water boils off.";
+  } else if(t < 140){
+    st.textContent = "Surface Dehydration Zone (105?C ? 139?C)";
+    st.style.color = "#f59e0b";
+    nt.textContent = "Surface water vaporizes rapidly, preparing food surfaces to cross the 140?C Maillard browning threshold.";
+  } else if(t <= 175){
+    st.textContent = "Maillard Browning & Caramelization Peak (140?C ? 175?C)";
+    st.style.color = "#2dd4bf";
+    nt.textContent = "Optimal roasting and frying zone: amino acids and sugars form rich roasted flavors and golden crust while sugars caramelize around 160?C.";
+  } else {
+    st.textContent = "Pyrolysis & Carbonization Risk (> 180?C)";
+    st.style.color = "#fb7185";
+    nt.textContent = "Excessive heat breaks organic molecules down into bitter black carbon and smoke?lowering heat preserves nutrients and flavor.";
+  }
+}
+
+function updatePreserve(){
+  const salt = parseInt(document.getElementById('saltSlider').value, 10);
+  const ph = parseFloat(document.getElementById('foodPhSlider').value);
+  document.getElementById('saltVal').textContent = salt + "%";
+  document.getElementById('foodPhVal').textContent = "pH " + ph.toFixed(1);
+  const sEl = document.getElementById('shelfStat');
+  const nEl = document.getElementById('shelfNote');
+
+  if(ph <= 4.6 || salt >= 15){
+    sEl.textContent = "High Ambient Shelf Stability (Pathogens Inhibited)";
+    sEl.style.color = "#2dd4bf";
+    nEl.textContent = "Acidic pH (<= 4.6) or high osmotic salt/sugar concentration denies microbes the free water activity (aw) needed to grow at room temperature.";
+  } else if(ph <= 5.4 || salt >= 8){
+    sEl.textContent = "Moderate Short-Term Preservation";
+    sEl.style.color = "#f59e0b";
+    nEl.textContent = "Slows bacterial division significantly; pairing mild salting with sun/oven drying or refrigeration extends storage safely.";
+  } else {
+    sEl.textContent = "High Moisture & Neutral pH (Rapid Spoilage Window)";
+    sEl.style.color = "#fb7185";
+    nEl.textContent = "High water activity and neutral pH (5.5?7.0) allow rapid microbial growth within hours unless chilled, dried, or fermented.";
+  }
+}
+
+updateHeat();
+updatePreserve();
+</script>
+</body>
+</html>
