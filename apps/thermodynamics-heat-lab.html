@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Thermodynamics, Solar Heat &amp; Building Insulation Lab</title>
+<meta name="description" content="Interactive thermodynamics simulator modeling building heat gain (Q = U*A*dT), cool-roof insulation savings, and zero-electricity evaporative cooling.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/thermodynamics-heat-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--sky:#38bdf8;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#9a3412 55%,#1e3a8a 100%);border:1px solid #f97316;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#fed7aa;letter-spacing:.08em">NEXUS APPLIED PHYSICS SUITE &bull; THERMODYNAMICS &amp; HEAT TRANSFER LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Thermodynamics, Solar Heat &amp; Building Insulation Lab</h1>
+  <p style="margin:0;color:#ffedd5;font-size:14px">Heat always flows from warmer bodies to cooler ones via conduction, convection, and radiation. Test how roof reflectivity, ceiling insulation, and evaporative cooling cut heat gain and save energy.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Building Roof &amp; Wall Heat Gain Simulator (Q = U &times; A &times; &Delta;T)</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Roof &amp; Ceiling Thermal Envelope</label>
+      <select id="roofType" onchange="updateThermo()">
+        <option value="bare">Bare Metal Roof + No Ceiling Insulation (U = 4.2 W/m&sup2;K)</option>
+        <option value="standard" selected>Standard Roof + POP/PVC Ceiling (U = 1.8 W/m&sup2;K)</option>
+        <option value="insulated">Reflective Cool-Roof + 50mm Mineral Wool/Foam (U = 0.55 W/m&sup2;K)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Outdoor Peak Temperature: <span id="outTempVal" style="color:#f59e0b">35&deg;C</span> (Target Indoor: 24&deg;C)</label>
+      <input type="range" id="outTempSlider" min="26" max="44" step="1" value="35" oninput="updateThermo()">
+
+      <label style="font-size:13px;font-weight:700">Roof / Room Surface Area: <span id="areaVal" style="color:#38bdf8">60 m&sup2;</span></label>
+      <input type="range" id="areaSlider" min="20" max="200" step="10" value="60" oninput="updateThermo()">
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">SOLAR &amp; CONDUCTIVE HEAT ENTERING ROOM</div>
+        <div id="heatWattStat" style="font-size:22px;font-weight:800;color:#2dd4bf">1,188 Watts Thermal Gain</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">THERMODYNAMIC &amp; SOLAR AC SIZING INSIGHT</div>
+        <div id="thermoNote" style="font-size:13px;color:#cbd5e1">Adding reflective roof paint and ceiling insulation cuts conductive heat transfer by ~70%?allowing a smaller inverter and solar battery bank to cool the same room.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Zero-Electricity Evaporative Cooling Lab (Latent Heat of Vaporization)</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Ambient Air Temperature: <span id="airTempVal" style="color:#f59e0b">34&deg;C</span></label>
+      <input type="range" id="airTempSlider" min="25" max="45" step="1" value="34" oninput="updateEvap()">
+
+      <label style="font-size:13px;font-weight:700">Relative Air Humidity: <span id="humVal" style="color:#38bdf8">35% (Dry Harmattan / Arid Air)</span></label>
+      <input type="range" id="humSlider" min="15" max="90" step="5" value="35" oninput="updateEvap()">
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">COOLED CLAY POT / EVAPORATIVE TEMPERATURE</div>
+        <div id="evapStat" style="font-size:21px;font-weight:800;color:#2dd4bf">24.2&deg;C (&minus;9.8&deg;C Passive Drop)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">PHASE-CHANGE PHYSICS EXPLAINED</div>
+        <div id="evapNote" style="font-size:13px;color:#cbd5e1">Evaporating 1 gram of water absorbs 2,260 Joules of latent heat from the surrounding clay pot or air?delivering powerful off-grid cooling whenever air humidity is low.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="physics-everyday-lab.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Circuits, Waves &amp; Pressure Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateThermo(){
+  const type = document.getElementById('roofType').value;
+  const outT = parseInt(document.getElementById('outTempSlider').value, 10);
+  const area = parseInt(document.getElementById('areaSlider').value, 10);
+  document.getElementById('outTempVal').innerHTML = outT + "&deg;C";
+  document.getElementById('areaVal').innerHTML = area + " m&sup2;";
+
+  const uMap = {bare: 4.2, standard: 1.8, insulated: 0.55};
+  const u = uMap[type];
+  const dT = Math.max(1, outT - 24);
+  const watts = Math.round(u * area * dT);
+  const bareWatts = Math.round(4.2 * area * dT);
+  const savedPct = Math.round(((bareWatts - watts) / bareWatts) * 100);
+
+  const st = document.getElementById('heatWattStat');
+  const nt = document.getElementById('thermoNote');
+  st.textContent = `${watts.toLocaleString()} Watts Thermal Gain`;
+  st.style.color = type === 'insulated' ? "#2dd4bf" : (type === 'standard' ? "#f59e0b" : "#fb7185");
+  nt.textContent = type === 'bare'
+    ? `Uninsulated metal conducts ${watts.toLocaleString()}W of heat indoors?requiring heavy air-conditioning power.`
+    : `Reduces conductive roof heat gain by ${savedPct}% (${(bareWatts - watts).toLocaleString()}W saved) compared to a bare uninsulated roof.`;
+}
+
+function updateEvap(){
+  const t = parseInt(document.getElementById('airTempSlider').value, 10);
+  const rh = parseInt(document.getElementById('humSlider').value, 10);
+  document.getElementById('airTempVal').innerHTML = t + "&deg;C";
+  const humTag = rh <= 45 ? " (Dry / High Evaporation)" : (rh <= 70 ? " (Moderate Humidity)" : " (Humid / Low Evaporation)");
+  document.getElementById('humVal').textContent = rh + "%" + humTag;
+
+  const drop = Math.max(1.2, ((100 - rh) / 100) * (t - 18) * 0.92);
+  const finalT = t - drop;
+  const st = document.getElementById('evapStat');
+  st.innerHTML = `${finalT.toFixed(1)}&deg;C (&minus;${drop.toFixed(1)}&deg;C Passive Drop)`;
+  st.style.color = drop >= 6 ? "#2dd4bf" : (drop >= 3 ? "#f59e0b" : "#fb7185");
+}
+
+updateThermo();
+updateEvap();
+</script>
+</body>
+</html>
