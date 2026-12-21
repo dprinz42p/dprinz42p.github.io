@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Perspective, Light &amp; Shadow (Chiaroscuro) &amp; 3D Spatial Drawing Lab</title>
+<meta name="description" content="Interactive visual arts simulator exploring 1-point and 2-point linear perspective vanishing points, eye-level horizon lines, and 3D chiaroscuro light and shadow.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/perspective-light-arts-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--rose:#f43f5e;--amber:#f59e0b;--sky:#38bdf8;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#701a75 55%,#1e3a8a 100%);border:1px solid #d946ef;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:260px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#f0abfc;letter-spacing:.08em">NEXUS VISUAL &amp; SPATIAL ARTS SUITE &bull; PERSPECTIVE &amp; CHIAROSCURO LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Perspective, Light &amp; Shadow (Chiaroscuro) &amp; 3D Spatial Drawing Lab</h1>
+  <p style="margin:0;color:#fae8ff;font-size:14px">Every realistic drawing, architectural sketch, and 3D render relies on two foundations: linear perspective converging toward vanishing points and directional light sculpting form through shadow.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Linear Perspective &amp; Vanishing Point Simulator</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="perspCanvas" width="460" height="260"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Perspective Mode</label>
+      <select id="perspMode" onchange="drawPersp()">
+        <option value="1pt" selected>1-Point Perspective (Street / Corridor Depth)</option>
+        <option value="2pt">2-Point Perspective (Architectural Corner View)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Horizon Line (Viewer Eye Level): <span id="horVal" style="color:#f0abfc">46%</span></label>
+      <input type="range" id="horSlider" min="22" max="78" step="2" value="46" oninput="drawPersp()">
+
+      <label style="font-size:13px;font-weight:700">Primary Vanishing Point Shift: <span id="vpVal" style="color:#38bdf8">50% Center</span></label>
+      <input type="range" id="vpSlider" min="20" max="80" step="2" value="50" oninput="drawPersp()">
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">SPATIAL ART &amp; ARCHITECTURAL RULE</div>
+        <div id="perspNote" style="font-size:13px;color:#cbd5e1">All parallel horizontal edges recede toward vanishing points sitting directly on the viewer's eye-level horizon line?lowering the horizon creates dramatic monumental scale.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Chiaroscuro Light Angle &amp; 3D Form Shading Studio</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="lightCanvas" width="460" height="250"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Key Light Horizontal Angle: <span id="azVal" style="color:#f59e0b">-35&deg; (Top-Left Studio Key)</span></label>
+      <input type="range" id="azSlider" min="-75" max="75" step="5" value="-35" oninput="drawLight()">
+
+      <label style="font-size:13px;font-weight:700">Light Elevation Above Horizon: <span id="elVal" style="color:#2dd4bf">45&deg;</span></label>
+      <input type="range" id="elSlider" min="15" max="80" step="5" value="45" oninput="drawLight()">
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">THE 5 ZONES OF LIGHT &amp; FORM</div>
+        <div style="font-size:13px;color:#cbd5e1"><strong>1. Specular Highlight</strong> &rarr; <strong>2. Halftone</strong> &rarr; <strong>3. Core Shadow</strong> (darkest band) &rarr; <strong>4. Reflected Bounce Light</strong> &rarr; <strong>5. Cast Shadow</strong> lengthening as light elevation drops.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="visual-color-arts-lab.html" style="color:#fda4af;font-weight:700;text-decoration:none">&larr; Color &amp; Typography Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function drawPersp(){
+  const c = document.getElementById('perspCanvas');
+  const ctx = c.getContext('2d');
+  const mode = document.getElementById('perspMode').value;
+  const horPct = parseInt(document.getElementById('horSlider').value, 10);
+  const vpPct = parseInt(document.getElementById('vpSlider').value, 10);
+  document.getElementById('horVal').textContent = horPct + "%";
+  document.getElementById('vpVal').textContent = vpPct + "%";
+
+  const hy = (horPct / 100) * c.height;
+  const vpx = (vpPct / 100) * c.width;
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  // Horizon line
+  ctx.strokeStyle = "#f43f5e";
+  ctx.setLineDash([6, 4]);
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(c.width, hy); ctx.stroke();
+  ctx.setLineDash([]);
+
+  if(mode === '1pt'){
+    // Converging rays from VP1
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+    [[0,0],[c.width,0],[0,c.height],[c.width,c.height],[0,hy*0.4],[c.width,hy*0.4]].forEach(([px,py]) => {
+      ctx.beginPath(); ctx.moveTo(vpx, hy); ctx.lineTo(px, py); ctx.stroke();
+    });
+    // 3D architectural box receding to VP1
+    const bx = 70, by = hy - 45, bw = 85, bh = 95;
+    const tx = bx + (vpx - bx) * 0.42, ty = by + (hy - by) * 0.42;
+    const tw = bw * 0.58, th = bh * 0.58;
+    ctx.fillStyle = "rgba(20, 184, 166, 0.22)";
+    ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 2;
+    ctx.strokeRect(tx, ty, tw, th);
+    ctx.beginPath();
+    ctx.moveTo(bx, by); ctx.lineTo(tx, ty);
+    ctx.moveTo(bx + bw, by); ctx.lineTo(tx + tw, ty);
+    ctx.moveTo(bx + bw, by + bh); ctx.lineTo(tx + tw, ty + th);
+    ctx.moveTo(bx, by + bh); ctx.lineTo(tx, ty + th);
+    ctx.stroke();
+    ctx.fillRect(bx, by, bw, bh); ctx.strokeRect(bx, by, bw, bh);
+
+    ctx.beginPath(); ctx.arc(vpx, hy, 5, 0, Math.PI * 2);
+    ctx.fillStyle = "#f43f5e"; ctx.fill();
+  } else {
+    const vp1 = 55, vp2 = c.width - 55;
+    const cx = vpx, topY = hy - 55, botY = hy + 65;
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.3)";
+    [topY, botY].forEach(y => {
+      ctx.beginPath(); ctx.moveTo(vp1, hy); ctx.lineTo(cx, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(vp2, hy); ctx.lineTo(cx, y); ctx.stroke();
+    });
+    const lx = cx - 75, rx = cx + 75;
+    const lTop = hy + (topY - hy) * ((lx - vp1) / (cx - vp1));
+    const lBot = hy + (botY - hy) * ((lx - vp1) / (cx - vp1));
+    const rTop = hy + (topY - hy) * ((vp2 - rx) / (vp2 - cx));
+    const rBot = hy + (botY - hy) * ((vp2 - rx) / (vp2 - cx));
+
+    ctx.fillStyle = "rgba(20, 184, 166, 0.28)";
+    ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(lx, lTop); ctx.lineTo(lx, lBot); ctx.lineTo(cx, botY); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = "rgba(56, 189, 248, 0.18)";
+    ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(rx, rTop); ctx.lineTo(rx, rBot); ctx.lineTo(cx, botY); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    [vp1, vp2].forEach(vx => {
+      ctx.beginPath(); ctx.arc(vx, hy, 5, 0, Math.PI * 2);
+      ctx.fillStyle = "#f43f5e"; ctx.fill();
+    });
+  }
+}
+
+function drawLight(){
+  const c = document.getElementById('lightCanvas');
+  const ctx = c.getContext('2d');
+  const az = parseInt(document.getElementById('azSlider').value, 10);
+  const el = parseInt(document.getElementById('elSlider').value, 10);
+  document.getElementById('azVal').innerHTML = az + "&deg;";
+  document.getElementById('elVal').innerHTML = el + "&deg;";
+
+  ctx.clearRect(0, 0, c.width, c.height);
+  const sx = c.width / 2, sy = 125, r = 56;
+  const floorY = sy + r;
+
+  // Ground plane
+  ctx.fillStyle = "#090f1d";
+  ctx.fillRect(0, floorY, c.width, c.height - floorY);
+
+  // Cast shadow opposite light azimuth, length scaled by elevation
+  const shadowDir = -Math.sin((az * Math.PI) / 180);
+  const shadowLen = (90 - el) * 1.65;
+  ctx.beginPath();
+  ctx.ellipse(sx + shadowDir * (shadowLen * 0.65), floorY + 6, r + shadowLen * 0.45, 12, 0, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
+  ctx.fill();
+
+  // 3D Chiaroscuro shaded sphere
+  const hx = sx + Math.sin((az * Math.PI) / 180) * 26;
+  const hy = sy - Math.sin((el * Math.PI) / 180) * 26;
+  const grad = ctx.createRadialGradient(hx, hy, 6, sx, sy, r);
+  grad.addColorStop(0, "#ffffff");
+  grad.addColorStop(0.28, "#38bdf8");
+  grad.addColorStop(0.78, "#0f172a");
+  grad.addColorStop(1, "#1e293b");
+  ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2);
+  ctx.fillStyle = grad; ctx.fill();
+}
+
+drawPersp();
+drawLight();
+</script>
+</body>
+</html>
