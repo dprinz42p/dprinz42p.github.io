@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Optics, Solar Photons &amp; Electromagnetic Spectrum Lab</title>
+<meta name="description" content="Interactive optics and photon physics simulator exploring electromagnetic wavelengths, solar panel bandgap conversion (eV), and camera/vision thin-lens focal length.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/optics-photons-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 55%,#0369a1 100%);border:1px solid #38bdf8;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+input[type=range]{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+.spectrum-bar{height:16px;border-radius:99px;background:linear-gradient(90deg,#7e22ce 0%,#3b82f6 25%,#10b981 48%,#eab308 62%,#ef4444 75%,#450a0a 100%);margin:6px 0 12px;border:1px solid #334155}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:.08em">NEXUS APPLIED PHYSICS SUITE &bull; OPTICS &amp; PHOTONICS LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Optics, Solar Photons &amp; Electromagnetic Spectrum Lab</h1>
+  <p style="margin:0;color:#e0f2fe;font-size:14px">Light carries both energy and information?from sunlight striking silicon solar panels to fiber-optic internet pulses and smartphone camera lenses. Explore photon energy (eV) and lens refraction in real time.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Electromagnetic Wavelength &amp; Solar Photovoltaic Bandgap Explorer</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Photon Wavelength (&lambda;): <span id="nmVal" style="color:#38bdf8">550 nm (Green Visible Light)</span></label>
+      <input type="range" id="nmSlider" min="300" max="1550" step="10" value="550" oninput="updateOptics()">
+      <div class="spectrum-bar"></div>
+      <p style="font-size:13px;color:#94a3b8">Silicon solar cells have a 1.12 eV electronic bandgap (~1,100 nm cutoff)?meaning visible sunlight knocks electrons loose into electricity while longer infrared waves pass through without generating current.</p>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">SINGLE PHOTON QUANTUM ENERGY (E = 1,240 &divide; &lambda;)</div>
+        <div id="evStat" style="font-size:22px;font-weight:800;color:#2dd4bf">2.25 eV &bull; Active Solar PV Absorption</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">EVERYDAY TECHNOLOGY &amp; SOLAR INSIGHT</div>
+        <div id="opticsNote" style="font-size:13px;color:#cbd5e1">Peak solar irradiance occurs around 500&ndash;550 nm; silicon absorbs 1.12 eV to mobilize electrons while the remaining 1.13 eV warms the solar panel.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Thin-Lens Refraction &amp; Camera / Eye Optics Simulator (1/f = 1/d&#8320; + 1/d&#7522;)</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Lens Focal Length (f): <span id="focalVal" style="color:#38bdf8">35 mm (Standard Lens)</span></label>
+      <input type="range" id="focalSlider" min="14" max="135" step="1" value="35" oninput="updateLens()">
+
+      <label style="font-size:13px;font-weight:700">Subject Distance (d&#8320;): <span id="distVal" style="color:#f59e0b">2.0 meters</span></label>
+      <input type="range" id="distSlider" min="0.3" max="10.0" step="0.1" value="2.0" oninput="updateLens()">
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">IMAGE FOCUS DISTANCE &amp; OPTICAL ROLE</div>
+        <div id="lensStat" style="font-size:19px;font-weight:800;color:#2dd4bf">35.6 mm Image Plane &bull; Natural Field of View</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">OPTICAL PHYSICS EXPLAINED</div>
+        <div id="lensNote" style="font-size:13px;color:#cbd5e1">Shorter focal lengths (14&ndash;24 mm) bend light steeply for wide architectural shots; longer focal lengths (85&ndash;135 mm) magnify distant subjects with shallow background blur.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="physics-everyday-lab.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Circuits &amp; Waves Lab</a> &bull; <a href="thermodynamics-heat-lab.html" style="color:#fed7aa;font-weight:700;text-decoration:none">Thermodynamics Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateOptics(){
+  const nm = parseInt(document.getElementById('nmSlider').value, 10);
+  const ev = 1239.84 / nm;
+  const band = nm < 400 ? "Ultraviolet (UV)" : (nm <= 700 ? "Visible Light" : (nm <= 1100 ? "Near-Infrared (Solar PV Edge)" : "Telecom Fiber-Optic Infrared"));
+  document.getElementById('nmVal').textContent = `${nm} nm (${band})`;
+
+  const sEl = document.getElementById('evStat');
+  const nEl = document.getElementById('opticsNote');
+  if(nm < 400){
+    sEl.textContent = `${ev.toFixed(2)} eV ? High-Energy UV Photon`;
+    sEl.style.color = "#c084fc";
+    nEl.textContent = "Ultraviolet photons carry > 3.1 eV?enough energy to trigger vitamin D synthesis in skin or sterilize water in UV purifiers.";
+  } else if(nm <= 1100){
+    sEl.textContent = `${ev.toFixed(2)} eV ? Active Solar PV Generation`;
+    sEl.style.color = "#2dd4bf";
+    nEl.textContent = "Exceeds silicon's 1.12 eV bandgap?exciting electrons across the p-n junction to generate clean DC solar electricity.";
+  } else {
+    sEl.textContent = `${ev.toFixed(2)} eV ? Low-Loss Fiber-Optic Band`;
+    sEl.style.color = "#38bdf8";
+    nEl.textContent = "Below silicon's PV bandgap, but ideal for high-speed fiber-optic internet cables (1,310?1,550 nm) where glass attenuation is lowest.";
+  }
+}
+
+function updateLens(){
+  const f = parseInt(document.getElementById('focalSlider').value, 10);
+  const d0m = parseFloat(document.getElementById('distSlider').value);
+  const d0mm = d0m * 1000;
+  const di = 1 / ((1 / f) - (1 / d0mm));
+  const role = f <= 24 ? "Ultra-Wide / Landscape" : (f <= 50 ? "Natural Human-Eye Perspective" : "Portrait / Telephoto Compression");
+  document.getElementById('focalVal').textContent = `${f} mm (${role})`;
+  document.getElementById('distVal').textContent = `${d0m.toFixed(1)} meters`;
+  document.getElementById('lensStat').textContent = `${di.toFixed(2)} mm Sensor Focus Plane ? ${role}`;
+}
+
+updateOptics();
+updateLens();
+</script>
+</body>
+</html>
