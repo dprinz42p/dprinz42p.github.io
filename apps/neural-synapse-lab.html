@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Neural Synapse, Focus &amp; Neurotransmitter Lab</title>
+<meta name="description" content="Interactive cellular neuroscience simulator visualizing action potentials, myelin conduction speed, neurotransmitter vesicle release, and synaptic plasticity.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/neural-synapse-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#3b0764 55%,#0c4a6e 100%);border:1px solid #8b5cf6;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:280px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+.btn{background:var(--accent);color:#06201e;border:none;padding:10px 15px;border-radius:9px;font-weight:800;cursor:pointer;font-size:13px;margin-right:8px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#d8b4fe;letter-spacing:.08em">NEXUS LIFE SCIENCES &amp; CELLULAR LAB &bull; CELLULAR NEUROSCIENCE</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Neural Synapse, Focus &amp; Synaptic Plasticity Lab</h1>
+  <p style="margin:0;color:#e2e8f0;font-size:14px">Every skill you master and every moment of deep concentration happens across microscopic cellular junctions. Fire live action potentials, observe myelin conduction speed, and see how focused repetition physically strengthens neural pathways.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Interactive Axon &amp; Synaptic Cleft Simulator</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="synapseCanvas" width="460" height="280"></canvas>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:8px">
+        <span style="color:#f59e0b;font-weight:700">&#9632; Electrical Action Potential</span>
+        <span style="color:#38bdf8;font-weight:700">&#9632; Myelin Sheath Nodes</span>
+        <span style="color:#c084fc;font-weight:700">&#9679; Neurotransmitter Vesicles</span>
+      </div>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Daily Focus &amp; Cognitive Environment</label>
+      <select id="focusMode" onchange="updateNeuro()">
+        <option value="deep">Deep Single-Task Focus (High Acetylcholine &amp; Signal Clarity)</option>
+        <option value="distracted">Constant Notification / Tab Switching (Fragmented Firing)</option>
+        <option value="fatigued">Sleep-Deprived Fatigue (Slow Vesicle Replenishment)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Deliberate Practice (Myelin Sheath Insulation): <span id="myelinVal" style="color:#38bdf8">60% (65 m/s)</span></label>
+      <input type="range" id="myelinSlider" min="10" max="100" step="10" value="60" oninput="updateNeuro()">
+
+      <div style="margin-bottom:10px">
+        <button class="btn" onclick="firePulse()">Fire Action Potential</button>
+        <button class="btn" style="background:#8b5cf6;color:#fff" onclick="practiceBurst()">Spaced-Repetition Burst (5x)</button>
+        <button class="btn" style="background:#334155;color:#fff" onclick="resetSynapse()">Reset</button>
+      </div>
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">SYNAPTIC CONNECTION STRENGTH (PLASTICITY)</div>
+        <div id="plasticityStat" style="font-size:20px;font-weight:800;color:#2dd4bf">35% &bull; Developing Pathway</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CELLULAR MECHANISM &amp; EVERYDAY LIVING INSIGHT</div>
+        <div id="neuroNote" style="font-size:13px;color:#cbd5e1">Focused single-task attention releases acetylcholine at active synapses, tagging them for Long-Term Potentiation (LTP) during rest.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="cellular-bio-lab.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Cell &amp; DNA Lab</a> &bull; <a href="circadian-sleep-lab.html" style="color:#a5b4fc;font-weight:700;text-decoration:none">Circadian Sleep Lab</a> &bull; <a href="immune-defense-lab.html" style="color:#fb7185;font-weight:700;text-decoration:none">Immune Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Home &rarr;</a></p>
+
+<script>
+const canvas = document.getElementById('synapseCanvas');
+const ctx = canvas.getContext('2d');
+let pulses = [], vesicles = [], plasticity = 35, postGlow = 0;
+
+function updateNeuro(){
+  const m = parseInt(document.getElementById('myelinSlider').value, 10);
+  const mode = document.getElementById('focusMode').value;
+  const speedMs = Math.round(5 + m * 1.15);
+  document.getElementById('myelinVal').textContent = `${m}% (${speedMs} m/s)`;
+
+  const note = document.getElementById('neuroNote');
+  if(mode === 'deep'){
+    note.textContent = "Deep single-task focus maximizes synaptic signal-to-noise ratio and strengthens receptor density (Long-Term Potentiation) with every repetition.";
+  } else if(mode === 'distracted'){
+    note.textContent = "Rapid task-switching scatters firing across competing circuits, reducing neurotransmitter efficiency and slowing skill retention.";
+  } else {
+    note.textContent = "Without adequate sleep, synaptic vesicle recycling slows and receptor sensitivity drops?rest is when newly formed synapses stabilize.";
+  }
+  renderPlasticityLabel();
+}
+
+function renderPlasticityLabel(){
+  const pEl = document.getElementById('plasticityStat');
+  const stage = plasticity >= 80 ? "High-Speed Mastered Circuit" : (plasticity >= 50 ? "Strengthened Pathway" : "Developing Pathway");
+  pEl.textContent = `${Math.round(plasticity)}% ? ${stage}`;
+}
+
+function firePulse(){
+  const m = parseInt(document.getElementById('myelinSlider').value, 10);
+  const mode = document.getElementById('focusMode').value;
+  const speed = 2.4 + (m / 100) * 4.2;
+  pulses.push({x: 68, speed, mode});
+}
+
+function practiceBurst(){
+  for(let i = 0; i < 5; i++){
+    setTimeout(firePulse, i * 240);
+  }
+}
+
+function resetSynapse(){
+  pulses = []; vesicles = []; plasticity = 35; postGlow = 0;
+  updateNeuro();
+}
+
+function draw(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const cy = canvas.height / 2;
+  const m = parseInt(document.getElementById('myelinSlider').value, 10);
+
+  // Presynaptic Soma (Cell Body)
+  ctx.beginPath(); ctx.arc(46, cy, 28, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(139, 92, 246, 0.28)"; ctx.fill();
+  ctx.lineWidth = 2.5; ctx.strokeStyle = "#a855f7"; ctx.stroke();
+
+  // Axon Shaft
+  ctx.beginPath(); ctx.moveTo(74, cy); ctx.lineTo(290, cy);
+  ctx.lineWidth = 6; ctx.strokeStyle = "#334155"; ctx.stroke();
+
+  // Myelin Sheath Segments (thickness scales with practice slider)
+  const sheathH = 12 + (m / 100) * 12;
+  [92, 148, 204, 252].forEach(sx => {
+    ctx.fillStyle = "rgba(56, 189, 248, 0.26)";
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(sx, cy - sheathH / 2, 36, sheathH);
+    ctx.strokeRect(sx, cy - sheathH / 2, 36, sheathH);
+  });
+
+  // Presynaptic Terminal Bulb
+  ctx.beginPath(); ctx.arc(302, cy, 20, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(168, 85, 247, 0.35)"; ctx.fill();
+  ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 2; ctx.stroke();
+
+  // Postsynaptic Receptor Dendrite (grows thicker as plasticity increases)
+  const dendriteW = 14 + (plasticity / 100) * 14;
+  ctx.beginPath(); ctx.arc(362, cy, dendriteW, Math.PI * 0.65, Math.PI * 1.35);
+  ctx.lineWidth = 4 + (plasticity / 100) * 4;
+  ctx.strokeStyle = postGlow > 0 ? "#2dd4bf" : "#14b8a6";
+  ctx.stroke();
+
+  // Postsynaptic Axon Continuation
+  ctx.beginPath(); ctx.moveTo(352, cy); ctx.lineTo(435, cy);
+  ctx.lineWidth = 4 + (plasticity / 100) * 3;
+  ctx.strokeStyle = postGlow > 0 ? "#2dd4bf" : "#0f766e";
+  ctx.stroke();
+  if(postGlow > 0) postGlow--;
+
+  // Update & draw electrical action potentials
+  for(let i = pulses.length - 1; i >= 0; i--){
+    const p = pulses[i];
+    p.x += p.speed;
+    ctx.beginPath(); ctx.arc(p.x, cy, 8, 0, Math.PI * 2);
+    ctx.fillStyle = "#f59e0b"; ctx.fill();
+
+    if(p.x >= 302){
+      // Release neurotransmitter vesicles across synaptic cleft
+      const count = p.mode === 'deep' ? 9 : (p.mode === 'distracted' ? 4 : 3);
+      for(let v = 0; v < count; v++){
+        vesicles.push({
+          x: 316 + Math.random() * 6,
+          y: cy + (Math.random() - 0.5) * 22,
+          vx: 1.4 + Math.random() * 1.2,
+          mode: p.mode
+        });
+      }
+      pulses.splice(i, 1);
+    }
+  }
+
+  // Update & draw neurotransmitters crossing synaptic cleft
+  for(let j = vesicles.length - 1; j >= 0; j--){
+    const v = vesicles[j];
+    v.x += v.vx;
+    ctx.beginPath(); ctx.arc(v.x, v.y, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = "#e879f9"; ctx.fill();
+    if(v.x >= 348){
+      postGlow = 14;
+      const gain = v.mode === 'deep' ? 1.1 : (v.mode === 'distracted' ? 0.35 : 0.2);
+      plasticity = Math.min(100, plasticity + gain);
+      renderPlasticityLabel();
+      vesicles.splice(j, 1);
+    }
+  }
+
+  requestAnimationFrame(draw);
+}
+
+updateNeuro();
+draw();
+</script>
+</body>
+</html>
