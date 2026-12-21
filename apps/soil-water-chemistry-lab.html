@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Soil Chemistry, Nutrient Lockout &amp; Hard Water Ion Lab</title>
+<meta name="description" content="Interactive applied chemistry simulator showing how soil pH unlocks or locks out N-P-K fertilizer nutrients and how hard water Ca2+/Mg2+ ions affect soap lather and kettle scale.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/soil-water-chemistry-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--emerald:#10b981;--amber:#f59e0b;--sky:#38bdf8;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#064e3b 55%,#1e3a8a 100%);border:1px solid #0d9488;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+input[type=range]{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+.bar-wrap{background:#1e293b;height:10px;border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.bar-fill{height:100%;border-radius:99px;transition:width .25s ease}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#5eead4;letter-spacing:.08em">NEXUS APPLIED CHEMISTRY SUITE &bull; SOIL &amp; WATER ION LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Soil Chemistry, Fertilizer Lockout &amp; Hard Water Ion Lab</h1>
+  <p style="margin:0;color:#ccfbf1;font-size:14px">Discover why soil pH determines whether crops can absorb N-P-K fertilizer?and why dissolved calcium and magnesium ions (Ca&#178;&#8314;, Mg&#178;&#8314;) in borehole water waste soap and form kettle scale.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Soil pH &amp; Crop Nutrient Availability Simulator (pH 4.0 &ndash; 9.0)</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Soil pH Level: <span id="soilPhVal" style="color:#2dd4bf">6.5 (Optimal Loam)</span></label>
+      <input type="range" id="soilPhSlider" min="4.0" max="9.0" step="0.1" value="6.5" oninput="updateSoil()">
+
+      <div style="font-size:12px;font-weight:700">Nitrogen (N) Uptake: <span id="nPct">95%</span></div>
+      <div class="bar-wrap"><div id="nBar" class="bar-fill" style="width:95%;background:#10b981"></div></div>
+
+      <div style="font-size:12px;font-weight:700">Phosphorus (P) Uptake: <span id="pPct">92%</span></div>
+      <div class="bar-wrap"><div id="pBar" class="bar-fill" style="width:92%;background:#38bdf8"></div></div>
+
+      <div style="font-size:12px;font-weight:700">Potassium (K) Uptake: <span id="kPct">95%</span></div>
+      <div class="bar-wrap"><div id="kBar" class="bar-fill" style="width:95%;background:#f59e0b"></div></div>
+
+      <div style="font-size:12px;font-weight:700">Iron &amp; Zinc Micronutrients (Fe/Zn): <span id="fePct">85%</span></div>
+      <div class="bar-wrap"><div id="feBar" class="bar-fill" style="width:85%;background:#a855f7"></div></div>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">FERTILIZER EFFICIENCY &amp; SOIL STATUS</div>
+        <div id="soilStat" style="font-size:18px;font-weight:800;color:#2dd4bf">Peak Nutrient Solubility (pH 6.2 &ndash; 6.8)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">SOIL AMENDMENT CHEMISTRY</div>
+        <div id="soilNote" style="font-size:13px;color:#cbd5e1">At pH 6.5, all primary macronutrients (N-P-K) and trace minerals remain soluble in soil water so crops absorb maximum fertilizer value without waste.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Hard Water (Ca&#178;&#8314; / Mg&#178;&#8314;) Soap Lather &amp; Scale Simulator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Dissolved Mineral Hardness: <span id="hardVal" style="color:#38bdf8">140 ppm CaCO&#8323; (Moderately Hard)</span></label>
+      <input type="range" id="hardSlider" min="10" max="400" step="10" value="140" oninput="updateHardness()">
+      <p style="font-size:13px;color:#94a3b8">Rainwater is naturally soft (~15 ppm), while deep borehole groundwater often dissolves limestone/dolomite minerals (180&ndash;350 ppm).</p>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">SOAP LATHER EFFICIENCY &amp; KETTLE SCALE RISK</div>
+        <div id="hardStat" style="font-size:18px;font-weight:800;color:#f59e0b">68% Soap Efficiency &bull; Moderate Limescale</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">WATER SOFTENING CHEMISTRY</div>
+        <div id="hardNote" style="font-size:13px;color:#cbd5e1">Ca&#178;&#8314; and Mg&#178;&#8314; ions react with soap anions to form insoluble calcium stearate (soap scum). Adding washing soda (Na&#8322;CO&#8323;) or using an ion-exchange softener precipitates calcium out before washing.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="chemistry-everyday-lab.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; pH &amp; Battery Lab</a> &bull; <a href="food-chemistry-lab.html" style="color:#fed7aa;font-weight:700;text-decoration:none">Food Chemistry Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateSoil(){
+  const ph = parseFloat(document.getElementById('soilPhSlider').value);
+  const tag = ph < 5.8 ? " (Acidic)" : (ph <= 7.2 ? " (Optimal Loam)" : " (Alkaline)");
+  document.getElementById('soilPhVal').textContent = ph.toFixed(1) + tag;
+
+  const n = Math.max(25, Math.min(100, Math.round(100 - Math.pow(ph - 6.6, 2) * 14)));
+  const p = Math.max(15, Math.min(100, Math.round(100 - Math.pow(ph - 6.5, 2) * 24)));
+  const k = Math.max(30, Math.min(100, Math.round(100 - Math.max(0, 6.2 - ph) * 26)));
+  const fe = Math.max(15, Math.min(100, Math.round(100 - Math.max(0, ph - 6.0) * 32)));
+
+  document.getElementById('nPct').textContent = n + "%"; document.getElementById('nBar').style.width = n + "%";
+  document.getElementById('pPct').textContent = p + "%"; document.getElementById('pBar').style.width = p + "%";
+  document.getElementById('kPct').textContent = k + "%"; document.getElementById('kBar').style.width = k + "%";
+  document.getElementById('fePct').textContent = fe + "%"; document.getElementById('feBar').style.width = fe + "%";
+
+  const st = document.getElementById('soilStat');
+  const nt = document.getElementById('soilNote');
+  if(ph >= 6.0 && ph <= 7.0){
+    st.textContent = `Peak Nutrient Solubility (pH ${ph.toFixed(1)})`;
+    st.style.color = "#2dd4bf";
+    nt.textContent = "Balanced soil chemistry keeps N-P-K and micronutrients dissolved in root-zone moisture for maximum crop yield per bag of fertilizer.";
+  } else if(ph < 6.0){
+    st.textContent = `Acidic Phosphorus & Potassium Lockout (pH ${ph.toFixed(1)})`;
+    st.style.color = "#fb7185";
+    nt.textContent = "In acidic soils, dissolved aluminum and iron bind phosphorus into insoluble compounds. Applying agricultural lime (CaCO3) raises pH and unlocks fertilizer.";
+  } else {
+    st.textContent = `Alkaline Iron & Phosphorus Lockout (pH ${ph.toFixed(1)})`;
+    st.style.color = "#f59e0b";
+    nt.textContent = "High soil alkalinity precipitates iron, zinc, and phosphorus?incorporating organic compost or elemental sulfur lowers pH back toward 6.5.";
+  }
+}
+
+function updateHardness(){
+  const ppm = parseInt(document.getElementById('hardSlider').value, 10);
+  const label = ppm <= 60 ? " (Soft Water)" : (ppm <= 180 ? " (Moderately Hard)" : " (Very Hard Borehole)");
+  document.getElementById('hardVal').textContent = `${ppm} ppm CaCO3${label}`;
+  const eff = Math.max(25, Math.round(100 - (ppm / 400) * 68));
+  const st = document.getElementById('hardStat');
+  if(ppm <= 60){
+    st.textContent = `${eff}% Soap Efficiency ? Zero Limescale`;
+    st.style.color = "#2dd4bf";
+  } else if(ppm <= 180){
+    st.textContent = `${eff}% Soap Efficiency ? Moderate Limescale`;
+    st.style.color = "#f59e0b";
+  } else {
+    st.textContent = `${eff}% Soap Efficiency ? Heavy Kettle & Pipe Scale`;
+    st.style.color = "#fb7185";
+  }
+}
+
+updateSoil();
+updateHardness();
+</script>
+</body>
+</html>
