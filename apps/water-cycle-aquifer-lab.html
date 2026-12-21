@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Hydrological Water Cycle, Rainwater Harvesting &amp; Aquifer Lab</title>
+<meta name="description" content="Interactive Earth science simulator modeling roof rainwater catchment yield, groundwater aquifer recharge, and urban permeable vs. flood runoff balance.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/water-cycle-aquifer-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--emerald:#10b981;--amber:#f59e0b;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#065f46 100%);border:1px solid #0ea5e9;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:.08em">NEXUS EARTH &amp; ENVIRONMENTAL SCIENCE &bull; HYDROLOGY &amp; WATER CYCLE LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Hydrological Water Cycle, Rainwater Harvesting &amp; Aquifer Lab</h1>
+  <p style="margin:0;color:#e0f2fe;font-size:14px">Every drop of borehole and tap water comes from the Earth's solar-driven hydrological cycle. Model how much clean rainwater your roof can capture and how permeable land recharges underground aquifers.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Rooftop Rainwater Harvesting &amp; Household Autonomy Simulator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Roof Catchment Footprint: <span id="roofAreaVal" style="color:#38bdf8">100 m&sup2;</span></label>
+      <input type="range" id="roofAreaSlider" min="30" max="400" step="10" value="100" oninput="updateRain()">
+
+      <label style="font-size:13px;font-weight:700">Monthly Rainfall Depth: <span id="rainMmVal" style="color:#2dd4bf">180 mm/month</span></label>
+      <input type="range" id="rainMmSlider" min="10" max="400" step="10" value="180" oninput="updateRain()">
+
+      <label style="font-size:13px;font-weight:700">Roof Material Runoff Efficiency</label>
+      <select id="roofMat" onchange="updateRain()">
+        <option value="0.90" selected>Corrugated Metal / Coated Aluminum (90% Collection)</option>
+        <option value="0.80">Clay / Concrete Roof Tiles (80% Collection)</option>
+        <option value="0.65">Flat Gravel / Rough Concrete Slab (65% Collection)</option>
+      </select>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">MONTHLY HARVESTABLE CLEAN WATER</div>
+        <div id="litersStat" style="font-size:22px;font-weight:800;color:#2dd4bf">16,200 Liters / Month</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">HOUSEHOLD WATER AUTONOMY &amp; STORAGE INSIGHT</div>
+        <div id="rainNote" style="font-size:13px;color:#cbd5e1">Supplies ~540 liters/day?enough for a 4-person household's daily needs using a first-flush diverter and a 5,000L?10,000L storage tank.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Permeable Ground vs. Urban Concrete Paving (Aquifer Recharge vs. Flood Runoff)</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Land Surface Paving / Concrete Coverage: <span id="paveVal" style="color:#f59e0b">45% Paved</span></label>
+      <input type="range" id="paveSlider" min="0" max="100" step="5" value="45" oninput="updateAquifer()">
+      <p style="font-size:13px;color:#94a3b8">Natural vegetated soil acts like a giant sponge?filtering rainwater slowly down into underground aquifers instead of overwhelming street drains.</p>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">RAINFALL PARTITION (AQUIFER RECHARGE VS. SURFACE RUNOFF)</div>
+        <div id="aquiferStat" style="font-size:19px;font-weight:800;color:#2dd4bf">55% Aquifer Recharge &bull; 45% Storm Runoff</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">URBAN HYDROLOGY &amp; BOREHOLE SUSTAINABILITY</div>
+        <div id="aquiferNote" style="font-size:13px;color:#cbd5e1">Keeping permeable garden strips, gravel soakaways, and tree cover replenishes local groundwater tables and prevents street flash flooding.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="optics-photons-lab.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Optics &amp; Photons Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateRain(){
+  const area = parseInt(document.getElementById('roofAreaSlider').value, 10);
+  const mm = parseInt(document.getElementById('rainMmSlider').value, 10);
+  const eff = parseFloat(document.getElementById('roofMat').value);
+  document.getElementById('roofAreaVal').innerHTML = area + " m&sup2;";
+  document.getElementById('rainMmVal').textContent = mm + " mm/month";
+
+  const liters = Math.round(area * mm * eff);
+  const perDay = Math.round(liters / 30);
+  document.getElementById('litersStat').textContent = `${liters.toLocaleString()} Liters / Month`;
+  document.getElementById('rainNote').textContent = `Provides ~${perDay.toLocaleString()} liters/day (1 mm of rain on 1 m? = 1 liter). Installing a simple first-flush diverter keeps sediment off the roof out of your tank.`;
+}
+
+function updateAquifer(){
+  const pave = parseInt(document.getElementById('paveSlider').value, 10);
+  document.getElementById('paveVal').textContent = pave + "% Paved";
+  const recharge = Math.max(5, Math.round((100 - pave) * 0.85));
+  const runoff = 100 - recharge;
+  const st = document.getElementById('aquiferStat');
+  const nt = document.getElementById('aquiferNote');
+  st.textContent = `${recharge}% Aquifer & Soil Absorption ? ${runoff}% Storm Runoff`;
+  if(pave <= 40){
+    st.style.color = "#2dd4bf";
+    nt.textContent = "High soil permeability filters rainwater naturally into underground aquifers, keeping boreholes productive during dry months.";
+  } else if(pave <= 75){
+    st.style.color = "#f59e0b";
+    nt.textContent = "Moderate paving increases peak drain flow; adding permeable interlocking pavers or soakaway pits restores groundwater recharge.";
+  } else {
+    st.style.color = "#fb7185";
+    nt.textContent = "Heavy concrete sealing converts almost all rainfall into rapid surface runoff?starving underground aquifers and raising flash-flood risk.";
+  }
+}
+
+updateRain();
+updateAquifer();
+</script>
+</body>
+</html>
