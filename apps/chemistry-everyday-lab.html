@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Chemistry in Everyday Living Lab | pH, Water Purification &amp; Battery Electrochemistry</title>
+<meta name="description" content="Interactive everyday chemistry simulator covering Acid/Base pH & borehole water purification, LiFePO4 vs. lead-acid battery electrochemistry, and household molecular reactions.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/chemistry-everyday-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#0c4a6e 55%,#064e3b 100%);border:1px solid #0284c7;padding:26px;border-radius:18px;margin-bottom:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
+.tab.active{background:var(--accent);color:#06201e;border-color:var(--accent)}
+.panel{display:none;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.panel.active{display:block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:260px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+.preset-btn{background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;margin:3px}
+.preset-btn:hover{border-color:#38bdf8;color:#7dd3fc}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:.08em">NEXUS SCIENCE IN EVERYDAY LIVING &bull; APPLIED CHEMISTRY LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Chemistry in Everyday Living: pH, Water &amp; Battery Storage Lab</h1>
+  <p style="margin:0;color:#e0f2fe;font-size:14px">From clean drinking water and soap micelles to the LiFePO&#8324; solar batteries powering homes and businesses?explore the molecular reactions running everyday life.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="openChemTab('ph', this)">1. Acid/Base pH &amp; Water Purification</button>
+  <button class="tab" onclick="openChemTab('battery', this)">2. Battery Electrochemistry (LiFePO&#8324; vs. Lead-Acid)</button>
+  <button class="tab" onclick="openChemTab('reactions', this)">3. Everyday Molecular Reactions</button>
+</div>
+
+<!-- TAB 1: PH & WATER PURIFICATION -->
+<div id="tab-ph" class="panel active">
+  <h2 style="margin-top:0;font-size:19px">pH Scale (H&#8314; / OH&#8315; Ion Balance) &amp; Household Water Treatment</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="phCanvas" width="460" height="260"></canvas>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:8px">
+        <span style="color:#fb7185;font-weight:700">&#9679; Hydrogen Ions (H&#8314; Acidic)</span>
+        <span style="color:#38bdf8;font-weight:700">&#9679; Hydroxide Ions (OH&#8315; Alkaline)</span>
+      </div>
+    </div>
+    <div>
+      <div style="margin-bottom:8px">
+        <span style="font-size:11px;font-weight:800;color:#94a3b8;display:block;margin-bottom:4px">TEST EVERYDAY SOLUTIONS:</span>
+        <button class="preset-btn" onclick="setPh(2.2)">Lemon Juice (2.2)</button>
+        <button class="preset-btn" onclick="setPh(5.6)">Rain / Borehole Water (5.6)</button>
+        <button class="preset-btn" onclick="setPh(7.0)">Safe Drinking Water (7.0)</button>
+        <button class="preset-btn" onclick="setPh(8.3)">Baking Soda Solution (8.3)</button>
+        <button class="preset-btn" onclick="setPh(12.2)">Soapy / Bleach Water (12.2)</button>
+      </div>
+
+      <label style="font-size:13px;font-weight:700">Solution pH Level: <span id="phVal" style="color:#2dd4bf">7.0 (Neutral)</span></label>
+      <input type="range" id="phSlider" min="1.0" max="14.0" step="0.1" value="7.0" oninput="updatePh()">
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">DRINKING WATER SAFETY &amp; PIPE CORROSION STATUS</div>
+        <div id="waterSafeStat" style="font-size:16px;font-weight:800;color:#2dd4bf">WHO Safe Potable Range (pH 6.5 &ndash; 8.5)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">WATER TREATMENT CHEMISTRY NOTE</div>
+        <div id="waterNote" style="font-size:13px;color:#cbd5e1">At pH 7.0, [H&#8314;] equals [OH&#8315;] at 10&#8315;&#8311; mol/L. Slightly acidic borehole water (pH 5.5) is treated using food-grade hydrated lime or soda ash before chlorination.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: BATTERY ELECTROCHEMISTRY -->
+<div id="tab-battery" class="panel">
+  <h2 style="margin-top:0;font-size:19px">Redox Electrochemistry: Why LiFePO&#8324; Outlasts Lead-Acid Batteries</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Battery Chemistry Type</label>
+      <select id="chemType" onchange="updateBattery()">
+        <option value="lifepo4">Lithium Iron Phosphate (LiFePO&#8324; &bull; 3.2V/cell &bull; 80% Usable DoD)</option>
+        <option value="leadacid">Tubular / AGM Lead-Acid (Pb/PbO&#8322; + H&#8322;SO&#8324; &bull; 2.0V/cell &bull; 50% DoD)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Daily Depth of Discharge (DoD): <span id="dodVal" style="color:#38bdf8">80%</span></label>
+      <input type="range" id="dodSlider" min="20" max="95" step="5" value="80" oninput="updateBattery()">
+
+      <p style="font-size:13px;color:#94a3b8">During discharge, oxidation at the anode releases electrons (e&#8315;) through your inverter load while ions migrate across the electrolyte to the cathode.</p>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">ESTIMATED CYCLE LIFE &amp; LIFESPAN AT THIS DoD</div>
+        <div id="cycleLifeStat" style="font-size:21px;font-weight:800;color:#2dd4bf">~4,000 Cycles (~10.9 Years Daily Use)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">ELECTROCHEMICAL MECHANISM</div>
+        <div id="chemMechNote" style="font-size:13px;color:#cbd5e1">Strong covalent P&ndash;O bonds in LiFePO&#8324; prevent crystal collapse during deep discharge, delivering 4x&ndash;7x more cycles than lead-acid sulfate plates.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: EVERYDAY MOLECULAR REACTIONS -->
+<div id="tab-reactions" class="panel">
+  <h2 style="margin-top:0;font-size:19px">Three Everyday Household Chemical Reactions Decoded</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+    <div class="stat-box">
+      <strong style="color:#2dd4bf;font-size:15px">1. Saponification (How Soap Lifts Oil)</strong>
+      <p style="font-size:13px;color:#cbd5e1;margin-bottom:0">Reacting plant triglycerides (palm/coconut oil) with alkali (NaOH/KOH) creates amphiphilic soap molecules: hydrophobic tails trap grease droplets inside spherical <strong>micelles</strong> while hydrophilic heads rinse cleanly away in water.</p>
+    </div>
+    <div class="stat-box">
+      <strong style="color:#38bdf8;font-size:15px">2. Complete vs. Incomplete LPG Combustion</strong>
+      <p style="font-size:13px;color:#cbd5e1;margin-bottom:0">When a gas burner has clean oxygen vents, propane/butane burns with a hot <strong>blue flame</strong> (CO&#8322; + H&#8322;O). Blocked air intakes cause incomplete combustion?producing yellow soot (carbon) and toxic carbon monoxide (CO).</p>
+    </div>
+    <div class="stat-box">
+      <strong style="color:#f59e0b;font-size:15px">3. Iron Oxidation &amp; Zinc Galvanization</strong>
+      <p style="font-size:13px;color:#cbd5e1;margin-bottom:0">Exposed iron reacts with water and O&#8322; to form flaky hydrated iron(III) oxide (rust). Coating roofing sheets with <strong>zinc (galvanizing)</strong> provides sacrificial anodic protection because zinc oxidizes preferentially before iron.</p>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="cellular-bio-lab.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Cellular Biology Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function openChemTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+const pCanvas = document.getElementById('phCanvas');
+const pCtx = pCanvas.getContext('2d');
+const ions = Array.from({length: 36}, (_, i) => ({
+  x: 20 + Math.random() * 420,
+  y: 20 + Math.random() * 220,
+  vx: (Math.random() - 0.5) * 1.8,
+  vy: (Math.random() - 0.5) * 1.8,
+  idx: i
+}));
+
+function setPh(v){
+  document.getElementById('phSlider').value = v;
+  updatePh();
+}
+
+function updatePh(){
+  const ph = parseFloat(document.getElementById('phSlider').value);
+  const label = ph < 6.5 ? " (Acidic)" : (ph <= 8.5 ? " (Neutral / Potable)" : " (Alkaline / Basic)");
+  document.getElementById('phVal').textContent = ph.toFixed(1) + label;
+
+  const sEl = document.getElementById('waterSafeStat');
+  const nEl = document.getElementById('waterNote');
+  if(ph >= 6.5 && ph <= 8.5){
+    sEl.textContent = `WHO Safe Potable Range (pH ${ph.toFixed(1)})`;
+    sEl.style.color = "#2dd4bf";
+    nEl.textContent = "Balanced H+ and OH- ions protect metal plumbing from corrosion and allow chlorine disinfection to work at peak germicidal efficiency.";
+  } else if(ph < 6.5){
+    sEl.textContent = `Acidic Solution (pH ${ph.toFixed(1)}) ? Corrosive to Pipes`;
+    sEl.style.color = "#fb7185";
+    nEl.textContent = "High H+ concentration can leach copper/lead from pipes; water treatment plants dose calcium hydroxide (lime) or sodium carbonate to raise pH to ~7.2.";
+  } else {
+    sEl.textContent = `Alkaline Solution (pH ${ph.toFixed(1)}) ? Scale Forming`;
+    sEl.style.color = "#38bdf8";
+    nEl.textContent = "High OH- concentration feels slippery (saponifying skin oils) and reduces free chlorine disinfection power in water treatment.";
+  }
+}
+
+function drawIons(){
+  pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+  const ph = parseFloat(document.getElementById('phSlider').value);
+  // Ratio of H+ ions decreases as pH goes from 1 to 14
+  const hCount = Math.max(2, Math.min(34, Math.round(((14 - ph) / 13) * 32) + 2));
+
+  ions.forEach((ion, i) => {
+    ion.x += ion.vx; ion.y += ion.vy;
+    if(ion.x < 14 || ion.x > pCanvas.width - 14) ion.vx *= -1;
+    if(ion.y < 14 || ion.y > pCanvas.height - 14) ion.vy *= -1;
+    const isH = i < hCount;
+    pCtx.beginPath(); pCtx.arc(ion.x, ion.y, 6, 0, Math.PI * 2);
+    pCtx.fillStyle = isH ? "#fb7185" : "#38bdf8";
+    pCtx.fill();
+    pCtx.fillStyle = "#050811";
+    pCtx.font = "bold 8px system-ui";
+    pCtx.fillText(isH ? "H+" : "OH", ion.x - 5, ion.y + 3);
+  });
+  requestAnimationFrame(drawIons);
+}
+
+function updateBattery(){
+  const chem = document.getElementById('chemType').value;
+  const dod = parseInt(document.getElementById('dodSlider').value, 10);
+  document.getElementById('dodVal').textContent = dod + "%";
+  const cEl = document.getElementById('cycleLifeStat');
+  const mEl = document.getElementById('chemMechNote');
+
+  if(chem === 'lifepo4'){
+    const cycles = Math.round(6500 - dod * 31);
+    const yrs = (cycles / 365).toFixed(1);
+    cEl.textContent = `~${cycles.toLocaleString()} Cycles (~${yrs} Years Daily Use)`;
+    cEl.style.color = "#2dd4bf";
+    mEl.textContent = "LiFePO4 maintains a flat 51.2V (16S) discharge plateau and tolerates 80% Depth of Discharge without irreversible crystal degradation.";
+  } else {
+    const cycles = Math.max(180, Math.round(1350 - dod * 15.5));
+    const yrs = (cycles / 365).toFixed(1);
+    cEl.textContent = `~${cycles.toLocaleString()} Cycles (~${yrs} Years Daily Use)`;
+    cEl.style.color = dod > 50 ? "#fb7185" : "#f59e0b";
+    mEl.textContent = dod > 50
+      ? "Discharging lead-acid past 50% accelerates hard lead sulfate (PbSO4) crystallization on plates, permanently cutting capacity."
+      : "Keeping lead-acid discharge at or below 50% preserves active sponge lead and sulfuric acid electrolyte balance.";
+  }
+}
+
+updatePh();
+drawIons();
+updateBattery();
+</script>
+</body>
+</html>
