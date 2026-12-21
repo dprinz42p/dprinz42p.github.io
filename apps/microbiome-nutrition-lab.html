@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Gut Microbiome &amp; Cellular Nutrient Absorption Lab</title>
+<meta name="description" content="Interactive cellular nutrition simulator showing how gut microbes ferment dietary fiber into butyrate SCFAs to fuel colonocytes and seal epithelial tight junctions.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/microbiome-nutrition-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--emerald:#10b981;--amber:#f59e0b;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#064e3b 65%,#14532d 100%);border:1px solid #10b981;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:280px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+.meal-btn{background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;margin:3px}
+.meal-btn:hover{border-color:#14b8a6;color:#2dd4bf}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#6ee7b7;letter-spacing:.08em">NEXUS LIFE SCIENCES &amp; CELLULAR LAB &bull; MICROBIOME &amp; CELLULAR NUTRITION</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Gut Microbiome &amp; Cellular Nutrient Absorption Lab</h1>
+  <p style="margin:0;color:#d1fae5;font-size:14px">Every meal you eat feeds both your gut-lining epithelial cells and trillions of symbiotic microbes. Explore how dietary fiber is fermented into Butyrate (SCFAs) to power colonocytes and protect cellular tight junctions.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Interactive Epithelial Barrier &amp; SCFA Fermentation Simulator</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="gutCanvas" width="460" height="280"></canvas>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:8px">
+        <span style="color:#10b981;font-weight:700">&#9679; Beneficial Microbes</span>
+        <span style="color:#f59e0b;font-weight:700">&#9679; Butyrate (SCFA Cellular Fuel)</span>
+        <span style="color:#38bdf8;font-weight:700">&#9632; Mucus &amp; Tight Junction Barrier</span>
+      </div>
+    </div>
+    <div>
+      <div style="margin-bottom:8px">
+        <span style="font-size:11px;font-weight:800;color:#94a3b8;display:block;margin-bottom:4px">QUICK EVERYDAY MEAL PRESETS:</span>
+        <button class="meal-btn" onclick="setDiet(34, 80, 15)">Beans &amp; Unripe Plantain</button>
+        <button class="meal-btn" onclick="setDiet(30, 85, 10)">Oats, Tiger Nuts &amp; Yogurt</button>
+        <button class="meal-btn" onclick="setDiet(28, 70, 20)">Leafy Greens &amp; Okra</button>
+        <button class="meal-btn" onclick="setDiet(8, 25, 85)">Refined Flour &amp; Soda</button>
+      </div>
+
+      <label style="font-size:13px;font-weight:700">Daily Dietary Fiber &amp; Prebiotics: <span id="fiberVal" style="color:#10b981">30 g/day</span></label>
+      <input type="range" id="fiberSlider" min="5" max="45" step="1" value="30" oninput="updateGut()">
+
+      <label style="font-size:13px;font-weight:700">Microbial Diversity &amp; Fermented Foods: <span id="divVal" style="color:#38bdf8">80%</span></label>
+      <input type="range" id="divSlider" min="20" max="100" step="5" value="80" oninput="updateGut()">
+
+      <label style="font-size:13px;font-weight:700">Ultra-Processed Sugar &amp; Additive Load: <span id="sugVal" style="color:#fb7185">15%</span></label>
+      <input type="range" id="sugSlider" min="0" max="100" step="5" value="15" oninput="updateGut()">
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">COLONOCYTE BUTYRATE FUEL &amp; BARRIER INTEGRITY</div>
+        <div id="barrierStat" style="font-size:19px;font-weight:800;color:#2dd4bf">91% &bull; Strong Tight Junction Seal</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CELLULAR MECHANISM &amp; EVERYDAY TAKEAWAY</div>
+        <div id="gutNote" style="font-size:13px;color:#cbd5e1">Soluble fiber is fermented by anaerobic gut bacteria into butyrate, supplying ~70% of the ATP energy needed by intestinal epithelial cells.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="cellular-bio-lab.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Cell &amp; DNA Lab</a> &bull; <a href="circadian-sleep-lab.html" style="color:#a5b4fc;font-weight:700;text-decoration:none">Circadian Lab</a> &bull; <a href="immune-defense-lab.html" style="color:#fb7185;font-weight:700;text-decoration:none">Immune Lab</a> &bull; <a href="neural-synapse-lab.html" style="color:#d8b4fe;font-weight:700;text-decoration:none">Neural Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Home &rarr;</a></p>
+
+<script>
+const canvas = document.getElementById('gutCanvas');
+const ctx = canvas.getContext('2d');
+const microbes = Array.from({length: 22}, () => ({
+  x: 20 + Math.random() * 420,
+  y: 25 + Math.random() * 115,
+  vx: (Math.random() - 0.5) * 1.4,
+  vy: (Math.random() - 0.5) * 1.1
+}));
+const scfas = Array.from({length: 18}, () => ({
+  x: 25 + Math.random() * 410,
+  y: 60 + Math.random() * 120,
+  vy: 0.7 + Math.random() * 0.8
+}));
+
+function setDiet(f, d, s){
+  document.getElementById('fiberSlider').value = f;
+  document.getElementById('divSlider').value = d;
+  document.getElementById('sugSlider').value = s;
+  updateGut();
+}
+
+function getGutMetrics(){
+  const fiber = parseInt(document.getElementById('fiberSlider').value, 10);
+  const div = parseInt(document.getElementById('divSlider').value, 10);
+  const sug = parseInt(document.getElementById('sugSlider').value, 10);
+  const score = Math.max(20, Math.min(100, Math.round(fiber * 1.45 + div * 0.45 - sug * 0.35)));
+  return {fiber, div, sug, score};
+}
+
+function updateGut(){
+  const {fiber, div, sug, score} = getGutMetrics();
+  document.getElementById('fiberVal').textContent = fiber + " g/day";
+  document.getElementById('divVal').textContent = div + "%";
+  document.getElementById('sugVal').textContent = sug + "%";
+
+  const bEl = document.getElementById('barrierStat');
+  const nEl = document.getElementById('gutNote');
+  if(score >= 78){
+    bEl.textContent = `${score}% ? Strong Tight Junction Seal`;
+    bEl.style.color = "#2dd4bf";
+    nEl.textContent = "High prebiotic fiber fuels butyrate production, thickening the protective mucin layer and keeping epithelial tight junctions tightly sealed.";
+  } else if(score >= 52){
+    bEl.textContent = `${score}% ? Moderate Barrier Resilience`;
+    bEl.style.color = "#f59e0b";
+    nEl.textContent = "Moderate fiber supports baseline SCFA output; adding whole legumes, oats, or fermented foods further boosts colonocyte ATP energy.";
+  } else {
+    bEl.textContent = `${score}% ? Thinned Mucus & Widened Junctions`;
+    bEl.style.color = "#fb7185";
+    nEl.textContent = "Low fiber and high refined sugar starve butyrate-producing microbes, forcing bacteria to consume the protective mucus lining.";
+  }
+}
+
+function drawGut(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const {div, score} = getGutMetrics();
+
+  // Protective Mucus Layer (thickness scales with score)
+  const mucusH = 14 + (score / 100) * 34;
+  const cellTop = 212;
+  ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
+  ctx.fillRect(0, cellTop - mucusH, canvas.width, mucusH);
+
+  // Epithelial Colonocyte Cells along the bottom
+  const cellCount = 8;
+  const gap = Math.max(1, Math.round((100 - score) / 14));
+  const cellW = (canvas.width - (cellCount + 1) * gap) / cellCount;
+  for(let i = 0; i < cellCount; i++){
+    const x = gap + i * (cellW + gap);
+    ctx.fillStyle = score >= 60 ? "rgba(20, 184, 166, 0.28)" : "rgba(251, 113, 133, 0.24)";
+    ctx.strokeStyle = score >= 60 ? "#2dd4bf" : "#fb7185";
+    ctx.lineWidth = 2;
+    ctx.fillRect(x, cellTop, cellW, 56);
+    ctx.strokeRect(x, cellTop, cellW, 56);
+
+    // Nucleus inside each colonocyte
+    ctx.beginPath(); ctx.arc(x + cellW / 2, cellTop + 30, 7, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(148, 163, 184, 0.45)"; ctx.fill();
+  }
+
+  // Active Beneficial Microbes in Lumen
+  const activeMicrobes = Math.max(5, Math.round((div / 100) * microbes.length));
+  for(let m = 0; m < activeMicrobes; m++){
+    const b = microbes[m];
+    b.x += b.vx; b.y += b.vy;
+    if(b.x < 14 || b.x > canvas.width - 14) b.vx *= -1;
+    if(b.y < 14 || b.y > cellTop - mucusH - 8) b.vy *= -1;
+    ctx.beginPath(); ctx.arc(b.x, b.y, 5, 0, Math.PI * 2);
+    ctx.fillStyle = "#10b981"; ctx.fill();
+  }
+
+  // Butyrate SCFA Fuel Molecules diffusing into Colonocytes
+  const activeScfa = Math.max(3, Math.round((score / 100) * scfas.length));
+  for(let s = 0; s < activeScfa; s++){
+    const f = scfas[s];
+    f.y += f.vy;
+    if(f.y > cellTop + 12){
+      f.y = 45 + Math.random() * 60;
+      f.x = 25 + Math.random() * 410;
+    }
+    ctx.beginPath(); ctx.arc(f.x, f.y, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = "#f59e0b"; ctx.fill();
+  }
+
+  requestAnimationFrame(drawGut);
+}
+
+updateGut();
+drawGut();
+</script>
+</body>
+</html>
