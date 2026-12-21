@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Solar Irradiance, Atmospheric Weather &amp; Microgrid Resilience Lab</title>
+<meta name="description" content="Interactive Earth and atmospheric science simulator modeling latitude solar irradiance, Peak Sun Hours, cloud cover, and multi-day microgrid battery resilience.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/solar-weather-microgrid-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--sky:#38bdf8;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#78350f 100%);border:1px solid #38bdf8;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:.08em">NEXUS EARTH &amp; ENVIRONMENTAL SCIENCE &bull; ATMOSPHERE &amp; CLIMATE ENERGY LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Solar Irradiance, Atmospheric Weather &amp; Microgrid Resilience Lab</h1>
+  <p style="margin:0;color:#e0f2fe;font-size:14px">Every day, ~1,000 W/m&sup2; of solar radiation reaches Earth's atmosphere. Explore how latitude angle, cloud cover, and atmospheric aerosols shape Peak Sun Hours and microgrid autonomy.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Latitude Sun Angle &amp; Atmospheric Sky Irradiance Simulator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Geographic Latitude: <span id="latVal" style="color:#f59e0b">6&deg; N (Tropical Equatorial Belt)</span></label>
+      <input type="range" id="latSlider" min="0" max="55" step="1" value="6" oninput="updateIrradiance()">
+
+      <label style="font-size:13px;font-weight:700">Atmospheric Sky &amp; Aerosol Condition</label>
+      <select id="skyCond" onchange="updateIrradiance()">
+        <option value="1.00" selected>Clear Tropical / Dry Sky (100% Transmittance)</option>
+        <option value="0.82">Light Harmattan / Aerosol Haze (82% Transmittance)</option>
+        <option value="0.62">Partly Cloudy Scattered Cumulus (62% Transmittance)</option>
+        <option value="0.32">Heavy Rainy-Season Overcast (32% Transmittance)</option>
+      </select>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">EFFECTIVE PEAK SUN HOURS &amp; DAILY YIELD PER 1 kW ARRAY</div>
+        <div id="pshStat" style="font-size:22px;font-weight:800;color:#2dd4bf">5.85 PSH &bull; 4.97 kWh/day per kW</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">ATMOSPHERIC &amp; SOLAR ENGINEERING INSIGHT</div>
+        <div id="irrNote" style="font-size:13px;color:#cbd5e1">Near-equatorial latitudes receive high-angle solar rays year-round; tilting panels at ~10&deg;&ndash;15&deg; sheds rainwater dust while maximizing annual kWh harvest.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Multi-Day Weather Autonomy &amp; Microgrid Reserve Simulator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Usable Battery Bank Reserve: <span id="batKwhVal" style="color:#38bdf8">10.0 kWh</span></label>
+      <input type="range" id="batKwhSlider" min="2" max="40" step="1" value="10" oninput="updateAutonomy()">
+
+      <label style="font-size:13px;font-weight:700">Essential Daily Load (Lights, Fridge, Router, Fans): <span id="loadKwhVal" style="color:#f59e0b">4.5 kWh/day</span></label>
+      <input type="range" id="loadKwhSlider" min="1" max="20" step="0.5" value="4.5" oninput="updateAutonomy()">
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">ZERO-SUN CLOUDY AUTONOMY WINDOW</div>
+        <div id="autonomyStat" style="font-size:21px;font-weight:800;color:#2dd4bf">2.2 Days (53 Hours) Full Backup</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CLIMATE RESILIENCE TAKEAWAY</div>
+        <div id="autonomyNote" style="font-size:13px;color:#cbd5e1">Sizing battery storage for 1.5&ndash;2.5 days of essential load bridges heavy storm cycles cleanly without relying on fossil fuel generators.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="soil-carbon-compost-lab.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Soil Carbon &amp; Compost Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateIrradiance(){
+  const lat = parseInt(document.getElementById('latSlider').value, 10);
+  const sky = parseFloat(document.getElementById('skyCond').value);
+  const zone = lat <= 15 ? "Tropical Equatorial Belt" : (lat <= 35 ? "Subtropical Sunbelt" : "Temperate Latitude");
+  document.getElementById('latVal').innerHTML = `${lat}&deg; (${zone})`;
+
+  const basePsh = 6.0 - (lat / 55) * 2.1;
+  const effPsh = basePsh * sky;
+  const netKwhPerKw = effPsh * 0.85;
+  const st = document.getElementById('pshStat');
+  st.textContent = `${effPsh.toFixed(2)} PSH ? ${netKwhPerKw.toFixed(2)} kWh/day per kW`;
+  st.style.color = effPsh >= 4.2 ? "#2dd4bf" : (effPsh >= 2.5 ? "#f59e0b" : "#fb7185");
+}
+
+function updateAutonomy(){
+  const bat = parseFloat(document.getElementById('batKwhSlider').value);
+  const load = parseFloat(document.getElementById('loadKwhSlider').value);
+  document.getElementById('batKwhVal').textContent = bat.toFixed(1) + " kWh";
+  document.getElementById('loadKwhVal').textContent = load.toFixed(1) + " kWh/day";
+
+  const days = bat / load;
+  const hrs = Math.round(days * 24);
+  const st = document.getElementById('autonomyStat');
+  st.textContent = `${days.toFixed(1)} Days (${hrs} Hours) Full Backup`;
+  st.style.color = days >= 1.8 ? "#2dd4bf" : (days >= 1.0 ? "#f59e0b" : "#fb7185");
+}
+
+updateIrradiance();
+updateAutonomy();
+</script>
+</body>
+</html>
