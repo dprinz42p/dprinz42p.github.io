@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Soil Carbon, Composting &amp; Regenerative Ecosystem Lab</title>
+<meta name="description" content="Interactive Earth science simulator modeling aerobic composting C:N ratios, thermophilic decomposition, soil water-sponge retention, and carbon sequestration.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/soil-carbon-compost-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--emerald:#10b981;--amber:#f59e0b;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#064e3b 55%,#3f2e18 100%);border:1px solid #10b981;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+input[type=range]{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#6ee7b7;letter-spacing:.08em">NEXUS EARTH &amp; ENVIRONMENTAL SCIENCE &bull; REGENERATIVE SOIL &amp; CARBON LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Soil Carbon, Composting &amp; Regenerative Ecosystem Lab</h1>
+  <p style="margin:0;color:#d1fae5;font-size:14px">Healthy topsoil is the Earth's living skin?turning organic kitchen and farm waste into nutrient-dense humus that stores rainwater against drought and locks atmospheric carbon safely underground.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Aerobic Composting C:N Ratio &amp; Microbial Heat Simulator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">"Brown" Carbon Materials (Dry Leaves / Sawdust / Cardboard): <span id="brownVal" style="color:#f59e0b">3 Buckets</span></label>
+      <input type="range" id="brownSlider" min="1" max="8" step="1" value="3" oninput="updateCompost()">
+
+      <label style="font-size:13px;font-weight:700">"Green" Nitrogen Materials (Food Scraps / Grass / Manure): <span id="greenVal" style="color:#10b981">2 Buckets</span></label>
+      <input type="range" id="greenSlider" min="1" max="8" step="1" value="2" oninput="updateCompost()">
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">EFFECTIVE CARBON-TO-NITROGEN RATIO (TARGET: 25:1 &ndash; 35:1)</div>
+        <div id="cnStat" style="font-size:22px;font-weight:800;color:#2dd4bf">33 : 1 &bull; Thermophilic Active Pile (~60&deg;C)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">DECOMPOSITION &amp; ODOR-FREE SCIENCE</div>
+        <div id="compostNote" style="font-size:13px;color:#cbd5e1">Balanced carbon and nitrogen let aerobic bacteria multiply rapidly?generating natural heat that neutralizes weed seeds and turns waste into dark humus in 4&ndash;8 weeks.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Soil Organic Matter (SOM) Water-Sponge &amp; Carbon Storage Simulator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Soil Organic Matter Content: <span id="somVal" style="color:#2dd4bf">3.5% Humus-Rich Soil</span></label>
+      <input type="range" id="somSlider" min="0.5" max="6.0" step="0.5" value="3.5" oninput="updateSom()">
+      <p style="font-size:13px;color:#94a3b8">Every 1% increase in soil organic matter helps 1 hectare of farmland absorb and hold ~165,000 extra liters of rainwater for dry-season crops.</p>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">DROUGHT WATER RETENTION &amp; CARBON LOCKED</div>
+        <div id="somStat" style="font-size:19px;font-weight:800;color:#2dd4bf">+577,500 L/ha Water &bull; ~128 Tons CO&#8322;eq/ha</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">ECOSYSTEM &amp; FARM YIELD BENEFIT</div>
+        <div id="somNote" style="font-size:13px;color:#cbd5e1">Organic humus binds sand and clay particles into porous aggregates?preventing topsoil erosion while feeding beneficial mycorrhizal fungi.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="water-cycle-aquifer-lab.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Water Cycle &amp; Aquifer Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateCompost(){
+  const b = parseInt(document.getElementById('brownSlider').value, 10);
+  const g = parseInt(document.getElementById('greenSlider').value, 10);
+  document.getElementById('brownVal').textContent = b + (b === 1 ? " Bucket" : " Buckets");
+  document.getElementById('greenVal').textContent = g + (g === 1 ? " Bucket" : " Buckets");
+
+  const cn = Math.round((b * 60 + g * 15) / (b + g));
+  const st = document.getElementById('cnStat');
+  const nt = document.getElementById('compostNote');
+
+  if(cn >= 25 && cn <= 36){
+    st.innerHTML = `${cn} : 1 &bull; Thermophilic Active Pile (~60&deg;C)`;
+    st.style.color = "#2dd4bf";
+    nt.textContent = "Ideal 25:1?35:1 C:N balance! Aerobic microbes thrive, decomposing waste rapidly with an earthy forest-floor aroma.";
+  } else if(cn < 25){
+    st.textContent = `${cn} : 1 ? Excess Nitrogen (Add Dry Leaves / Cardboard)`;
+    st.style.color = "#fb7185";
+    nt.textContent = "Too much wet nitrogen without carbon triggers anaerobic ammonia odor?mix in 2?3 buckets of dry leaves or shredded cardboard.";
+  } else {
+    st.textContent = `${cn} : 1 ? High Carbon (Slow Cold Breakdown)`;
+    st.style.color = "#f59e0b";
+    nt.textContent = "High carbon is odor-free but decomposes slowly?adding kitchen vegetable scraps or poultry manure accelerates microbial heat.";
+  }
+}
+
+function updateSom(){
+  const som = parseFloat(document.getElementById('somSlider').value);
+  document.getElementById('somVal').textContent = `${som.toFixed(1)}% Soil Organic Matter`;
+  const litersHa = Math.round(som * 165000);
+  const co2Ha = Math.round(som * 36.7);
+  document.getElementById('somStat').innerHTML = `+${litersHa.toLocaleString()} L/ha Water &bull; ~${co2Ha} Tons CO&#8322;eq/ha`;
+}
+
+updateCompost();
+updateSom();
+</script>
+</body>
+</html>
