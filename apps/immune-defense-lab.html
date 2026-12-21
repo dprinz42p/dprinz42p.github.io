@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Immune Cell Defense &amp; Pathogen Response Simulator</title>
+<meta name="description" content="Interactive cellular immunology simulator showing macrophages, B-cells, antibodies, and immunological memory neutralizing pathogens in real time.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/immune-defense-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#064e3b 55%,#4c0519 100%);border:1px solid #0d9488;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:300px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+.btn{background:var(--accent);color:#06201e;border:none;padding:10px 15px;border-radius:9px;font-weight:800;cursor:pointer;font-size:13px;margin-right:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#5eead4;letter-spacing:.08em">NEXUS LIFE SCIENCES &amp; CELLULAR LAB &bull; CELLULAR IMMUNOLOGY</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Immune Cell Defense &amp; Pathogen Response Simulator</h1>
+  <p style="margin:0;color:#e2e8f0;font-size:14px">Watch how your body's cellular defense network?innate macrophages, adaptive B-cells, and targeted antibodies?coordinates to detect, neutralize, and remember invading pathogens.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Live Tissue &amp; Bloodstream Defense Simulation</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="immuneCanvas" width="460" height="300"></canvas>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:8px">
+        <span style="color:#fb7185;font-weight:700">&#9679; Invading Pathogens</span>
+        <span style="color:#2dd4bf;font-weight:700">&#9679; Macrophages (Phagocytes)</span>
+        <span style="color:#38bdf8;font-weight:700">&#9679; Antibodies (B-Cell Response)</span>
+      </div>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Immune Readiness Mode</label>
+      <select id="memMode" onchange="resetSim()">
+        <option value="naive">Primary Exposure (First Encounter ? Slower Antibody Ramp)</option>
+        <option value="memory">Immunological Memory (Prior Exposure ? Rapid Antibody Surge)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Pathogen Division Speed: <span id="repVal" style="color:#fb7185">Moderate</span></label>
+      <input type="range" id="repSlider" min="1" max="5" step="1" value="3" oninput="updateLabels()">
+
+      <label style="font-size:13px;font-weight:700">Cellular Recovery Support (Sleep, Hydration &amp; Nutrients): <span id="supVal" style="color:#2dd4bf">High (90%)</span></label>
+      <input type="range" id="supSlider" min="40" max="100" step="10" value="90" oninput="updateLabels()">
+
+      <div style="margin-bottom:10px">
+        <button class="btn" onclick="injectWave()">Introduce Pathogen Wave</button>
+        <button class="btn" style="background:#334155;color:#fff" onclick="resetSim()">Reset Tissue</button>
+      </div>
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">LIVE CELLULAR COUNTS</div>
+        <div id="liveCounts" style="font-size:14px;font-weight:800;color:#2dd4bf;margin-top:2px">Pathogens: 14 | Macrophages: 6 | Antibodies: 0</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">IMMUNE PHASE &amp; EVERYDAY TAKEAWAY</div>
+        <div id="phaseNote" style="font-size:13px;color:#cbd5e1">Innate macrophages respond immediately while adaptive B-cells begin clonal expansion to produce targeted antibodies.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="cellular-bio-lab.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; Cell Membrane &amp; DNA Lab</a> &bull; <a href="circadian-sleep-lab.html" style="color:#a5b4fc;font-weight:700;text-decoration:none">Circadian Sleep Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+
+<script>
+const canvas = document.getElementById('immuneCanvas');
+const ctx = canvas.getContext('2d');
+let pathogens = [], macrophages = [], antibodies = [], ticks = 0, neutralized = 0;
+
+function updateLabels(){
+  const rep = parseInt(document.getElementById('repSlider').value, 10);
+  const sup = parseInt(document.getElementById('supSlider').value, 10);
+  const repNames = ["Very Slow", "Slow", "Moderate", "Fast", "Aggressive"];
+  document.getElementById('repVal').textContent = repNames[rep - 1];
+  document.getElementById('supVal').textContent = sup + "%";
+}
+
+function spawnPathogens(n){
+  for(let i = 0; i < n; i++){
+    pathogens.push({
+      x: 30 + Math.random() * (canvas.width - 60),
+      y: 30 + Math.random() * (canvas.height - 60),
+      vx: (Math.random() - 0.5) * 2.2,
+      vy: (Math.random() - 0.5) * 2.2,
+      r: 6
+    });
+  }
+}
+
+function resetSim(){
+  ticks = 0; neutralized = 0;
+  pathogens = []; antibodies = [];
+  macrophages = Array.from({length: 6}, () => ({
+    x: 40 + Math.random() * (canvas.width - 80),
+    y: 40 + Math.random() * (canvas.height - 80),
+    vx: (Math.random() - 0.5) * 1.5,
+    vy: (Math.random() - 0.5) * 1.5,
+    r: 14
+  }));
+  spawnPathogens(14);
+  updateLabels();
+}
+
+function injectWave(){ spawnPathogens(10); }
+
+function step(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ticks++;
+  const mem = document.getElementById('memMode').value;
+  const rep = parseInt(document.getElementById('repSlider').value, 10);
+  const sup = parseInt(document.getElementById('supSlider').value, 10) / 100;
+
+  // Pathogen replication
+  if(pathogens.length > 0 && pathogens.length < 65 && Math.random() < 0.008 * rep){
+    const p = pathogens[Math.floor(Math.random() * pathogens.length)];
+    pathogens.push({x: p.x + 6, y: p.y + 6, vx: (Math.random()-0.5)*2.2, vy: (Math.random()-0.5)*2.2, r: 6});
+  }
+
+  // Adaptive B-cell antibody release (faster in Memory mode)
+  const delayThreshold = mem === "memory" ? 45 : 220;
+  const spawnChance = (mem === "memory" ? 0.22 : 0.09) * sup;
+  if(pathogens.length > 0 && ticks > delayThreshold && antibodies.length < 55 && Math.random() < spawnChance){
+    antibodies.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() < 0.5 ? 10 : canvas.height - 10,
+      vx: (Math.random() - 0.5) * 3.2,
+      vy: (Math.random() - 0.5) * 3.2
+    });
+  }
+
+  // Move & draw Macrophages (seek nearest pathogen)
+  macrophages.forEach(m => {
+    if(pathogens.length > 0){
+      let nearest = pathogens[0], bestD = 1e9;
+      pathogens.forEach(p => {
+        const d = Math.hypot(p.x - m.x, p.y - m.y);
+        if(d < bestD){ bestD = d; nearest = p; }
+      });
+      const ang = Math.atan2(nearest.y - m.y, nearest.x - m.x);
+      m.vx = Math.cos(ang) * (1.35 * sup);
+      m.vy = Math.sin(ang) * (1.35 * sup);
+    }
+    m.x = Math.max(18, Math.min(canvas.width - 18, m.x + m.vx));
+    m.y = Math.max(18, Math.min(canvas.height - 18, m.y + m.vy));
+
+    ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(20, 184, 166, 0.28)"; ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = "#2dd4bf"; ctx.stroke();
+  });
+
+  // Move & draw Antibodies (seek & neutralize pathogens)
+  for(let i = antibodies.length - 1; i >= 0; i--){
+    const a = antibodies[i];
+    if(pathogens.length > 0){
+      const target = pathogens[i % pathogens.length];
+      const ang = Math.atan2(target.y - a.y, target.x - a.x);
+      a.vx = Math.cos(ang) * 2.8;
+      a.vy = Math.sin(ang) * 2.8;
+    }
+    a.x += a.vx; a.y += a.vy;
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(a.x - 4, a.y - 4); ctx.lineTo(a.x, a.y); ctx.lineTo(a.x + 4, a.y - 4);
+    ctx.moveTo(a.x, a.y); ctx.lineTo(a.x, a.y + 5); ctx.stroke();
+  }
+
+  // Move & draw Pathogens + check phagocytosis / antibody binding
+  for(let j = pathogens.length - 1; j >= 0; j--){
+    const p = pathogens[j];
+    p.x += p.vx; p.y += p.vy;
+    if(p.x < 10 || p.x > canvas.width - 10) p.vx *= -1;
+    if(p.y < 10 || p.y > canvas.height - 10) p.vy *= -1;
+
+    let killed = false;
+    for(const m of macrophages){
+      if(Math.hypot(p.x - m.x, p.y - m.y) < m.r + p.r){ killed = true; break; }
+    }
+    if(!killed){
+      for(let i = antibodies.length - 1; i >= 0; i--){
+        if(Math.hypot(p.x - antibodies[i].x, p.y - antibodies[i].y) < p.r + 6){
+          antibodies.splice(i, 1);
+          killed = true;
+          break;
+        }
+      }
+    }
+    if(killed){
+      pathogens.splice(j, 1);
+      neutralized++;
+    } else {
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = "#fb7185"; ctx.fill();
+    }
+  }
+
+  document.getElementById('liveCounts').textContent =
+    `Pathogens: ${pathogens.length} | Macrophages: ${macrophages.length} | Active Antibodies: ${antibodies.length} | Cleared: ${neutralized}`;
+
+  const note = document.getElementById('phaseNote');
+  if(pathogens.length === 0){
+    note.textContent = "Tissue cleared! Memory B-cells and T-cells retain the antigen blueprint for faster future defense.";
+  } else if(ticks <= delayThreshold){
+    note.textContent = mem === "memory"
+      ? "Memory B-cells recognized the antigen rapidly?mobilizing targeted antibodies within moments."
+      : "Primary innate phase: macrophages are engulfing invaders while naive B-cells undergo clonal selection.";
+  } else {
+    note.textContent = "Adaptive antibody surge active: Y-shaped immunoglobulins are tagging and neutralizing circulating pathogens.";
+  }
+
+  requestAnimationFrame(step);
+}
+
+resetSim();
+step();
+</script>
+</body>
+</html>
