@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Film Editing Pacing, Cut Rhythm &amp; Audio-Visual Sync Lab</title>
+<meta name="description" content="Interactive film editing and media arts simulator exploring Average Shot Length (ASL) pacing, live cut rhythm preview, and J-Cut / L-Cut sound transitions.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/film-editing-pacing-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--rose:#f43f5e;--sky:#38bdf8;--amber:#f59e0b;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#064e3b 50%,#881337 100%);border:1px solid #14b8a6;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:220px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.btn{background:var(--accent);color:#06201e;border:none;padding:10px 15px;border-radius:9px;font-weight:800;cursor:pointer;font-size:12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#5eead4;letter-spacing:.08em">NEXUS MEDIA, FILM &amp; DRAMATIC ARTS SUITE &bull; FILM EDITING &amp; MONTAGE LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Film Editing Pacing, Cut Rhythm &amp; Audio-Visual Sync Lab</h1>
+  <p style="margin:0;color:#d1fae5;font-size:14px">Editing is the invisible heartbeat of cinema. Control Average Shot Length (ASL) to dial tension up or down, and see how J-Cuts and L-Cuts weave sound and picture together.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Average Shot Length (ASL) &amp; Cut Rhythm Timeline Simulator</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="editCanvas" width="460" height="220"></canvas>
+      <button class="btn" id="cutBtn" style="margin-top:10px" onclick="toggleCutPreview()">Start Live Cut Rhythm Preview</button>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Average Shot Length (ASL): <span id="aslVal" style="color:#f59e0b">3.5 seconds / cut</span></label>
+      <input type="range" id="aslSlider" min="1.0" max="10.0" step="0.5" value="3.5" oninput="updateAsl()">
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">ESTIMATED CUTS PER MINUTE &amp; GENRE FEEL</div>
+        <div id="aslStat" style="font-size:18px;font-weight:800;color:#2dd4bf">17 Cuts/Min &bull; Modern Narrative &amp; YouTube Pacing</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">MONTAGE &amp; EMOTIONAL TEMPO INSIGHT</div>
+        <div id="aslNote" style="font-size:13px;color:#cbd5e1">Shortening Average Shot Length (1.5s&ndash;2.5s) spikes adrenaline during action or comedy punchlines; holding shots longer (6s&ndash;10s) deepens dramatic weight.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Audio-Visual Transition &amp; Continuity Technique Studio</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Select Editing Transition Type</label>
+      <select id="cutType" onchange="updateCutType()">
+        <option value="jcut" selected>J-Cut (Next Scene's Audio Enters Before the Visual Cut)</option>
+        <option value="lcut">L-Cut (Current Speaker's Audio Continues Over Reaction Shot)</option>
+        <option value="match">Match Cut (Visual Shape or Motion Links Two Worlds)</option>
+        <option value="hard">Hard Cut on Action (Seamless Kinetic Continuity)</option>
+      </select>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">WHY EDITORS USE THIS TECHNIQUE</div>
+        <div id="cutTypeNote" style="font-size:13px;color:#cbd5e1">Hearing footsteps, a phone ring, or ambient music 1&ndash;2 seconds before the visual cut pulls the viewer's curiosity naturally into the next scene.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="cinema-framing-arts-lab.html" style="color:#fda4af;font-weight:700;text-decoration:none">&larr; Cinematography Lab</a> &bull; <a href="film-lighting-mood-lab.html" style="color:#fcd34d;font-weight:700;text-decoration:none">Film Lighting Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+
+<script>
+let shotIdx = 0, cutTimer = null;
+const shotColors = ["#0284c7", "#0d9488", "#be123c", "#7c3aed", "#d97706"];
+
+function drawTimeline(){
+  const c = document.getElementById('editCanvas');
+  const ctx = c.getContext('2d');
+  const asl = parseFloat(document.getElementById('aslSlider').value);
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  // Preview Monitor Frame
+  ctx.fillStyle = shotColors[shotIdx % shotColors.length];
+  ctx.fillRect(24, 18, c.width - 48, 120);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 16px system-ui"; ctx.textAlign = "center";
+  ctx.fillText(`SHOT #${shotIdx + 1} ? ASL ${asl.toFixed(1)}s`, c.width / 2, 84);
+
+  // Video & Audio Timeline Tracks
+  const segW = Math.max(28, Math.min(110, asl * 16));
+  for(let i = 0; i < 8; i++){
+    const x = 24 + i * (segW + 4);
+    if(x > c.width - 30) break;
+    ctx.fillStyle = (i === (shotIdx % 6)) ? "#2dd4bf" : "#1e293b";
+    ctx.fillRect(x, 152, segW, 20);
+    // Audio track slightly offset to illustrate J/L cut flow
+    ctx.fillStyle = (i === (shotIdx % 6)) ? "#38bdf8" : "#0f172a";
+    ctx.fillRect(Math.max(24, x - 8), 178, segW, 18);
+  }
+}
+
+function updateAsl(){
+  const asl = parseFloat(document.getElementById('aslSlider').value);
+  document.getElementById('aslVal').textContent = asl.toFixed(1) + " seconds / cut";
+  const cpm = Math.round(60 / asl);
+  const genre = asl <= 2.2 ? "High-Energy Action / Skit Montage" : (asl <= 5.0 ? "Modern Narrative & Creator Pacing" : "Slow Contemplative Drama");
+  document.getElementById('aslStat').textContent = `${cpm} Cuts/Min ? ${genre}`;
+  drawTimeline();
+}
+
+function toggleCutPreview(){
+  const btn = document.getElementById('cutBtn');
+  if(cutTimer){
+    clearInterval(cutTimer); cutTimer = null;
+    btn.textContent = "Start Live Cut Rhythm Preview";
+    return;
+  }
+  btn.textContent = "Stop Cut Preview";
+  const step = () => {
+    shotIdx++;
+    drawTimeline();
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ac.createOscillator(), g = ac.createGain();
+    osc.frequency.setValueAtTime(580, ac.currentTime);
+    g.gain.setValueAtTime(0.12, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.08);
+    osc.connect(g); g.connect(ac.destination);
+    osc.start(); osc.stop(ac.currentTime + 0.09);
+  };
+  step();
+  const asl = parseFloat(document.getElementById('aslSlider').value);
+  cutTimer = setInterval(step, Math.min(2500, asl * 400));
+}
+
+function updateCutType(){
+  const map = {
+    jcut: "Hearing the next scene's sound 1?2 seconds before the visual cut pulls the viewer's curiosity smoothly forward.",
+    lcut: "Letting a character's voice continue over the listener's facial reaction reveals true emotional subtext.",
+    match: "Linking two different locations through matching visual geometry or movement creates poetic cinematic resonance.",
+    hard: "Cutting right in the middle of a physical gesture (opening a door, turning a head) hides the edit completely."
+  };
+  document.getElementById('cutTypeNote').textContent = map[document.getElementById('cutType').value];
+}
+
+updateAsl();
+updateCutType();
+</script>
+</body>
+</html>
