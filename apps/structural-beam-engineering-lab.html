@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Structural Load, Beam Bending &amp; Safety Factor Lab</title>
+<meta name="description" content="Interactive civil and structural engineering lab simulating beam bending deflection (P*L^3 / 48*E*I), material stiffness, and structural safety factors.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/structural-beam-engineering-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--sky:#38bdf8;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#78350f 100%);border:1px solid #38bdf8;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:240px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:13px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:.08em">NEXUS APPLIED ENGINEERING &amp; CLEAN TECH SUITE &bull; STRUCTURAL MECHANICS LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Structural Load, Beam Bending &amp; Safety Factor Lab</h1>
+  <p style="margin:0;color:#e0f2fe;font-size:14px">Every roof lintel, floor slab, and bridge beam resists gravity through material stiffness and cross-section geometry. Simulate mid-span deflection and structural safety margins live.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Interactive Simply-Supported Beam Deflection Simulator</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="beamCanvas" width="460" height="240"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Clear Span Length (L): <span id="spanVal" style="color:#38bdf8">4.0 meters</span></label>
+      <input type="range" id="spanSlider" min="2.0" max="8.0" step="0.5" value="4.0" oninput="updateBeam()">
+
+      <label style="font-size:13px;font-weight:700">Applied Center Load (P): <span id="loadVal" style="color:#f59e0b">10 kN (~1,020 kg)</span></label>
+      <input type="range" id="loadSlider" min="2" max="25" step="1" value="10" oninput="updateBeam()">
+
+      <label style="font-size:13px;font-weight:700">Structural Beam Material</label>
+      <select id="matType" onchange="updateBeam()">
+        <option value="steel" selected>Structural Steel I-Beam (High Modulus E = 200 GPa)</option>
+        <option value="concrete">Reinforced Concrete Beam (E = 30 GPa, Deep Section)</option>
+        <option value="timber">Seasoned Hardwood Timber (E = 12 GPa)</option>
+      </select>
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">MID-SPAN DEFLECTION &amp; SAFETY FACTOR (L / 360 LIMIT)</div>
+        <div id="beamStat" style="font-size:18px;font-weight:800;color:#2dd4bf">Deflection: 4.2 mm &bull; Safety Factor: 2.6&times; (PASS)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CUBIC SPAN ENGINEERING RULE (&delta; &prop; L&sup3;)</div>
+        <div style="font-size:13px;color:#cbd5e1">Because deflection scales with the <strong>cube of span length (L&sup3;)</strong>, doubling a beam's span multiplies sag by <strong>8&times;</strong> unless intermediate columns or deeper sections are added.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="../science.html" style="color:#38bdf8;font-weight:700;text-decoration:none">16 Science Labs</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateBeam(){
+  const L = parseFloat(document.getElementById('spanSlider').value);
+  const P = parseInt(document.getElementById('loadSlider').value, 10);
+  const mat = document.getElementById('matType').value;
+
+  document.getElementById('spanVal').textContent = L.toFixed(1) + " meters";
+  document.getElementById('loadVal').textContent = `${P} kN (~${(P * 102).toLocaleString()} kg)`;
+
+  const stiffness = mat === 'steel' ? 1.0 : (mat === 'concrete' ? 0.65 : 0.35);
+  const deflMm = ((P * Math.pow(L, 3)) / (152 * stiffness));
+  const limitMm = (L * 1000) / 360;
+  const sf = limitMm / Math.max(0.5, deflMm);
+
+  const st = document.getElementById('beamStat');
+  const verdict = sf >= 1.5 ? "PASS (Rigid)" : (sf >= 1.0 ? "MARGINAL" : "EXCEEDS L/360 LIMIT");
+  st.textContent = `Deflection: ${deflMm.toFixed(1)} mm  Safety Factor: ${sf.toFixed(1)}x (${verdict})`;
+  st.style.color = sf >= 1.5 ? "#2dd4bf" : (sf >= 1.0 ? "#f59e0b" : "#fb7185");
+
+  const c = document.getElementById('beamCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  const leftX = 55, rightX = 405, baseY = 115;
+  // Support pillars
+  ctx.fillStyle = "#475569";
+  ctx.beginPath(); ctx.moveTo(leftX, baseY + 6); ctx.lineTo(leftX - 14, baseY + 34); ctx.lineTo(leftX + 14, baseY + 34); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(rightX, baseY + 6); ctx.lineTo(rightX - 14, baseY + 34); ctx.lineTo(rightX + 14, baseY + 34); ctx.closePath(); ctx.fill();
+
+  // Visual sag scaled safely for display
+  const visualSag = Math.min(72, deflMm * 1.6);
+  ctx.beginPath();
+  ctx.strokeStyle = sf >= 1.5 ? "#2dd4bf" : (sf >= 1.0 ? "#f59e0b" : "#fb7185");
+  ctx.lineWidth = 8;
+  ctx.moveTo(leftX, baseY);
+  ctx.quadraticCurveTo((leftX + rightX) / 2, baseY + visualSag * 2, rightX, baseY);
+  ctx.stroke();
+
+  // Center load arrow
+  const midX = (leftX + rightX) / 2;
+  ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(midX, 34); ctx.lineTo(midX, baseY + visualSag - 10); ctx.stroke();
+  ctx.fillStyle = "#fcd34d"; ctx.font = "bold 12px system-ui"; ctx.textAlign = "center";
+  ctx.fillText(`LOAD P = ${P} kN`, midX, 24);
+}
+
+updateBeam();
+</script>
+</body>
+</html>
