@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Story Arc, Narrative Tension &amp; Character Archetype Lab</title>
+<meta name="description" content="Interactive literary and storytelling arts lab modeling Three-Act dramatic structure, Freytag's tension curve, and character goal-conflict-transformation arcs.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/story-narrative-arts-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--rose:#f43f5e;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#78350f 50%,#4c1d95 100%);border:1px solid #f59e0b;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:250px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#fcd34d;letter-spacing:.08em">NEXUS LITERARY &amp; STORYTELLING ARTS SUITE &bull; NARRATIVE ARCHITECTURE LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Story Arc, Narrative Tension &amp; Character Archetype Lab</h1>
+  <p style="margin:0;color:#fef3c7;font-size:14px">Every unforgettable novel, film, skit, and keynote speech moves audiences through structured tension and transformation. Model dramatic story arcs and character conflict engines live.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Interactive Narrative Tension &amp; Dramatic Structure Curve</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Dramatic Structure Framework</label>
+      <select id="arcType" onchange="drawArc()">
+        <option value="three" selected>Three-Act Structure (Setup 25% &bull; Confrontation 50% &bull; Climax 25%)</option>
+        <option value="freytag">Freytag's Pyramid (Rising Action &rarr; Climax &rarr; Denouement)</option>
+        <option value="kisho">Kish&#333;tenketsu (4-Act Twist &amp; Harmonious Reconciliation)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Dramatic Stakes Escalation: <span id="stakeVal" style="color:#f59e0b">8 / 10</span></label>
+      <input type="range" id="stakeSlider" min="3" max="10" step="1" value="8" oninput="drawArc()">
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">KEY STRUCTURAL TURNING POINTS</div>
+        <div id="arcNote" style="font-size:13px;color:#cbd5e1"><strong>1. Inciting Incident (12%)</strong> disrupts normal life &rarr; <strong>2. Midpoint Shift (50%)</strong> raises personal stakes &rarr; <strong>3. Dark Night Crisis (75%)</strong> forces inner growth &rarr; <strong>4. Climax (88%)</strong> resolves the central question.</div>
+      </div>
+    </div>
+    <div>
+      <canvas id="arcCanvas" width="460" height="250"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Character Goal &ndash; Conflict &ndash; Transformation Blueprint Studio</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Protagonist Archetype</label>
+      <select id="heroRole" onchange="updateStory()">
+        <option value="builder" selected>The Builder / Innovator (Creates order out of scarcity)</option>
+        <option value="seeker">The Seeker of Truth (Uncovers hidden patterns &amp; mysteries)</option>
+        <option value="protector">The Reluctant Protector (Defends community under pressure)</option>
+        <option value="challenger">The Underdog Challenger (Overturns an unfair status quo)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Primary Antagonistic Force</label>
+      <select id="conflictType" onchange="updateStory()">
+        <option value="system" selected>Person vs. Rigid System / Resource Scarcity</option>
+        <option value="self">Person vs. Inner Fear / Pride</option>
+        <option value="nature">Person vs. Nature / Race Against Time</option>
+      </select>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">GENERATED DRAMATIC LOGLINE &amp; CHARACTER ARC</div>
+        <div id="loglineStat" style="font-size:14px;font-weight:700;color:#2dd4bf">When resource scarcity threatens their community, a resourceful Builder must overcome systemic roadblocks?transforming from a lone tinkerer into a catalytic leader.</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">LITERARY CRAFT PRINCIPLE</div>
+        <div style="font-size:13px;color:#cbd5e1">External plot tension (what the hero wants) only resonates emotionally when locked to an internal character flaw (what the hero needs to learn).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="acoustic-mix-eq-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">&larr; Acoustic &amp; Studio EQ Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function drawArc(){
+  const c = document.getElementById('arcCanvas');
+  const ctx = c.getContext('2d');
+  const type = document.getElementById('arcType').value;
+  const stakes = parseInt(document.getElementById('stakeSlider').value, 10);
+  document.getElementById('stakeVal').textContent = stakes + " / 10";
+
+  ctx.clearRect(0, 0, c.width, c.height);
+  const scale = stakes / 10;
+
+  let pts = [
+    {x: 20, y: 210, lbl: "Hook"},
+    {x: 95, y: 185, lbl: "Inciting"},
+    {x: 225, y: 210 - 95 * scale, lbl: "Midpoint"},
+    {x: 315, y: 210 - 65 * scale, lbl: "Crisis"},
+    {x: 390, y: 210 - 175 * scale, lbl: "Climax"},
+    {x: 440, y: 195, lbl: "Resolve"}
+  ];
+
+  if(type === 'freytag'){
+    pts = [
+      {x: 20, y: 210, lbl: "Exposition"},
+      {x: 130, y: 210 - 90 * scale, lbl: "Rising"},
+      {x: 230, y: 210 - 175 * scale, lbl: "Climax"},
+      {x: 340, y: 210 - 85 * scale, lbl: "Falling"},
+      {x: 440, y: 205, lbl: "Denouement"}
+    ];
+  } else if(type === 'kisho'){
+    pts = [
+      {x: 30, y: 200, lbl: "Ki (Intro)"},
+      {x: 160, y: 210 - 70 * scale, lbl: "Sh? (Develop)"},
+      {x: 305, y: 210 - 165 * scale, lbl: "Ten (Twist)"},
+      {x: 430, y: 210 - 105 * scale, lbl: "Ketsu (Harmony)"}
+    ];
+  }
+
+  ctx.beginPath();
+  ctx.strokeStyle = "#f59e0b";
+  ctx.lineWidth = 3;
+  pts.forEach((p, i) => {
+    if(i === 0) ctx.moveTo(p.x, p.y);
+    else {
+      const prev = pts[i - 1];
+      const cx = (prev.x + p.x) / 2;
+      ctx.bezierCurveTo(cx, prev.y, cx, p.y, p.x, p.y);
+    }
+  });
+  ctx.stroke();
+
+  pts.forEach(p => {
+    ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#2dd4bf"; ctx.fill();
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 10px system-ui"; ctx.textAlign = "center";
+    ctx.fillText(p.lbl, p.x, p.y - 10);
+  });
+}
+
+function updateStory(){
+  const role = document.getElementById('heroRole').value;
+  const conf = document.getElementById('conflictType').value;
+  const roleMap = {
+    builder: "a resourceful Builder",
+    seeker: "a relentless Seeker of Truth",
+    protector: "a reluctant Community Protector",
+    challenger: "a bold Underdog Challenger"
+  };
+  const confMap = {
+    system: "against entrenched institutional bottlenecks and scarcity",
+    self: "against their own deepest doubt and past mistakes",
+    nature: "against an unforgiving environmental countdown"
+  };
+  document.getElementById('loglineStat').textContent =
+    `Faced with an urgent turning point, ${roleMap[role]} must struggle ${confMap[conf]}?evolving from isolated effort into lasting transformation.`;
+}
+
+drawArc();
+updateStory();
+</script>
+</body>
+</html>
