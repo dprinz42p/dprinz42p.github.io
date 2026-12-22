@@ -828,4 +828,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
+  <url><loc>https://dprinz42p.github.io/systems.html</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
+  <url><loc>https://dprinz42p.github.io/apps/cardio-vo2-longevity-lab.html</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
+  <url><loc>https://dprinz42p.github.io/tools/cardio-vo2-longevity-virtual-lab.html</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
 </urlset>
