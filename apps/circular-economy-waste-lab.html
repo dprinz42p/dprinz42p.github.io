@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Zero-Waste Composting &amp; Material Circularity Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/circular-economy-waste-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#065f46 55%,#78350f);border:1px solid #10b981;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#6ee7b7">NEXUS SUSTAINABILITY &amp; CIRCULAR ECONOMY SUITE &bull; MATERIAL CIRCULARITY LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Zero-Waste Composting &amp; Material Circularity Lab</h1>
+<p style="margin:0;color:#d1fae5;font-size:14px">Over 60% of household and market waste is organic matter or clean recyclable material?convert waste streams into rich soil humus and prevent anaerobic landfill methane.</p></div>
+<div class="card">
+<label>Weekly Household / Business Waste Generated (kg/wk): <strong id="kV" style="color:#38bdf8">25 kg/wk</strong></label><input type="range" id="kS" min="5" max="200" step="5" value="25" oninput="uZ()">
+<label>Composting &amp; Recycling Diversion Rate: <strong id="dV" style="color:#2dd4bf">75%</strong></label><input type="range" id="dS" min="20" max="95" step="5" value="75" oninput="uZ()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">ANNUAL WASTE DIVERTED &amp; FINISHED ORGANIC COMPOST PRODUCED</div>
+<div id="zOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Circular Nutrient Loop Rule:</strong> Aerobic composting transforms food scraps and dry leaves into dark humus (~45% yield by weight) while preventing potent methane gas from anaerobic dumpsites.</div></div>
+<p style="text-align:center;font-size:13px"><a href="solar-carbon-fuel-saver-lab.html" style="color:#6ee7b7;font-weight:700;text-decoration:none">&larr; Carbon Saver Lab</a> &bull; <a href="greywater-circularity-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">Water Loop Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uZ(){const kg=+kS.value,r=+dS.value/100;kV.textContent=kg+' kg/wk';dV.textContent=Math.round(r*100)+'%';const divYr=Math.round(kg*52*r),compost=Math.round(divYr*0.45);zOut.textContent=`${divYr.toLocaleString()} kg/yr Diverted ? ~${compost.toLocaleString()} kg Soil Humus Produced`;}uZ();</script></body></html>
