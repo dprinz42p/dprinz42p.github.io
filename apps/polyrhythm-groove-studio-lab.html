@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Afrobeats Polyrhythm, BPM Timing &amp; Web Audio Groove Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/polyrhythm-groove-studio-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#78350f 55%,#881337);border:1px solid #f59e0b;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+.btn{background:#f59e0b;color:#061224;border:none;padding:10px 15px;border-radius:9px;font-weight:800;cursor:pointer;font-size:13px;margin-top:6px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#fcd34d">NEXUS SOUND ENGINEERING &amp; ACOUSTICS SUITE &bull; RHYTHM &amp; DSP LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Afrobeats Polyrhythm, BPM Timing &amp; Web Audio Groove Lab</h1>
+<p style="margin:0;color:#fef3c7;font-size:14px">Syncopated 3+3+2 clave grooves and millisecond-accurate delay/reverb pre-delay times drive modern Afrobeats and Amapiano production. Audition the groove live in your browser.</p></div>
+<div class="card">
+<label>Studio Tempo (BPM): <strong id="bV" style="color:#f59e0b">108 BPM</strong></label><input type="range" id="bS" min="85" max="136" step="1" value="108" oninput="uB()">
+<button class="btn" onclick="playGroove()">Play Live 8-Step Polyrhythm Groove</button>
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">EXACT 1/4 BEAT, 1/8TH &amp; 1/16TH DELAY PRE-DELAY TIMES</div>
+<div id="bOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Tempo-Synced Delay Rule:</strong> Setting vocal slapback delay to an exact 1/16th note (15,000 &divide; BPM ms) locks echoes rhythmically into the pocket without muddying the mix.</div></div>
+<p style="text-align:center;font-size:13px"><a href="room-mode-acoustics-lab.html" style="color:#fda4af;font-weight:700;text-decoration:none">&larr; Room Acoustics</a> &bull; <a href="audio-compression-dynamics-lab.html" style="color:#d8b4fe;font-weight:700;text-decoration:none">Compression Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uB(){const bpm=+bS.value;bV.textContent=bpm+' BPM';const q=Math.round(60000/bpm),e=Math.round(q/2),s=Math.round(q/4);bOut.textContent=`1/4 Note: ${q} ms ? 1/8th: ${e} ms ? 1/16th Pocket: ${s} ms`;}
+function playGroove(){const ctx=new(window.AudioContext||window.webkitAudioContext)(),bpm=+bS.value,step=(60/bpm)/2,pat=[110,0,165,110,0,146,110,196];pat.forEach((f,i)=>{if(!f)return;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*step;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(48,t+0.12);g.gain.setValueAtTime(0.28,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.16);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.17);});}uB();</script></body></html>
