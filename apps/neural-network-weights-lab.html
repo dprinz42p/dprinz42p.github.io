@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Neural Network Weights, Activation Functions &amp; Gradient Descent Lab</title>
+<meta name="description" content="Interactive AI architecture lab simulating artificial neuron weights, bias, ReLU/Sigmoid/Tanh activation curves, and gradient descent learning rates.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/neural-network-weights-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#4c1d95 55%,#0284c7 100%);border:1px solid #a855f7;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:240px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:13px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#d8b4fe;letter-spacing:.08em">NEXUS COMPUTER SCIENCE &amp; AI ARCHITECTURE SUITE &bull; NEURAL NETWORKS LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Neural Network Weights, Activation Functions &amp; Gradient Descent Lab</h1>
+  <p style="margin:0;color:#f3e8ff;font-size:14px">Modern AI models learn by tuning billions of weighted connections and passing signals through non-linear activation curves. Experiment with weights, bias, and learning rates live.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Interactive Artificial Neuron &amp; Activation Curve Explorer</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="nnCanvas" width="460" height="240"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Synaptic Weight (w): <span id="wVal" style="color:#d8b4fe">1.5</span></label>
+      <input type="range" id="wSlider" min="-3.0" max="3.0" step="0.2" value="1.5" oninput="updateNN()">
+
+      <label style="font-size:13px;font-weight:700">Activation Threshold Bias (b): <span id="bVal" style="color:#38bdf8">0.0</span></label>
+      <input type="range" id="bSlider" min="-2.0" max="2.0" step="0.2" value="0.0" oninput="updateNN()">
+
+      <label style="font-size:13px;font-weight:700">Non-Linear Activation Function</label>
+      <select id="actSelect" onchange="updateNN()">
+        <option value="relu" selected>ReLU &mdash; Rectified Linear Unit max(0, z) (Modern Deep Learning Default)</option>
+        <option value="sigmoid">Sigmoid &mdash; Smooth Probability Curve 1 / (1 + e^-z) (0 to 1)</option>
+        <option value="tanh">Tanh &mdash; Zero-Centered Hyperbolic Tangent (-1 to +1)</option>
+      </select>
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">NEURON OUTPUT AT TEST INPUT x = +1.0</div>
+        <div id="nnStat" style="font-size:18px;font-weight:800;color:#2dd4bf">Pre-activation z = 1.50 &bull; Output a = 1.50 (Active)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">WHY NON-LINEAR ACTIVATIONS MATTER</div>
+        <div style="font-size:13px;color:#cbd5e1">Without non-linear activations like <strong>ReLU</strong> or <strong>GELU</strong>, stacking 100 neural layers collapses into a single straight line?non-linearity lets AI recognize complex patterns, language, and vision.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="algorithms-complexity-cs-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">&larr; Sorting &amp; Big-O Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function activate(z, fn){
+  if(fn === 'relu') return Math.max(0, z);
+  if(fn === 'sigmoid') return 1 / (1 + Math.exp(-z));
+  return Math.tanh(z);
+}
+
+function updateNN(){
+  const w = parseFloat(document.getElementById('wSlider').value);
+  const b = parseFloat(document.getElementById('bSlider').value);
+  const fn = document.getElementById('actSelect').value;
+
+  document.getElementById('wVal').textContent = w.toFixed(1);
+  document.getElementById('bVal').textContent = b.toFixed(1);
+
+  const zTest = w * 1.0 + b;
+  const aTest = activate(zTest, fn);
+  document.getElementById('nnStat').textContent = `Pre-activation z = ${zTest.toFixed(2)} ? Output a = ${aTest.toFixed(2)}`;
+
+  const c = document.getElementById('nnCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  // Axes
+  const cx = c.width / 2, cy = c.height / 2;
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(30, cy); ctx.lineTo(c.width - 30, cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, 20); ctx.lineTo(cx, c.height - 20); ctx.stroke();
+
+  // Activation Curve
+  ctx.beginPath(); ctx.strokeStyle = "#a855f7"; ctx.lineWidth = 3;
+  for(let px = 30; px <= c.width - 30; px += 3){
+    const x = (px - cx) / 55;
+    const z = w * x + b;
+    const yVal = activate(z, fn);
+    const py = cy - yVal * 42;
+    if(px === 30) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Test point x = 1.0
+  const tx = cx + 55;
+  const ty = cy - aTest * 42;
+  ctx.beginPath(); ctx.arc(tx, ty, 7, 0, Math.PI * 2);
+  ctx.fillStyle = "#2dd4bf"; ctx.fill();
+  ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px system-ui";
+  ctx.fillText(`x=1.0 -> a=${aTest.toFixed(2)}`, tx + 10, ty - 6);
+}
+
+updateNN();
+</script>
+</body>
+</html>
