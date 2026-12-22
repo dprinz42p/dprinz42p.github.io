@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Supply, Demand, Price Elasticity &amp; Market Equilibrium Lab</title>
+<meta name="description" content="Interactive economics and business strategy lab simulating supply and demand equilibrium curves, price elasticity, and merchant pricing power.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/supply-demand-economics-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--sky:#38bdf8;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#064e3b 55%,#78350f 100%);border:1px solid #f59e0b;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:260px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:13px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#fcd34d;letter-spacing:.08em">NEXUS ECONOMICS &amp; STRATEGIC DECISION SUITE &bull; MARKET EQUILIBRIUM LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Supply, Demand, Price Elasticity &amp; Market Equilibrium Lab</h1>
+  <p style="margin:0;color:#fef3c7;font-size:14px">Every market price?from solar panels and grain to software and housing?emerges where buyer demand meets seller supply. Shift both curves live and test price elasticity.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Interactive Supply &amp; Demand Equilibrium Simulator</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="sdCanvas" width="460" height="260"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Consumer Demand Level: <span id="demVal" style="color:#38bdf8">100 (Baseline)</span></label>
+      <input type="range" id="demSlider" min="60" max="150" step="5" value="100" oninput="updateMarket()">
+
+      <label style="font-size:13px;font-weight:700">Producer Supply Capacity: <span id="supVal" style="color:#2dd4bf">100 (Baseline)</span></label>
+      <input type="range" id="supSlider" min="60" max="150" step="5" value="100" oninput="updateMarket()">
+
+      <label style="font-size:13px;font-weight:700">Good Category &amp; Price Elasticity</label>
+      <select id="elastType" onchange="updateMarket()">
+        <option value="inelastic" selected>Essential / Inelastic (Backup Power, Staple Food, Medicine)</option>
+        <option value="elastic">Competitive / Elastic (Luxury Gadgets, Dining, Apparel)</option>
+      </select>
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">EQUILIBRIUM PRICE INDEX (P*) &amp; VOLUME (Q*)</div>
+        <div id="eqStat" style="font-size:18px;font-weight:800;color:#2dd4bf">Price Index: 100 &bull; Clearing Quantity: 100 Units</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">PRICING &amp; SCARCITY ECONOMICS INSIGHT</div>
+        <div id="econNote" style="font-size:13px;color:#cbd5e1">When demand rises faster than supply, prices bid upward until new producers enter; for inelastic essentials, supply bottlenecks trigger sharp price spikes.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="unified-practical-wisdom-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">&larr; Decision Compass Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateMarket(){
+  const dem = parseInt(document.getElementById('demSlider').value, 10);
+  const sup = parseInt(document.getElementById('supSlider').value, 10);
+  const elast = document.getElementById('elastType').value;
+
+  document.getElementById('demVal').textContent = dem;
+  document.getElementById('supVal').textContent = sup;
+
+  const slope = elast === 'inelastic' ? 1.45 : 0.75;
+  const priceIdx = Math.max(35, Math.round(100 + (dem - sup) * slope));
+  const qtyIdx = Math.max(40, Math.round((dem + sup) / 2));
+
+  const st = document.getElementById('eqStat');
+  st.textContent = `Price Index: ${priceIdx} ? Clearing Volume: ${qtyIdx} Units`;
+  st.style.color = priceIdx > 115 ? "#f59e0b" : (priceIdx < 85 ? "#38bdf8" : "#2dd4bf");
+
+  document.getElementById('econNote').textContent = elast === 'inelastic'
+    ? "Inelastic Essentials (|Ed| < 1): Buyers still need the good even when prices rise, so supply shortages cause steep price jumps?making local buffer stock and self-generation high-ROI."
+    : "Elastic Goods (|Ed| > 1): Buyers switch quickly to substitutes if prices rise, so lowering unit cost and capturing volume maximizes total revenue.";
+
+  const c = document.getElementById('sdCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  // Axes
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(42, 20); ctx.lineTo(42, 225); ctx.lineTo(430, 225); ctx.stroke();
+
+  const dShift = (dem - 100) * 0.8;
+  const sShift = (sup - 100) * 0.8;
+
+  // Demand Curve (downward sloping, Sky Blue)
+  ctx.beginPath(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+  ctx.moveTo(75 + dShift, 42); ctx.lineTo(360 + dShift, 205); ctx.stroke();
+
+  // Supply Curve (upward sloping, Teal)
+  ctx.beginPath(); ctx.strokeStyle = "#14b8a6"; ctx.lineWidth = 3;
+  ctx.moveTo(75 + sShift, 205); ctx.lineTo(360 + sShift, 42); ctx.stroke();
+
+  // Intersection dot
+  const ix = 217 + (dShift + sShift) / 2;
+  const iy = 123 - (dShift - sShift) * 0.48;
+  ctx.beginPath(); ctx.arc(ix, iy, 7, 0, Math.PI * 2);
+  ctx.fillStyle = "#f59e0b"; ctx.fill();
+
+  ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px system-ui";
+  ctx.fillText("Demand (D)", Math.min(370, 335 + dShift), 215);
+  ctx.fillText("Supply (S)", Math.min(370, 335 + sShift), 36);
+  ctx.fillStyle = "#fcd34d";
+  ctx.fillText(`Equilibrium (P*=${priceIdx}, Q*=${qtyIdx})`, ix + 10, iy - 6);
+}
+
+updateMarket();
+</script>
+</body>
+</html>
