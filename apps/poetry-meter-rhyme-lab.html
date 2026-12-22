@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Poetic Meter, Syllable Rhythm &amp; Rhyme Scheme Lab</title>
+<meta name="description" content="Interactive poetry, lyric writing, and literature virtual lab featuring a live syllable counter, end-rhyme scheme detector (ABAB/AABB), and poetic meter cadence trainer.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/poetry-meter-rhyme-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--purple:#a855f7;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#581c87 55%,#7c2d12 100%);border:1px solid #c084fc;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:start}
+textarea,select{width:100%;padding:10px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px;font-family:inherit;font-size:14px}
+.btn{background:var(--accent);color:#06201e;border:none;padding:10px 15px;border-radius:9px;font-weight:800;cursor:pointer;font-size:12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+.line-row{display:flex;justify-content:space-between;padding:6px 10px;background:#090f1d;border-radius:8px;margin-bottom:5px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#e9d5ff;letter-spacing:.08em">NEXUS LITERARY &amp; STORYTELLING ARTS SUITE &bull; POETICS &amp; LYRIC LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Poetic Meter, Syllable Rhythm &amp; Rhyme Scheme Lab</h1>
+  <p style="margin:0;color:#f3e8ff;font-size:14px">Poetry and songwriting turn language into music through stressed syllable patterns and sonic rhyme echoes. Analyze any stanza's syllable count and rhyme pattern or audition poetic meters live.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Live Verse Syllable Counter &amp; End-Rhyme Scheme Analyzer</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Enter or Edit a Stanza / Song Verse (1 Line per Row)</label>
+      <textarea id="verseInput" rows="5" oninput="analyzeVerse()">Across the open ocean bright,
+We chart a steady course of light,
+Where quiet sparks of wisdom grow,
+And rivers of creation flow.</textarea>
+      <button class="btn" onclick="analyzeVerse()">Analyze Syllables &amp; Rhyme Scheme</button>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">DETECTED END-RHYME SCHEME</div>
+        <div id="rhymeSchemeStat" style="font-size:20px;font-weight:800;color:#2dd4bf">AABB (Couplet Rhyme Pattern)</div>
+      </div>
+      <div id="lineBreakdown"></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Poetic Meter &amp; Stressed Syllable Cadence Studio</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Select Poetic Foot / Rhythmic Meter</label>
+      <select id="meterType" onchange="updateMeter()">
+        <option value="iamb" selected>Iambic (da-DUM &bull; Heartbeat Rising Rhythm)</option>
+        <option value="trochee">Trochaic (DUM-da &bull; Bold Chanting Falling Rhythm)</option>
+        <option value="anapest">Anapestic (da-da-DUM &bull; Galloping Momentum)</option>
+        <option value="dactyl">Dactylic (DUM-da-da &bull; Epic Classical Waltz)</option>
+      </select>
+      <button class="btn" onclick="playMeterPulse()">Audition Meter Cadence Pulse</button>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">STRESS PATTERN &amp; CLASSIC EXAMPLE</div>
+        <div id="meterStat" style="font-size:16px;font-weight:800;color:#f59e0b">da-DUM | da-DUM | da-DUM | da-DUM | da-DUM</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">LITERARY &amp; SONGWRITING CRAFT INSIGHT</div>
+        <div id="meterNote" style="font-size:13px;color:#cbd5e1">Iambic pentameter mirrors the natural human heartbeat (unstressed-STRESSED), making Shakespearean sonnets and spoken-word hooks feel effortless to speak aloud.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="story-narrative-arts-lab.html" style="color:#fcd34d;font-weight:700;text-decoration:none">&larr; Story Arc &amp; Character Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function countSyllablesWord(w){
+  w = w.toLowerCase().replace(/[^a-z]/g, '');
+  if(!w) return 0;
+  if(w.length <= 3) return 1;
+  w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+  const m = w.match(/[aeiouy]{1,2}/g);
+  return m ? m.length : 1;
+}
+
+function rhymeKey(line){
+  const words = line.toLowerCase().replace(/[^a-z\s]/g, '').trim().split(/\s+/);
+  const last = words[words.length - 1] || "";
+  if(!last) return "";
+  const m = last.match(/[aeiouy][a-z]*$/);
+  return m ? m[0].slice(-3) : last.slice(-2);
+}
+
+function analyzeVerse(){
+  const lines = document.getElementById('verseInput').value.split('
+').map(l => l.trim()).filter(Boolean);
+  const letters = "ABCDEFGH";
+  const keyMap = {};
+  let nextIdx = 0;
+  const scheme = [];
+  const rows = [];
+
+  lines.forEach((line, idx) => {
+    const syl = line.split(/\s+/).reduce((acc, w) => acc + countSyllablesWord(w), 0);
+    const rk = rhymeKey(line);
+    if(!(rk in keyMap)){ keyMap[rk] = letters[nextIdx % letters.length]; nextIdx++; }
+    const tag = keyMap[rk];
+    scheme.push(tag);
+    rows.push(`<div class="line-row"><span>Line ${idx + 1}: <strong>${syl} syllables</strong></span><span style="color:#2dd4bf;font-weight:800">[${tag}]</span></div>`);
+  });
+
+  document.getElementById('rhymeSchemeStat').textContent = scheme.join('') + " Pattern";
+  document.getElementById('lineBreakdown').innerHTML = rows.join('');
+}
+
+const meters = {
+  iamb: {pat: "da-DUM | da-DUM | da-DUM | da-DUM | da-DUM", beats: [0,1,0,1,0,1,0,1], note: "Iambic rhythm mirrors the natural human heartbeat, powering classic sonnets, rap flows, and memorable pop choruses."},
+  trochee: {pat: "DUM-da | DUM-da | DUM-da | DUM-da", beats: [1,0,1,0,1,0,1,0], note: "Trochaic meter leads with a strong stressed beat?creating urgent, incantatory energy in chants, slogans, and dramatic verse."},
+  anapest: {pat: "da-da-DUM | da-da-DUM | da-da-DUM", beats: [0,0,1,0,0,1,0,0,1], note: "Two light syllables rushing into one strong beat give anapestic verse a galloping, joyful forward drive."},
+  dactyl: {pat: "DUM-da-da | DUM-da-da", beats: [1,0,0,1,0,0], note: "Used in ancient epic poetry and 3/4 waltz lyrics, dactylic meter feels sweeping, elevated, and ceremonial."}
+};
+
+function updateMeter(){
+  const m = meters[document.getElementById('meterType').value];
+  document.getElementById('meterStat').textContent = m.pat;
+  document.getElementById('meterNote').textContent = m.note;
+}
+
+function playMeterPulse(){
+  const m = meters[document.getElementById('meterType').value];
+  const ac = new (window.AudioContext || window.webkitAudioContext)();
+  m.beats.forEach((stress, i) => {
+    const osc = ac.createOscillator(), g = ac.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(stress ? 520 : 280, ac.currentTime + i * 0.24);
+    g.gain.setValueAtTime(stress ? 0.22 : 0.08, ac.currentTime + i * 0.24);
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + i * 0.24 + 0.18);
+    osc.connect(g); g.connect(ac.destination);
+    osc.start(ac.currentTime + i * 0.24); osc.stop(ac.currentTime + i * 0.24 + 0.2);
+  });
+}
+
+analyzeVerse();
+updateMeter();
+</script>
+</body>
+</html>
