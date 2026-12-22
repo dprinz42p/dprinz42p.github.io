@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Unified Studio Production, Mixing &amp; Mastering Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/unified-sound-mastering-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#060a12;color:#f8fafc;max-width:960px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#881337 50%,#4c1d95 90%);border:1px solid #f43f5e;padding:26px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+.pill{display:inline-block;background:#1e293b;color:#e2e8f0;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;margin:3px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#fda4af">NEXUS GRAND SOUND SYNTHESIS &bull; ACOUSTICS + DYNAMICS + GROOVE</span>
+<h1 style="margin:6px 0;font-size:26px">Unified Studio Production, Mixing &amp; Mastering Lab</h1>
+<p style="margin:0;color:#ffe4e6;font-size:14px">Release-ready masters combine clean room acoustics, controlled dynamic headroom (-6 dBFS pre-master), and tempo-locked rhythmic pocket.</p></div>
+<div class="card">
+<label>1. [Acoustics] Room Bass Trap &amp; Reflection Control: <strong id="aV" style="color:#fda4af">85%</strong></label><input type="range" id="aS" min="20" max="100" step="5" value="85" oninput="uM()">
+<label>2. [Dynamics] Bus Compression &amp; Headroom Balance: <strong id="dV" style="color:#d8b4fe">85%</strong></label><input type="range" id="dS" min="20" max="100" step="5" value="85" oninput="uM()">
+<label>3. [Groove] Polyrhythm &amp; 1/16th Delay Pocket Sync: <strong id="gV" style="color:#fcd34d">90%</strong></label><input type="range" id="gS" min="20" max="100" step="5" value="90" oninput="uM()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">RELEASE MASTER QUALITY INDEX &amp; STREAMING LUFS TARGET</div>
+<div id="mOut" style="font-size:19px;font-weight:800;color:#2dd4bf"></div></div></div>
+<div class="card"><a href="room-mode-acoustics-lab.html" class="pill">1. Room Acoustics</a><a href="audio-compression-dynamics-lab.html" class="pill">2. Dynamic Compression</a><a href="polyrhythm-groove-studio-lab.html" class="pill">3. Polyrhythm Groove</a><a href="../index.html" class="pill" style="background:#14b8a6;color:#06201e">Nexus Labs Home &rarr;</a></div>
+<script>function uM(){const a=+aS.value,d=+dS.value,g=+gS.value;aV.textContent=a+'%';dV.textContent=d+'%';gV.textContent=g+'%';const idx=Math.round((a+d+g)/3),lufs=(-14+(idx/100)*5.5).toFixed(1);mOut.textContent=`${idx}% Master Readiness ? Target Loudness: ${lufs} LUFS (Streaming Ready)`;}uM();</script></body></html>
