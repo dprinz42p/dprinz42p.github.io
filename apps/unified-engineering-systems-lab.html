@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Unified Infrastructure &amp; Clean-Tech Systems Lab | Structural + Power + Water</title>
+<meta name="description" content="Grand synthesis engineering lab uniting structural roof safety, solar microgrid power dispatch, and clean water purification in one off-grid facility simulator.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/unified-engineering-systems-lab.html">
+<style>
+:root{--bg:#060a12;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:1000px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 45%,#065f46 80%,#78350f 100%);border:1px solid #38bdf8;padding:28px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+canvas{width:100%;height:250px;background:#04070e;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range]{width:100%;padding:6px 0;margin:5px 0 12px}
+.pillar{background:#090f1d;border:1px solid #1e293b;padding:14px;border-radius:12px}
+.nav-pill{display:inline-block;background:#1e293b;color:#e2e8f0;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;margin:3px}
+.nav-pill:hover{background:#38bdf8;color:#061224}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:.08em">NEXUS GRAND ENGINEERING SYNTHESIS &bull; STRUCTURAL + POWER + WATER</span>
+  <h1 style="margin:6px 0 8px;font-size:27px">Unified Infrastructure &amp; Clean-Tech Systems Lab</h1>
+  <p style="margin:0;color:#e0f2fe;font-size:14px">Modern resilient buildings and farms integrate structural roof capacity, solar microgrid storage, and daytime pressurized water purification into one closed-loop clean-tech system.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Off-Grid Facility &amp; Clean-Tech Systems Balancer</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="infraCanvas" width="450" height="250"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">1. [Power] Solar + LiFePO&#8324; Bank Capacity: <span id="bVal" style="color:#f59e0b">15 kWh</span></label>
+      <input type="range" id="bSlider" min="5" max="40" step="1" value="15" oninput="updateInfra()">
+
+      <label style="font-size:13px;font-weight:700">2. [Water] Daily RO/UF Purified Output: <span id="wVal" style="color:#38bdf8">600 L/day</span></label>
+      <input type="range" id="wSlider" min="150" max="2000" step="50" value="600" oninput="updateInfra()">
+
+      <label style="font-size:13px;font-weight:700">3. [Structural] Roof Load Safety Margin: <span id="sVal" style="color:#2dd4bf">2.4&times;</span></label>
+      <input type="range" id="sSlider" min="1.2" max="3.5" step="0.1" value="2.4" oninput="updateInfra()">
+
+      <div class="pillar">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">FACILITY AUTONOMY &amp; RESILIENCE SCORE</div>
+        <div id="iStat" style="font-size:18px;font-weight:800;color:#2dd4bf">92% Self-Reliant &bull; 3.2 Days Reserve Autonomy</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="pillar" style="border-top:3px solid #f59e0b">
+      <div style="font-size:11px;font-weight:800;color:#fcd34d">SUBSYSTEM 1: MICROGRID POWER</div>
+      <div style="font-size:13px;color:#cbd5e1;margin-top:4px">Runs RO booster pumps during peak midday sun so stored battery kWh stays reserved for night.</div>
+    </div>
+    <div class="pillar" style="border-top:3px solid #38bdf8">
+      <div style="font-size:11px;font-weight:800;color:#7dd3fc">SUBSYSTEM 2: CLEAN HYDRAULICS</div>
+      <div style="font-size:13px;color:#cbd5e1;margin-top:4px">Overhead tank gravity storage acts as a "hydraulic battery" for zero-wattage nighttime water pressure.</div>
+    </div>
+    <div class="pillar" style="border-top:3px solid #14b8a6">
+      <div style="font-size:11px;font-weight:800;color:#5eead4">SUBSYSTEM 3: STRUCTURAL MARGIN</div>
+      <div style="font-size:13px;color:#cbd5e1;margin-top:4px">Ensures roof beams carry both PV array wind/dead loads and elevated tank mass with &gt;2.0&times; safety factor.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:18px">Explore All 4 Applied Engineering &amp; Clean-Tech Labs</h2>
+  <div>
+    <a href="structural-beam-engineering-lab.html" class="nav-pill">1. Structural Load &amp; Beam Bending</a>
+    <a href="microgrid-dispatch-engineering-lab.html" class="nav-pill">2. Microgrid Dispatch &amp; Cycle Life</a>
+    <a href="water-filtration-hydraulics-lab.html" class="nav-pill">3. Water Filtration &amp; Hydraulics</a>
+    <a href="../science.html" class="nav-pill">16 Science Labs &rarr;</a>
+    <a href="../arts.html" class="nav-pill">13 Arts Labs &rarr;</a>
+    <a href="../wisdom.html" class="nav-pill">8 Wisdom &amp; Econ Labs &rarr;</a>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">&larr; Back to Nexus Labs Home</a></p>
+
+<script>
+function updateInfra(){
+  const kwh = parseInt(document.getElementById('bSlider').value, 10);
+  const liters = parseInt(document.getElementById('wSlider').value, 10);
+  const sf = parseFloat(document.getElementById('sSlider').value);
+
+  document.getElementById('bVal').textContent = kwh + " kWh";
+  document.getElementById('wVal').textContent = liters.toLocaleString() + " L/day";
+  document.getElementById('sVal').textContent = sf.toFixed(1) + "x";
+
+  const pumpKwh = (liters / 1000) * 1.4;
+  const netKwh = Math.max(2, kwh - pumpKwh);
+  const days = netKwh / 4.2;
+  const score = Math.min(100, Math.round((days / 3.5) * 60 + (sf / 3.0) * 40));
+
+  const st = document.getElementById('iStat');
+  st.textContent = `${score}% System Resilience ? ${days.toFixed(1)} Days Battery Autonomy`;
+  st.style.color = (sf >= 1.8 && days >= 1.5) ? "#2dd4bf" : "#f59e0b";
+
+  const c = document.getElementById('infraCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  // Visual 3-node schematic: Solar Roof -> Battery & Pump -> Elevated Clean Tank
+  ctx.fillStyle = "#1e293b"; ctx.fillRect(45, 110, 360, 12);
+  ctx.fillStyle = "#f59e0b"; ctx.fillRect(60, 72, 130, 28);
+  ctx.fillStyle = "#061224"; ctx.font = "bold 11px system-ui"; ctx.textAlign = "center";
+  ctx.fillText(`SOLAR + ${kwh} kWh`, 125, 90);
+
+  ctx.fillStyle = "#0284c7"; ctx.fillRect(265, 58, 115, 44);
+  ctx.fillStyle = "#fff";
+  ctx.fillText(`CLEAN TANK`, 322, 77);
+  ctx.fillText(`${liters} L/day`, 322, 93);
+
+  ctx.fillStyle = sf >= 1.8 ? "#2dd4bf" : "#fb7185";
+  ctx.fillText(`STRUCTURAL ROOF SAFETY FACTOR: ${sf.toFixed(1)}x`, 225, 152);
+}
+
+updateInfra();
+</script>
+</body>
+</html>
