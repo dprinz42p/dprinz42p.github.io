@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Clean Water Filtration, Membrane Flux &amp; Pump Hydraulics Lab</title>
+<meta name="description" content="Interactive water engineering and hydraulics lab simulating multi-stage RO/UF membrane filtration flux, TDS purification, and pipe friction head loss.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/water-filtration-hydraulics-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#0c4a6e 55%,#065f46 100%);border:1px solid #38bdf8;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:240px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:13px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:.08em">NEXUS APPLIED ENGINEERING &amp; CLEAN TECH SUITE &bull; WATER &amp; HYDRAULICS LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Clean Water Filtration, Membrane Flux &amp; Pump Hydraulics Lab</h1>
+  <p style="margin:0;color:#e0f2fe;font-size:14px">Clean water engineering combines selective pore filtration with low-friction pipe hydraulics. Simulate RO/UF membrane permeate output, TDS purification, and pipe sizing efficiency.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Interactive Multi-Stage Filtration &amp; Pipe Hydraulics Simulator</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="waterEngCanvas" width="460" height="240"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Feed Pump Pressure: <span id="pressVal" style="color:#38bdf8">4.0 bar (58 PSI)</span></label>
+      <input type="range" id="pressSlider" min="1.5" max="6.5" step="0.5" value="4.0" oninput="updateWaterEng()">
+
+      <label style="font-size:13px;font-weight:700">Raw Borehole / Source TDS: <span id="tdsVal" style="color:#f59e0b">650 ppm</span></label>
+      <input type="range" id="tdsSlider" min="150" max="1800" step="50" value="650" oninput="updateWaterEng()">
+
+      <label style="font-size:13px;font-weight:700">Filtration Stage Architecture</label>
+      <select id="filtType" onchange="updateWaterEng()">
+        <option value="ro" selected>4-Stage Sediment + Carbon + Reverse Osmosis (97% TDS Rejection)</option>
+        <option value="uf">3-Stage Sediment + Carbon + Hollow-Fiber UF (0.01 &mu;m Pathogen Block)</option>
+      </select>
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">PURE PERMEATE OUTPUT &amp; DRINKING WATER TDS</div>
+        <div id="waterStat" style="font-size:18px;font-weight:800;color:#2dd4bf">Output: 112 L/hr &bull; Purified TDS: 20 ppm (WHO Crisp)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">HYDRAULIC PIPE SIZING RULE (&Delta;P &prop; 1 / D&sup5;)</div>
+        <div style="font-size:13px;color:#cbd5e1">Stepping up main riser pipes from 15 mm (0.5&Prime;) to 25 mm (1.0&Prime;) cuts friction head loss by over <strong>12&times;</strong>?dramatically reducing pump wattage.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="structural-beam-engineering-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">&larr; Structural Lab</a> &bull; <a href="microgrid-dispatch-engineering-lab.html" style="color:#5eead4;font-weight:700;text-decoration:none">Microgrid Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateWaterEng(){
+  const bar = parseFloat(document.getElementById('pressSlider').value);
+  const rawTds = parseInt(document.getElementById('tdsSlider').value, 10);
+  const mode = document.getElementById('filtType').value;
+
+  document.getElementById('pressVal').textContent = `${bar.toFixed(1)} bar (${Math.round(bar * 14.5)} PSI)`;
+  document.getElementById('tdsVal').textContent = `${rawTds.toLocaleString()} ppm`;
+
+  const flux = mode === 'ro' ? Math.round(bar * 28) : Math.round(bar * 65);
+  const outTds = mode === 'ro' ? Math.max(8, Math.round(rawTds * 0.03)) : Math.round(rawTds * 0.88);
+  const grade = outTds <= 150 ? "WHO Crisp Drinking Grade" : (outTds <= 450 ? "Clean Utility / Mineral Water" : "Needs RO Desalination");
+
+  const st = document.getElementById('waterStat');
+  st.textContent = `Output: ${flux} L/hr ? Purified TDS: ${outTds} ppm (${grade})`;
+  st.style.color = outTds <= 250 ? "#2dd4bf" : "#f59e0b";
+
+  const c = document.getElementById('waterEngCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  // Raw feed tank (left) -> Membrane Module (center) -> Pure Permeate Tank (right)
+  ctx.fillStyle = "#78350f"; ctx.fillRect(34, 65, 88, 120);
+  ctx.fillStyle = "#fcd34d"; ctx.font = "bold 11px system-ui"; ctx.textAlign = "center";
+  ctx.fillText("RAW FEED", 78, 55);
+  ctx.fillText(`${rawTds} ppm`, 78, 130);
+
+  // Membrane housing
+  ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+  ctx.fillRect(175, 80, 110, 90); ctx.strokeRect(175, 80, 110, 90);
+  ctx.fillStyle = "#7dd3fc";
+  ctx.fillText(mode === 'ro' ? "RO MEMBRANE" : "UF MEMBRANE", 230, 122);
+  ctx.fillText(`${bar.toFixed(1)} bar`, 230, 138);
+
+  // Pure tank
+  ctx.fillStyle = "#065f46"; ctx.fillRect(338, 65, 88, 120);
+  ctx.fillStyle = "#5eead4";
+  ctx.fillText("PURE OUTPUT", 382, 55);
+  ctx.fillText(`${outTds} ppm`, 382, 122);
+  ctx.fillText(`${flux} L/hr`, 382, 140);
+
+  // Flow pipes
+  ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(122, 125); ctx.lineTo(175, 125); ctx.stroke();
+  ctx.strokeStyle = "#2dd4bf";
+  ctx.beginPath(); ctx.moveTo(285, 125); ctx.lineTo(338, 125); ctx.stroke();
+}
+
+updateWaterEng();
+</script>
+</body>
+</html>
