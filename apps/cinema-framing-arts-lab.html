@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Cinematography Framing, Shot Angles &amp; Aspect Ratio Lab</title>
+<meta name="description" content="Interactive cinematography and film arts lab simulating director viewfinder framing, camera angles, and 16:9 vs 2.39:1 anamorphic vs 9:16 aspect ratios.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/cinema-framing-arts-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--rose:#f43f5e;--sky:#38bdf8;--amber:#f59e0b;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#881337 55%,#0c4a6e 100%);border:1px solid #f43f5e;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:260px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#fda4af;letter-spacing:.08em">NEXUS MEDIA, FILM &amp; DRAMATIC ARTS SUITE &bull; CINEMATOGRAPHY LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Cinematography Framing, Shot Angles &amp; Camera Aspect Ratio Lab</h1>
+  <p style="margin:0;color:#ffe4e6;font-size:14px">Every camera frame tells a story before a single word is spoken. Test shot sizes, camera angle psychology, and cinema vs. mobile aspect ratios in a live director's viewfinder.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Interactive Director's Viewfinder &amp; Shot Psychology Studio</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="vfCanvas" width="460" height="260"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Shot Distance &amp; Framing Scale</label>
+      <select id="shotScale" onchange="updateCinema()">
+        <option value="ews">Extreme Wide Establishing Shot (World &amp; Environment)</option>
+        <option value="med" selected>Medium Narrative Shot (Action &amp; Body Language)</option>
+        <option value="cu">Tight Emotional Close-Up (Eyes &amp; Micro-Expression)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Camera Elevation Angle</label>
+      <select id="camAngle" onchange="updateCinema()">
+        <option value="low">Low Angle Looking Up (Heroic Power &amp; Authority)</option>
+        <option value="eye" selected>Eye-Level Neutral (Human Empathy &amp; Realism)</option>
+        <option value="high">High Angle Looking Down (Vulnerability &amp; Scale)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Frame Aspect Ratio Matte</label>
+      <select id="aspectRatio" onchange="updateCinema()">
+        <option value="169" selected>16:9 Standard HD / YouTube / Broadcast</option>
+        <option value="239">2.39:1 Anamorphic Widescreen Cinema</option>
+        <option value="916">9:16 Vertical Mobile / Reels / TikTok</option>
+      </select>
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">VISUAL STORYTELLING &amp; DIRECTING INSIGHT</div>
+        <div id="cinemaNote" style="font-size:13px;color:#cbd5e1">Medium eye-level shots anchor dialogue scenes in natural human perspective?balancing character gesture with environmental context.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="rhetoric-speechcraft-lab.html" style="color:#fed7aa;font-weight:700;text-decoration:none">&larr; Rhetoric &amp; Speechcraft Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateCinema(){
+  const shot = document.getElementById('shotScale').value;
+  const angle = document.getElementById('camAngle').value;
+  const ratio = document.getElementById('aspectRatio').value;
+  const c = document.getElementById('vfCanvas');
+  const ctx = c.getContext('2d');
+
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  // Sky / backdrop gradient
+  const grad = ctx.createLinearGradient(0, 0, 0, c.height);
+  grad.addColorStop(0, "#0c4a6e"); grad.addColorStop(1, "#090f1d");
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, c.width, c.height);
+
+  // Horizon shift based on camera angle
+  const hy = angle === 'low' ? 195 : (angle === 'high' ? 68 : 135);
+  ctx.fillStyle = "#1e293b";
+  ctx.fillRect(0, hy, c.width, c.height - hy);
+
+  // Subject silhouette scaled by shot distance
+  const cx = c.width / 2;
+  const subScale = shot === 'ews' ? 0.42 : (shot === 'med' ? 1.0 : 1.85);
+  const headR = 22 * subScale;
+  const headY = hy - 35 * subScale + (shot === 'cu' ? 45 : 0);
+
+  ctx.fillStyle = "#2dd4bf";
+  ctx.beginPath(); ctx.arc(cx, headY, headR, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath();
+  ctx.roundRect(cx - 34 * subScale, headY + headR + 4, 68 * subScale, 95 * subScale, 14);
+  ctx.fill();
+
+  // Aspect ratio letterbox / pillarbox mattes
+  ctx.fillStyle = "#02040a";
+  if(ratio === '239'){
+    ctx.fillRect(0, 0, c.width, 38);
+    ctx.fillRect(0, c.height - 38, c.width, 38);
+  } else if(ratio === '916'){
+    ctx.fillRect(0, 0, 155, c.height);
+    ctx.fillRect(c.width - 155, 0, 155, c.height);
+  }
+
+  // Viewfinder safe-frame guides
+  ctx.strokeStyle = "rgba(255,255,255,0.4)";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(14, 14, c.width - 28, c.height - 28);
+  ctx.fillStyle = "#fda4af"; ctx.font = "bold 11px monospace";
+  ctx.fillText(`REC ? ${ratio === '239' ? '2.39:1 SCOPE' : (ratio === '916' ? '9:16 VERTICAL' : '16:9 HD')}`, 24, 30);
+
+  const notes = {
+    ews: "Extreme Wide Shots establish geography, weather, and how small or vast the character's world feels.",
+    med: "Medium Shots capture gesture, posture, and dialogue interaction?the workhorse frame of narrative cinema.",
+    cu: "Tight Close-Ups isolate subtle eye movement and emotional turning points at the climax of a scene."
+  };
+  const angleNotes = {
+    low: " Looking up from a low angle gives the subject towering stature and heroic authority.",
+    eye: " Eye-level placement puts the viewer on equal footing with the character.",
+    high: " Looking down from a high angle emphasizes vulnerability, isolation, or tactical overview."
+  };
+  document.getElementById('cinemaNote').textContent = notes[shot] + angleNotes[angle];
+}
+
+updateCinema();
+</script>
+</body>
+</html>
