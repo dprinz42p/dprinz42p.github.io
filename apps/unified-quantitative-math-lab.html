@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Unified Quantitative Intuition &amp; Probabilistic Mastery Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/unified-quantitative-math-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#060a12;color:#f8fafc;max-width:960px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#312e81 50%,#78350f 90%);border:1px solid #818cf8;padding:26px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+.pill{display:inline-block;background:#1e293b;color:#e2e8f0;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;margin:3px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#c7d2fe">NEXUS GRAND MATHEMATICS SYNTHESIS &bull; EXPECTED VALUE + BAYES + EXPONENTIALS</span>
+<h1 style="margin:6px 0;font-size:26px">Unified Quantitative Intuition &amp; Probabilistic Mastery Lab</h1>
+<p style="margin:0;color:#e0e7ff;font-size:14px">Superforecasters and elite builders combine positive Expected Value bets, Bayesian belief updating, and exponential compounding over long horizons.</p></div>
+<div class="card">
+<label>1. [Monte Carlo] Positive Expected Value Edge: <strong id="eV" style="color:#38bdf8">+0.45 EV</strong></label><input type="range" id="eS" min="0.1" max="1.2" step="0.05" value="0.45" oninput="uQ()">
+<label>2. [Bayes] Signal Calibration &amp; Base-Rate Discipline: <strong id="bV" style="color:#c7d2fe">85%</strong></label><input type="range" id="bS" min="30" max="100" step="5" value="85" oninput="uQ()">
+<label>3. [Exponentials] Compounding Horizon (Periods): <strong id="tV" style="color:#fcd34d">12 Periods</strong></label><input type="range" id="tS" min="4" max="20" step="1" value="12" oninput="uQ()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">PROBABILISTIC MASTERY &amp; COMPOUND ADVANTAGE MULTIPLIER</div>
+<div id="qOut" style="font-size:19px;font-weight:800;color:#2dd4bf"></div></div></div>
+<div class="card"><a href="monte-carlo-probability-lab.html" class="pill">1. Monte Carlo Risk &amp; EV</a><a href="bayes-theorem-updating-lab.html" class="pill">2. Bayes&apos; Theorem</a><a href="exponential-growth-math-lab.html" class="pill">3. Exponential &amp; Rule of 72</a><a href="../index.html" class="pill" style="background:#14b8a6;color:#06201e">Nexus Labs Home &rarr;</a></div>
+<script>function uQ(){const ev=+eS.value,b=+bS.value,t=+tS.value;eV.textContent='+'+ev.toFixed(2)+' EV';bV.textContent=b+'%';tV.textContent=t+' Periods';const effRate=ev*0.28*(b/100),mult=Math.pow(1+effRate,t).toFixed(2);qOut.textContent=`${mult}x Cumulative Advantage ? ${(effRate*100).toFixed(1)}% Calibrated Growth/Period`;}uQ();</script></body></html>
