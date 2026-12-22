@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Pollinator, Nitrogen-Fixing &amp; Companion Crop Guilds Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/companion-crop-guilds-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#065f46 55%,#78350f);border:1px solid #10b981;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+select{width:100%;padding:9px;border-radius:8px;background:#090f1d;color:#fff;border:1px solid #334155;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#6ee7b7">NEXUS PRECISION AGRICULTURE SUITE &bull; AGROECOLOGY &amp; BIODIVERSITY LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Pollinator, Nitrogen-Fixing &amp; Companion Crop Guilds Lab</h1>
+<p style="margin:0;color:#d1fae5;font-size:14px">Simulate how legume nitrogen fixation (Rhizobium nodules), trap-crop pest defense, and flowering pollinator strips boost harvest yield while cutting chemical input costs.</p></div>
+<div class="card">
+<label>Legume Intercrop Guild (Biological Nitrogen Fixation)</label><select id="legS" onchange="uG()"><option value="75" selected>Maize / Cassava + Cowpea or Groundnut (+75 kg N/ha Fixed)</option><option value="110">Orchard / Vegetable + Pigeon Pea Alley (+110 kg N/ha Fixed)</option><option value="0">Monocrop Only (0 kg Biological Nitrogen)</option></select>
+<label>Pollinator &amp; Pest-Repellent Border Strip</label><select id="polS" onchange="uG()"><option value="1.26" selected>Marigold + Basil + Native Bee Strip (+26% Fruit Set &amp; Pest Control)</option><option value="1.0">Bare Field Perimeter (Baseline Yield)</option></select>
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">BIOLOGICAL NITROGEN GAIN &amp; NET HARVEST MULTIPLIER</div>
+<div id="gOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Symbiotic Guild Rule:</strong> Legume root nodules convert atmospheric N&#8322; into plant-available ammonium?replacing 1.5 to 2.2 bags of synthetic Urea per hectare while aromatic companion borders confuse stem borers and attract wild pollinators.</div></div>
+<p style="text-align:center;font-size:13px"><a href="drip-irrigation-agronomy-lab.html" style="color:#6ee7b7;font-weight:700;text-decoration:none">&larr; Drip Irrigation Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uG(){const n=+legS.value,m=+polS.value,ureaEq=(n/23).toFixed(1),gain=Math.round((m-1)*100+(n>0?12:0));gOut.textContent=`+${n} kg N/ha (~${ureaEq} bags Urea saved) ? +${gain}% Total Harvest Yield`;}uG();</script></body></html>
