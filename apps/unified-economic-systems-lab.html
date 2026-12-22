@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Unified Economic &amp; Strategic Systems Lab | Markets + Game Theory + Compounding</title>
+<meta name="description" content="Grand synthesis economics and strategy lab uniting pricing power, repeated-game trust, and compound capital allocation on a live 10-year trajectory.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/unified-economic-systems-lab.html">
+<style>
+:root{--bg:#060a12;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--sky:#38bdf8;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:1000px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#78350f 45%,#065f46 80%,#1e3a8a 100%);border:1px solid #f59e0b;padding:28px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+canvas{width:100%;height:250px;background:#04070e;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range]{width:100%;padding:6px 0;margin:5px 0 12px}
+.pillar{background:#090f1d;border:1px solid #1e293b;padding:14px;border-radius:12px}
+.nav-pill{display:inline-block;background:#1e293b;color:#e2e8f0;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;margin:3px}
+.nav-pill:hover{background:#f59e0b;color:#061224}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#fcd34d;letter-spacing:.08em">NEXUS GRAND ECONOMICS SYNTHESIS &bull; MARKETS + GAME THEORY + CAPITAL</span>
+  <h1 style="margin:6px 0 8px;font-size:27px">Unified Economic &amp; Strategic Systems Lab</h1>
+  <p style="margin:0;color:#fef3c7;font-size:14px">Lasting prosperity emerges when three economic engines lock together: differentiated pricing power (Supply &amp; Demand), repeated customer trust (Game Theory), and disciplined reinvestment (Compound Leverage).</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">10-Year Strategic Moat &amp; Compound Capital Trajectory</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="moatCanvas" width="450" height="250"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">1. [Market] Differentiated Pricing Power: <span id="pVal" style="color:#f59e0b">8 / 10</span></label>
+      <input type="range" id="pSlider" min="2" max="10" step="1" value="8" oninput="updateMoat()">
+
+      <label style="font-size:13px;font-weight:700">2. [Game Theory] Repeat-Partner Trust Rate: <span id="tVal" style="color:#38bdf8">85%</span></label>
+      <input type="range" id="tSlider" min="20" max="95" step="5" value="85" oninput="updateMoat()">
+
+      <label style="font-size:13px;font-weight:700">3. [Capital] Productive Reinvestment Rate: <span id="rVal" style="color:#2dd4bf">50%</span></label>
+      <input type="range" id="rSlider" min="10" max="80" step="5" value="50" oninput="updateMoat()">
+
+      <div class="pillar">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">10-YEAR STRATEGIC VALUE MULTIPLIER</div>
+        <div id="mStat" style="font-size:19px;font-weight:800;color:#2dd4bf">9.4&times; Base Capital &bull; Durable Compounding Moat</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="pillar" style="border-top:3px solid #f59e0b">
+      <div style="font-size:11px;font-weight:800;color:#fcd34d">ENGINE 1: MARKET EQUILIBRIUM</div>
+      <div style="font-size:13px;color:#cbd5e1;margin-top:4px">Solving high-urgency inelastic needs protects healthy gross margins without price wars.</div>
+    </div>
+    <div class="pillar" style="border-top:3px solid #38bdf8">
+      <div style="font-size:11px;font-weight:800;color:#7dd3fc">ENGINE 2: REPEATED GAME TRUST</div>
+      <div style="font-size:13px;color:#cbd5e1;margin-top:4px">Delivering transparent quality converts one-off buyers into compounding referral loops.</div>
+    </div>
+    <div class="pillar" style="border-top:3px solid #14b8a6">
+      <div style="font-size:11px;font-weight:800;color:#5eead4">ENGINE 3: COMPOUND ALLOCATION</div>
+      <div style="font-size:13px;color:#cbd5e1;margin-top:4px">Reinvesting surplus into high-leverage tools multiplies output without linear cost.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:18px">Explore All Economics &amp; Strategic Decision Labs</h2>
+  <div>
+    <a href="supply-demand-economics-lab.html" class="nav-pill">1. Supply, Demand &amp; Elasticity</a>
+    <a href="game-theory-strategy-lab.html" class="nav-pill">2. Game Theory &amp; Payoff Matrix</a>
+    <a href="opportunity-cost-utility-lab.html" class="nav-pill">3. Opportunity Cost &amp; Marginal Utility</a>
+    <a href="unified-practical-wisdom-lab.html" class="nav-pill">4 Humanities Labs &rarr;</a>
+    <a href="../science.html" class="nav-pill">16 Science Labs &rarr;</a>
+    <a href="../arts.html" class="nav-pill">13 Arts Labs &rarr;</a>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">&larr; Back to Nexus Labs Home</a></p>
+
+<script>
+function updateMoat(){
+  const p = parseInt(document.getElementById('pSlider').value, 10);
+  const t = parseInt(document.getElementById('tSlider').value, 10) / 100;
+  const r = parseInt(document.getElementById('rSlider').value, 10) / 100;
+  document.getElementById('pVal').textContent = p + " / 10";
+  document.getElementById('tVal').textContent = Math.round(t * 100) + "%";
+  document.getElementById('rVal').textContent = Math.round(r * 100) + "%";
+
+  const annualGrowth = 0.04 + (p / 10) * 0.10 + t * 0.08 + r * 0.12;
+  const pts = [];
+  for(let yr = 0; yr <= 10; yr++){
+    pts.push(Math.pow(1 + annualGrowth, yr));
+  }
+  const mult = pts[10];
+  document.getElementById('mStat').textContent = `${mult.toFixed(1)}x Base Capital ? ${(annualGrowth * 100).toFixed(1)}% Effective Compound Rate`;
+
+  const c = document.getElementById('moatCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(40, 20); ctx.lineTo(40, 215); ctx.lineTo(425, 215); ctx.stroke();
+
+  const maxV = Math.max(12, mult * 1.1);
+  ctx.beginPath(); ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3;
+  pts.forEach((v, yr) => {
+    const x = 40 + (yr / 10) * 375;
+    const y = 215 - (v / maxV) * 180;
+    if(yr === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+
+  ctx.fillStyle = "#fcd34d"; ctx.font = "bold 11px system-ui";
+  ctx.fillText(`Year 10: ${mult.toFixed(1)}x`, 355, Math.max(32, 215 - (mult / maxV) * 180 - 8));
+}
+
+updateMoat();
+</script>
+</body>
+</html>
