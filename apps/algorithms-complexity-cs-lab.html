@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Sorting Algorithms &amp; Big-O Complexity Visualizer Lab</title>
+<meta name="description" content="Interactive computer science lab visualizing Bubble Sort, Selection Sort, and Quick Sort step by step alongside Big-O algorithmic scaling.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/algorithms-complexity-cs-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#312e81 55%,#0284c7 100%);border:1px solid #38bdf8;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:240px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.btn{background:var(--accent);color:#06201e;border:none;padding:10px 14px;border-radius:9px;font-weight:800;cursor:pointer;font-size:12px;margin-right:6px;margin-top:6px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:13px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:.08em">NEXUS COMPUTER SCIENCE &amp; AI ARCHITECTURE SUITE &bull; ALGORITHMS LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Sorting Algorithms &amp; Big-O Complexity Visualizer Lab</h1>
+  <p style="margin:0;color:#e0f2fe;font-size:14px">Why does a well-engineered search algorithm finish in milliseconds while a brute-force loop freezes? Watch sorting algorithms run step-by-step and compare Big-O scaling live.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Live Step-by-Step Sorting Visualizer</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="sortCanvas" width="460" height="240"></canvas>
+      <button class="btn" onclick="resetArr()">Shuffle Bars</button>
+      <button class="btn" style="background:#38bdf8;color:#061224" onclick="runSort()">Run Live Sort</button>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Select Sorting Algorithm</label>
+      <select id="algoSelect">
+        <option value="quick" selected>Quick Sort &mdash; Average O(n log n) Divide &amp; Conquer</option>
+        <option value="selection">Selection Sort &mdash; O(n&sup2;) Minimum Scan</option>
+        <option value="bubble">Bubble Sort &mdash; O(n&sup2;) Adjacent Swap</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Array Element Count (N): <span id="nVal" style="color:#38bdf8">28 bars</span></label>
+      <input type="range" id="nSlider" min="12" max="48" step="4" value="28" oninput="resetArr()">
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">OPERATIONS COUNTER &amp; COMPLEXITY CLASS</div>
+        <div id="sortStat" style="font-size:18px;font-weight:800;color:#2dd4bf">Comparisons: 0 &bull; Swaps: 0</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">BIG-O SCALING AT 1,000,000 RECORDS</div>
+        <div style="font-size:13px;color:#cbd5e1">At N = 1,000,000 items, <strong>O(n log n)</strong> takes ~20 million steps (~0.02s), whereas <strong>O(n&sup2;)</strong> requires 1 trillion steps (~15 minutes)?a <strong>50,000&times;</strong> speedup.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="../science.html" style="color:#38bdf8;font-weight:700;text-decoration:none">16 Science Labs</a> &bull; <a href="../wisdom.html" style="color:#fcd34d;font-weight:700;text-decoration:none">8 Wisdom &amp; Econ Labs</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+
+<script>
+let arr = [], activeIdx = -1, sorting = false;
+
+function drawBars(){
+  const c = document.getElementById('sortCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  const w = (c.width - 40) / arr.length;
+  arr.forEach((v, i) => {
+    ctx.fillStyle = (i === activeIdx) ? "#f59e0b" : "#14b8a6";
+    ctx.fillRect(20 + i * w, c.height - 20 - v, Math.max(2, w - 2), v);
+  });
+}
+
+function resetArr(){
+  sorting = false;
+  const n = parseInt(document.getElementById('nSlider').value, 10);
+  document.getElementById('nVal').textContent = n + " bars";
+  arr = Array.from({length: n}, () => Math.floor(20 + Math.random() * 185));
+  activeIdx = -1;
+  document.getElementById('sortStat').textContent = "Comparisons: 0 ? Swaps: 0";
+  drawBars();
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function runSort(){
+  if(sorting) return;
+  sorting = true;
+  const algo = document.getElementById('algoSelect').value;
+  let comps = 0, swaps = 0;
+  const upd = () => document.getElementById('sortStat').textContent = `Comparisons: ${comps} ? Swaps: ${swaps}`;
+
+  if(algo === 'bubble'){
+    for(let i = 0; i < arr.length && sorting; i++){
+      for(let j = 0; j < arr.length - i - 1 && sorting; j++){
+        comps++; activeIdx = j + 1;
+        if(arr[j] > arr[j + 1]){
+          [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+          swaps++;
+        }
+        upd(); drawBars(); await sleep(18);
+      }
+    }
+  } else if(algo === 'selection'){
+    for(let i = 0; i < arr.length && sorting; i++){
+      let minIdx = i;
+      for(let j = i + 1; j < arr.length && sorting; j++){
+        comps++; activeIdx = j;
+        if(arr[j] < arr[minIdx]) minIdx = j;
+        upd(); drawBars(); await sleep(18);
+      }
+      if(minIdx !== i){ [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]]; swaps++; }
+    }
+  } else {
+    async function qsort(lo, hi){
+      if(lo >= hi || !sorting) return;
+      const pivot = arr[hi];
+      let i = lo;
+      for(let j = lo; j < hi && sorting; j++){
+        comps++; activeIdx = j;
+        if(arr[j] < pivot){
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+          swaps++; i++;
+        }
+        upd(); drawBars(); await sleep(22);
+      }
+      [arr[i], arr[hi]] = [arr[hi], arr[i]]; swaps++;
+      upd(); drawBars(); await sleep(22);
+      await qsort(lo, i - 1);
+      await qsort(i + 1, hi);
+    }
+    await qsort(0, arr.length - 1);
+  }
+  activeIdx = -1; drawBars(); sorting = false;
+}
+
+resetArr();
+</script>
+</body>
+</html>
