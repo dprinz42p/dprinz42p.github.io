@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Microgrid Power Dispatch, Peak Shaving &amp; Battery Cycle Life Lab</title>
+<meta name="description" content="Interactive electrical and solar microgrid engineering lab simulating solar load shifting, Depth-of-Discharge (DoD), and LiFePO4 vs lead-acid battery lifespan.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/microgrid-dispatch-engineering-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--sky:#38bdf8;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#065f46 55%,#0284c7 100%);border:1px solid #14b8a6;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:240px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:13px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#5eead4;letter-spacing:.08em">NEXUS APPLIED ENGINEERING &amp; CLEAN TECH SUITE &bull; POWER SYSTEMS LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Microgrid Power Dispatch, Peak Shaving &amp; Battery Cycle Life Lab</h1>
+  <p style="margin:0;color:#d1fae5;font-size:14px">Smart energy engineering isn't just buying bigger batteries?it's dispatching heavy loads during peak solar irradiance to cut nighttime Depth-of-Discharge (DoD) and double battery lifespan.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Interactive Solar Dispatch &amp; Battery Longevity Simulator</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="mgCanvas" width="460" height="240"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Daytime Solar Load-Shifting (Peak Shaving): <span id="shiftVal" style="color:#2dd4bf">65%</span></label>
+      <input type="range" id="shiftSlider" min="15" max="90" step="5" value="65" oninput="updateGrid()">
+
+      <label style="font-size:13px;font-weight:700">Battery Bank Chemistry</label>
+      <select id="chemType" onchange="updateGrid()">
+        <option value="lfp" selected>LiFePO&#8324; Lithium Iron Phosphate (6,000 Cycles @ 80% DoD)</option>
+        <option value="lead">Tubular Gel / Lead-Acid (1,200 Cycles @ 50% DoD)</option>
+      </select>
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">NIGHTTIME DEPTH OF DISCHARGE &amp; EXPECTED LIFESPAN</div>
+        <div id="gridStat" style="font-size:18px;font-weight:800;color:#2dd4bf">Night DoD: 35% &bull; Est. Lifespan: 12.5+ Years</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">MICROGRID DISPATCH ENGINEERING RULE</div>
+        <div style="font-size:13px;color:#cbd5e1">Running water pumps, washing machines, and freezers during peak sun hours uses direct DC-to-AC solar energy?sparing battery cycle wear completely.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="structural-beam-engineering-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">&larr; Structural Beam Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateGrid(){
+  const shift = parseInt(document.getElementById('shiftSlider').value, 10);
+  const chem = document.getElementById('chemType').value;
+  document.getElementById('shiftVal').textContent = shift + "%";
+
+  const dod = Math.max(15, 100 - shift);
+  const baseCycles = chem === 'lfp' ? 6000 : 1200;
+  const refDod = chem === 'lfp' ? 80 : 50;
+  const adjCycles = Math.round(baseCycles * Math.pow(refDod / dod, 0.85));
+  const yrs = Math.min(15.0, adjCycles / 365);
+
+  const st = document.getElementById('gridStat');
+  st.textContent = `Night DoD: ${dod}% ? Est. Lifespan: ${yrs.toFixed(1)} Years (${adjCycles.toLocaleString()} cycles)`;
+  st.style.color = yrs >= 8 ? "#2dd4bf" : (yrs >= 4 ? "#f59e0b" : "#fb7185");
+
+  const c = document.getElementById('mgCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(36, 20); ctx.lineTo(36, 210); ctx.lineTo(430, 210); ctx.stroke();
+
+  // Solar Generation Bell Curve (Amber)
+  ctx.beginPath(); ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3;
+  for(let h = 0; h <= 24; h += 0.5){
+    const x = 36 + (h / 24) * 380;
+    const solar = (h >= 6 && h <= 18) ? Math.sin(((h - 6) / 12) * Math.PI) * 165 : 0;
+    const y = 210 - solar;
+    if(h === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Load Demand Curve (Teal) responding to daytime load shifting
+  ctx.beginPath(); ctx.strokeStyle = "#14b8a6"; ctx.lineWidth = 2.5;
+  for(let h = 0; h <= 24; h += 0.5){
+    const x = 36 + (h / 24) * 380;
+    const dayBoost = (h >= 10 && h <= 15) ? (shift * 1.15) : 0;
+    const nightLoad = (h < 6 || h > 18) ? (105 - shift * 0.75) : 35;
+    const y = 210 - Math.min(175, dayBoost + nightLoad);
+    if(h === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = "#fcd34d"; ctx.font = "bold 11px system-ui";
+  ctx.fillText("Solar PV Generation", 180, 32);
+  ctx.fillStyle = "#5eead4";
+  ctx.fillText("Shifted Load Profile", 48, 32);
+}
+
+updateGrid();
+</script>
+</body>
+</html>
