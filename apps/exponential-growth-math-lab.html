@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Exponential vs. Linear Growth &amp; Rule of 72 Doubling Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/exponential-growth-math-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#78350f 55%,#312e81);border:1px solid #f59e0b;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#fcd34d">NEXUS MATHEMATICS &amp; PROBABILITY SUITE &bull; COMPOUNDING &amp; RULE OF 72 LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Exponential vs. Linear Growth &amp; Rule of 72 Doubling Lab</h1>
+<p style="margin:0;color:#fef3c7;font-size:14px">Human intuition expects straight lines, yet compound skills, audiences, and capital follow exponential curves. Compare linear vs. exponential scaling and exact Rule of 72 doubling speed.</p></div>
+<div class="card">
+<label>Compounding Growth Rate per Period: <strong id="rV" style="color:#f59e0b">18%</strong></label><input type="range" id="rS" min="4" max="36" step="2" value="18" oninput="uE()">
+<label>Number of Compounding Periods: <strong id="tV" style="color:#38bdf8">15 Periods</strong></label><input type="range" id="tS" min="5" max="25" step="1" value="15" oninput="uE()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">RULE OF 72 DOUBLING PERIOD &amp; EXPONENTIAL VS. LINEAR MULTIPLIER</div>
+<div id="eOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Rule of 72 Mental Math Shortcut:</strong> Divide 72 by your percentage growth rate (72 &divide; r) to find how many periods it takes to double?at 18%, value doubles every 4.0 periods!</div></div>
+<p style="text-align:center;font-size:13px"><a href="monte-carlo-probability-lab.html" style="color:#c7d2fe;font-weight:700;text-decoration:none">&larr; Monte Carlo Lab</a> &bull; <a href="bayes-theorem-updating-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">Bayes&apos; Theorem Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uE(){const r=+rS.value/100,t=+tS.value;rV.textContent=Math.round(r*100)+'%';tV.textContent=t+' Periods';const dbl=(72/(r*100)).toFixed(1),lin=(1+r*t).toFixed(2),exp=Math.pow(1+r,t).toFixed(2);eOut.textContent=`Doubles every ${dbl} periods ? Exponential: ${exp}x vs. Linear: ${lin}x`;}uE();</script></body></html>
