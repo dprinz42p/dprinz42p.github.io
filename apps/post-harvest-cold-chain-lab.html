@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Post-Harvest Cold-Chain, Respiration Rate &amp; Shelf-Life Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/post-harvest-cold-chain-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#0c4a6e 55%,#065f46);border:1px solid #38bdf8;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input,select{width:100%;padding:8px;border-radius:8px;background:#090f1d;color:#fff;border:1px solid #334155;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#7dd3fc">NEXUS PRECISION AGRICULTURE SUITE &bull; POST-HARVEST COLD-CHAIN LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Post-Harvest Cold-Chain, Respiration Rate &amp; Shelf-Life Lab</h1>
+<p style="margin:0;color:#e0f2fe;font-size:14px">Every 10&deg;C drop in storage temperature cuts crop cellular respiration by ~2.2&times; (Q&#8321;&#8320; law)preventing 30%&ndash;45% post-harvest spoilage before produce reaches market.</p></div>
+<div class="card">
+<label>Storage Cooling Architecture</label><select id="tS" onchange="uC()"><option value="32">Open Ambient Shade (32&deg;C &bull; Rapid Respiration)</option><option value="18" selected>Evaporative Clay/Charcoal Cooler (18&deg;C &bull; Zero Electricity)</option><option value="6">Solar Cold-Room Chiller (6&deg;C &bull; Maximum Preservation)</option></select>
+<label>Harvest Batch Weight (kg): <strong id="bV" style="color:#38bdf8">500 kg</strong></label><input type="range" id="bS" min="100" max="5000" step="100" value="500" oninput="uC()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">MARKETABLE SHELF-LIFE &amp; PRODUCE SAVED FROM SPOILAGE</div>
+<div id="cOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Q&#8321;&#8320; Post-Harvest Rule:</strong> Removing field heat immediately after harvest with evaporative or solar cooling multiplies fresh market shelf-life 3&times; to 7&times;, letting farmers sell at fair prices instead of distress rates.</div></div>
+<p style="text-align:center;font-size:13px"><a href="drip-irrigation-agronomy-lab.html" style="color:#6ee7b7;font-weight:700;text-decoration:none">&larr; Irrigation Lab</a> &bull; <a href="companion-crop-guilds-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">Crop Guilds Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uC(){const temp=+tS.value,kg=+bS.value;bV.textContent=kg.toLocaleString()+' kg';const days=Math.round(3*Math.pow(2.2,(32-temp)/10)),lossPct=temp>=30?38:(temp>=16?14:4),savedKg=Math.round(kg*((38-lossPct)/100));cOut.textContent=`Shelf-Life: ~${days} Days  Spoilage Loss: ${lossPct}% (+${savedKg.toLocaleString()} kg Saved)`;}uC();</script></body></html>
