@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Metabolic Glucose, Glycemic Load &amp; Post-Meal Walk Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/metabolic-glucose-health-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#065f46 55%,#78350f);border:1px solid #14b8a6;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input,select{width:100%;padding:8px;border-radius:8px;background:#090f1d;color:#fff;border:1px solid #334155;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#5eead4">NEXUS HEALTH &amp; LONGEVITY SUITE &bull; METABOLIC PHYSIOLOGY LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Metabolic Glucose, Glycemic Load &amp; Post-Meal Walk Lab</h1>
+<p style="margin:0;color:#d1fae5;font-size:14px">Model post-meal blood glucose response across carbohydrate load, fiber/protein buffering, and a 15-minute post-meal walk (insulin-independent GLUT4 muscle uptake).</p></div>
+<div class="card">
+<label>Net Carbohydrate Load (g): <strong id="cV" style="color:#f59e0b">65 g</strong></label><input type="range" id="cS" min="15" max="140" step="5" value="65" oninput="uM()">
+<label>Fiber &amp; Protein Meal Order</label><select id="fS" onchange="uM()"><option value="0.72" selected>Fiber + Protein Eaten First (Slows Gastric Emptying)</option><option value="1.0">Refined Carbs Alone (Rapid Glucose Surge)</option></select>
+<label>15-Minute Brisk Post-Meal Walk</label><select id="wS" onchange="uM()"><option value="0.75" selected>Yes &mdash; 15-Min Walk (Activates Muscle GLUT4)</option><option value="1.0">No &mdash; Sitting Immediately After Meal</option></select>
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">ESTIMATED POST-MEAL GLUCOSE RISE &amp; METABOLIC STABILITY</div>
+<div id="mOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>GLUT4 Metabolic Rule:</strong> Contracting leg muscles absorb circulating glucose directly via GLUT4 transporters without needing extra insulin?flattening energy crashes.</div></div>
+<p style="text-align:center;font-size:13px"><a href="cardio-vo2-longevity-lab.html" style="color:#fda4af;font-weight:700;text-decoration:none">&larr; Cardio Lab</a> &bull; <a href="hydration-electrolyte-health-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">Hydration Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uM(){const c=+cS.value,f=+fS.value,w=+wS.value;cV.textContent=c+' g';const delta=Math.round(c*0.85*f*w),peak=90+delta;mOut.textContent=`+${delta} mg/dL Rise ? Est. Peak: ${peak} mg/dL (${peak<=140?'Steady Metabolic Zone':'High Spike'})`;mOut.style.color=peak<=140?'#2dd4bf':'#f59e0b';}uM();</script></body></html>
