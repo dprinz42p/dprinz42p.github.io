@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Moral &amp; Decision Ethics Dilemmas Lab | Utilitarian, Deontological &amp; Virtue Ethics</title>
+<meta name="description" content="Interactive philosophy and decision ethics lab analyzing everyday leadership, business, and civic dilemmas through Utilitarian, Deontological, and Virtue Ethics frameworks.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/decision-ethics-philosophy-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#312e81 55%,#065f46 100%);border:1px solid #818cf8;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:13px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#c7d2fe;letter-spacing:.08em">NEXUS HUMANITIES &amp; PHILOSOPHY SUITE &bull; MORAL &amp; DECISION ETHICS LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Moral &amp; Decision Ethics Dilemmas Lab</h1>
+  <p style="margin:0;color:#e0e7ff;font-size:14px">High-stakes choices in leadership, business, engineering, and everyday life often pit short-term convenience against long-term duty. Evaluate real-world dilemmas through three timeless philosophical lenses.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Three-Lens Ethical Dilemma Analyzer</h2>
+  <label style="font-size:13px;font-weight:700">Select Real-World Decision Scenario</label>
+  <select id="dilemmaSelect" onchange="updateEthics()">
+    <option value="defect" selected>Engineering / Product Safety Defect Discovered Right Before Launch</option>
+    <option value="pricing">Transparent Pricing vs. Hidden Fee Markup in a Competitive Market</option>
+    <option value="privacy">User Data Privacy vs. Selling Behavioral Logs to Third-Party Brokers</option>
+    <option value="crisis">Scarce Water &amp; Medical Supply Allocation During an Emergency</option>
+  </select>
+
+  <div class="grid3">
+    <div class="stat-box" style="border-top:3px solid #2dd4bf">
+      <div style="font-size:11px;font-weight:800;color:#2dd4bf">1. UTILITARIAN LENS (OUTCOMES)</div>
+      <div id="utilOut" style="font-size:13px;color:#cbd5e1;margin-top:6px">Delaying launch prevents downstream customer injury, recalls, and reputational collapse?maximizing net safety and long-term trust.</div>
+    </div>
+    <div class="stat-box" style="border-top:3px solid #38bdf8">
+      <div style="font-size:11px;font-weight:800;color:#38bdf8">2. DEONTOLOGICAL LENS (DUTY &amp; RIGHTS)</div>
+      <div id="deonOut" style="font-size:13px;color:#cbd5e1;margin-top:6px">Users have an inviolable right not to be exposed to known undisclosed hazards; honest disclosure is an unconditional duty.</div>
+    </div>
+    <div class="stat-box" style="border-top:3px solid #f59e0b">
+      <div style="font-size:11px;font-weight:800;color:#f59e0b">3. VIRTUE ETHICS LENS (CHARACTER)</div>
+      <div id="virtOut" style="font-size:13px;color:#cbd5e1;margin-top:6px">A courageous, conscientious builder owns the flaw openly and fixes it before shipping?setting the cultural standard for excellence.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Decision Integrity &amp; Second-Order Trust Simulator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Transparency &amp; Honesty Score: <span id="honVal" style="color:#2dd4bf">9 / 10</span></label>
+      <input type="range" id="honSlider" min="1" max="10" step="1" value="9" oninput="calcTrust()">
+
+      <label style="font-size:13px;font-weight:700">Fairness to All Stakeholders: <span id="fairVal" style="color:#38bdf8">8 / 10</span></label>
+      <input type="range" id="fairSlider" min="1" max="10" step="1" value="8" oninput="calcTrust()">
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">LONG-TERM REPUTATIONAL &amp; ETHICAL DURABILITY</div>
+        <div id="trustStat" style="font-size:18px;font-weight:800;color:#2dd4bf">85% Compounding Trust &bull; High Institutional Credibility</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">PRACTICAL WISDOM INSIGHT</div>
+        <div style="font-size:13px;color:#cbd5e1">Short-term shortcuts borrow against future trust at compounding interest?decisions that pass the "front-page transparency test" build lasting loyalty.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="logic-critical-thinking-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">&larr; Logic &amp; Critical Thinking Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+const dilemmas = {
+  defect: {
+    util: "Delaying launch prevents downstream customer injury, costly recalls, and brand collapse?maximizing net well-being.",
+    deon: "Customers have a moral right to safe, truthfully represented products; concealing a known hazard violates universal duty.",
+    virt: "A conscientious builder prioritizes human safety and craft integrity over schedule vanity."
+  },
+  pricing: {
+    util: "Upfront transparent pricing eliminates checkout abandonment and support disputes, raising repeat customer retention.",
+    deon: "Informed consent requires stating the true full price clearly before a buyer commits.",
+    virt: "Fairness and candor establish a reputation people recommend without hesitation."
+  },
+  privacy: {
+    util: "Zero-tracking local execution protects users from breaches and builds unmatched institutional trust.",
+    deon: "Personal data belongs to the individual?monetizing it without explicit consent treats people merely as means.",
+    virt: "Respecting user autonomy even when nobody is watching defines true digital stewardship."
+  },
+  crisis: {
+    util: "Prioritizing highest-need vulnerable groups first saves the greatest number of lives per scarce unit.",
+    deon: "Transparent, non-discriminatory triage rules uphold equal human dignity under pressure.",
+    virt: "Calm, impartial courage in scarcity prevents panic and preserves community solidarity."
+  }
+};
+
+function updateEthics(){
+  const d = dilemmas[document.getElementById('dilemmaSelect').value];
+  document.getElementById('utilOut').textContent = d.util;
+  document.getElementById('deonOut').textContent = d.deon;
+  document.getElementById('virtOut').textContent = d.virt;
+}
+
+function calcTrust(){
+  const h = parseInt(document.getElementById('honSlider').value, 10);
+  const f = parseInt(document.getElementById('fairSlider').value, 10);
+  document.getElementById('honVal').textContent = h + " / 10";
+  document.getElementById('fairVal').textContent = f + " / 10";
+  const pct = Math.round(((h + f) / 20) * 100);
+  const st = document.getElementById('trustStat');
+  st.textContent = `${pct}% Compounding Trust ? ` + (pct >= 75 ? "High Institutional Credibility" : (pct >= 50 ? "Moderate Fragility" : "High Reputational Risk"));
+  st.style.color = pct >= 75 ? "#2dd4bf" : (pct >= 50 ? "#f59e0b" : "#fb7185");
+}
+
+updateEthics();
+calcTrust();
+</script>
+</body>
+</html>
