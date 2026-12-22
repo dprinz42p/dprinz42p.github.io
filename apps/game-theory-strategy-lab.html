@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Game Theory, Prisoner's Dilemma &amp; Strategic Payoff Matrix Lab</title>
+<meta name="description" content="Interactive economics and game theory lab simulating 2x2 payoff matrices, Nash Equilibrium vs Pareto optimality, and repeated-game Tit-for-Tat cooperation.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/game-theory-strategy-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--sky:#38bdf8;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#78350f 100%);border:1px solid #38bdf8;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:start}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.matrix{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;margin-top:8px}
+.mcell{background:#090f1d;border:1px solid #334155;border-radius:10px;padding:12px;text-align:center;font-size:13px}
+.mhead{background:#1e293b;font-weight:800;color:#7dd3fc;display:flex;align-items:center;justify-content:center;border-radius:10px;padding:8px;font-size:12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:13px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:.08em">NEXUS ECONOMICS &amp; STRATEGIC DECISION SUITE &bull; GAME THEORY LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Game Theory, Prisoner's Dilemma &amp; Strategic Payoff Matrix Lab</h1>
+  <p style="margin:0;color:#e0f2fe;font-size:14px">Whenever two businesses, negotiators, or partners interact, each side's best move depends on the other's strategy. Explore Nash Equilibrium vs. mutual cooperation in a live 2&times;2 payoff matrix.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Interactive 2&times;2 Strategic Payoff Matrix</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Select Strategic Game Scenario</label>
+      <select id="gameType" onchange="updateGame()">
+        <option value="pd" selected>Prisoner's Dilemma (Quality &amp; Fair Pricing vs. Price-Cut War)</option>
+        <option value="stag">Stag Hunt (High-Value Joint Venture vs. Solo Small Play)</option>
+        <option value="coord">Standards Coordination (Open Ecosystem Compatibility)</option>
+      </select>
+
+      <div class="matrix" id="payoffMatrix"></div>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">NASH EQUILIBRIUM VS. PARETO OPTIMUM</div>
+        <div id="nashStat" style="font-size:16px;font-weight:800;color:#f59e0b">One-Shot Nash: (Defect, Defect) = (+2, +2) &bull; Mutual Cooperate = (+5, +5)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">STRATEGIC BUSINESS &amp; NEGOTIATION INSIGHT</div>
+        <div id="gameNote" style="font-size:13px;color:#cbd5e1">In a single anonymous interaction, both players are tempted to undercut?trapping both in lower margins (+2, +2) instead of shared prosperity (+5, +5).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Repeated-Game Reputation &amp; Tit-for-Tat Horizon Simulator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Probability of Repeat Business / Future Interaction: <span id="repVal" style="color:#2dd4bf">85%</span></label>
+      <input type="range" id="repSlider" min="10" max="95" step="5" value="85" oninput="updateRepeat()">
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">DOMINANT LONG-TERM STRATEGY</div>
+        <div id="repStat" style="font-size:17px;font-weight:800;color:#2dd4bf">TIT-FOR-TAT COOPERATION WINS &bull; Expected Value: 33.3 vs 14.2</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="supply-demand-economics-lab.html" style="color:#fcd34d;font-weight:700;text-decoration:none">&larr; Supply &amp; Demand Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+const games = {
+  pd: {
+    cells: ["+5, +5 (Mutual Value)", "+1, +7 (Undercut)", "+7, +1 (Undercut)", "+2, +2 (Price War)"],
+    nash: "One-Shot Nash: (Defect, Defect) = (+2, +2) ? Mutual Cooperate = (+5, +5)",
+    note: "In one-off anonymous deals, short-term defection tempts both sides?transforming the game into a repeated relationship unlocks (+5, +5)."
+  },
+  stag: {
+    cells: ["+8, +8 (Joint Venture)", "+1, +4 (Solo Safe)", "+4, +1 (Solo Safe)", "+4, +4 (Both Solo)"],
+    nash: "Two Nash Equilibria: (+8, +8) High Trust or (+4, +4) Low Risk",
+    note: "Building transparent contracts and live demos builds mutual confidence so both partners coordinate on the (+8, +8) big win."
+  },
+  coord: {
+    cells: ["+7, +7 (Shared Standard)", "0, 0 (Mismatch)", "0, 0 (Mismatch)", "+6, +6 (Alt Standard)"],
+    nash: "Coordination Nash: Either (+7, +7) or (+6, +6) wins when aligned",
+    note: "Open standards (HTML5, USDC, WhatsApp checkout) eliminate friction so ecosystems grow exponentially."
+  }
+};
+
+function updateGame(){
+  const g = games[document.getElementById('gameType').value];
+  document.getElementById('payoffMatrix').innerHTML = `
+    <div class="mhead">You \ Partner</div>
+    <div class="mhead">Cooperate</div>
+    <div class="mhead">Defect</div>
+    <div class="mhead">Cooperate</div>
+    <div class="mcell" style="border-color:#14b8a6;color:#2dd4bf;font-weight:700">${g.cells[0]}</div>
+    <div class="mcell">${g.cells[1]}</div>
+    <div class="mhead">Defect</div>
+    <div class="mcell">${g.cells[2]}</div>
+    <div class="mcell" style="border-color:#f59e0b;color:#fcd34d;font-weight:700">${g.cells[3]}</div>
+  `;
+  document.getElementById('nashStat').textContent = g.nash;
+  document.getElementById('gameNote').textContent = g.note;
+}
+
+function updateRepeat(){
+  const d = parseInt(document.getElementById('repSlider').value, 10) / 100;
+  document.getElementById('repVal').textContent = Math.round(d * 100) + "%";
+  const coopVal = 5 / (1 - d);
+  const defVal = 7 + (2 * d) / (1 - d);
+  const st = document.getElementById('repStat');
+  if(coopVal > defVal){
+    st.textContent = `COOPERATION WINS ? Long-Run Payoff ${coopVal.toFixed(1)} vs ${defVal.toFixed(1)}`;
+    st.style.color = "#2dd4bf";
+  } else {
+    st.textContent = `LOW REPEAT HORIZON ? Short-Term Payoff ${defVal.toFixed(1)} vs ${coopVal.toFixed(1)}`;
+    st.style.color = "#f59e0b";
+  }
+}
+
+updateGame();
+updateRepeat();
+</script>
+</body>
+</html>
