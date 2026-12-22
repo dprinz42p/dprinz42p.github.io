@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Generator vs. Solar Carbon Footprint &amp; Fuel Saver Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/solar-carbon-fuel-saver-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#065f46 55%,#78350f);border:1px solid #10b981;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#6ee7b7">NEXUS SUSTAINABILITY &amp; CIRCULAR ECONOMY SUITE &bull; CLEAN ENERGY IMPACT LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Generator vs. Solar Carbon Footprint &amp; Fuel Saver Lab</h1>
+<p style="margin:0;color:#d1fae5;font-size:14px">Every liter of petrol or diesel burned emits ~2.31 kg of CO&#8322; and drains recurring cash. Calculate annual fuel saved, carbon avoided, and clean-energy dividends.</p></div>
+<div class="card">
+<label>Daily Fuel Replaced by Solar (Liters/day): <strong id="lV" style="color:#f59e0b">6 L/day</strong></label><input type="range" id="lS" min="1" max="30" step="1" value="6" oninput="uS()">
+<label>Local Fuel Price per Liter (&#8358; NGN): <strong id="pV" style="color:#38bdf8">&#8358;1,050 / L</strong></label><input type="range" id="pS" min="700" max="1600" step="50" value="1050" oninput="uS()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">ANNUAL FUEL CASH SAVED &amp; CO&#8322; EMISSIONS PREVENTED</div>
+<div id="sOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Clean Microgrid Dividend:</strong> Eliminating 6 liters/day of generator runtime saves 2,190 liters of fuel and prevents over 5 metric tons of CO&#8322; emissions every single year.</div></div>
+<p style="text-align:center;font-size:13px"><a href="../vitality.html" style="color:#6ee7b7;font-weight:700;text-decoration:none">8 Health &amp; Agri Labs</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uS(){const L=+lS.value,p=+pS.value;lV.textContent=L+' L/day';pV.textContent='?'+p.toLocaleString()+' / L';const yrL=L*365,cash=yrL*p,tons=((yrL*2.31)/1000).toFixed(2);sOut.textContent=`?${cash.toLocaleString()}/yr Saved ? ${tons} Tons CO? Avoided`;}uS();</script></body></html>
