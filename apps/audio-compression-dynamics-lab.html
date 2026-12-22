@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Dynamic Range Compression, Threshold &amp; Gain Reduction Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/audio-compression-dynamics-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#4c1d95 55%,#881337);border:1px solid #a855f7;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#d8b4fe">NEXUS SOUND ENGINEERING &amp; ACOUSTICS SUITE &bull; MIXING DYNAMICS LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Dynamic Range Compression, Threshold &amp; Gain Reduction Lab</h1>
+<p style="margin:0;color:#f3e8ff;font-size:14px">Control vocal peaks and glue Afrobeats drum buses by calculating exact Gain Reduction: GR = (Input &minus; Threshold) &times; (1 &minus; 1/Ratio).</p></div>
+<div class="card">
+<label>Input Signal Peak (dBFS): <strong id="inV" style="color:#38bdf8">-6 dBFS</strong></label><input type="range" id="inS" min="-20" max="0" step="1" value="-6" oninput="uD()">
+<label>Compressor Threshold (dBFS): <strong id="thV" style="color:#f59e0b">-18 dBFS</strong></label><input type="range" id="thS" min="-36" max="-4" step="1" value="-18" oninput="uD()">
+<label>Compression Ratio: <strong id="raV" style="color:#d8b4fe">4 : 1</strong></label><input type="range" id="raS" min="1.5" max="12" step="0.5" value="4" oninput="uD()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">GAIN REDUCTION, COMPRESSED OUTPUT &amp; SUGGESTED MAKEUP GAIN</div>
+<div id="dOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Vocal &amp; Bus Mixing Rule:</strong> Aim for 3 to 6 dB of gain reduction on lead vocals at a 3:1 or 4:1 ratio with a medium attack so consonants stay punchy while loud phrases sit evenly in the mix.</div></div>
+<p style="text-align:center;font-size:13px"><a href="room-mode-acoustics-lab.html" style="color:#fda4af;font-weight:700;text-decoration:none">&larr; Room Acoustics Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uD(){const inp=+inS.value,th=+thS.value,r=+raS.value;inV.textContent=inp+' dBFS';thV.textContent=th+' dBFS';raV.textContent=r+' : 1';const over=Math.max(0,inp-th),gr=over*(1-1/r),out=(inp-gr).toFixed(1),mk=(gr*0.75).toFixed(1);dOut.textContent=`Gain Reduction: -${gr.toFixed(1)} dB ? Output: ${out} dBFS ? Makeup: +${mk} dB`;}uD();</script></body></html>
