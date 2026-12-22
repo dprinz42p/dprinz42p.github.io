@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Cognitive Load, Context-Switching &amp; Deep Focus Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/cognitive-load-focus-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#312e81 55%,#0284c7);border:1px solid #38bdf8;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#7dd3fc">NEXUS BEHAVIORAL SCIENCE SUITE &bull; ATTENTION &amp; COGNITIVE LOAD LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Cognitive Load, Context-Switching &amp; Deep Focus Lab</h1>
+<p style="margin:0;color:#e0f2fe;font-size:14px">Every notification or tab switch leaves lingering "attention residue" in working memory?quantify how zero-interruption blocks multiply high-leverage creative output.</p></div>
+<div class="card">
+<label>Focus Session Block Length (Minutes): <strong id="bV" style="color:#38bdf8">90 min</strong></label><input type="range" id="bS" min="30" max="150" step="15" value="90" oninput="uF()">
+<label>Context-Switch Interruptions per Block: <strong id="iV" style="color:#f59e0b">1 Switch</strong></label><input type="range" id="iS" min="0" max="10" step="1" value="1" oninput="uF()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">EFFECTIVE DEEP-WORK OUTPUT &amp; ATTENTION RESIDUE COST</div>
+<div id="fOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Attention Residue Rule:</strong> Working memory holds roughly 4 chunks at once; batching messages into fixed windows preserves uninterrupted flow for complex engineering and creative breakthroughs.</div></div>
+<p style="text-align:center;font-size:13px"><a href="habit-loop-psychology-lab.html" style="color:#d8b4fe;font-weight:700;text-decoration:none">&larr; Habit Loop Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uF(){const m=+bS.value,sw=+iS.value;bV.textContent=m+' min';iV.textContent=sw+(sw===1?' Switch':' Switches');const lost=Math.min(m*0.85,sw*14),net=Math.round(m-lost),eff=Math.round((net/m)*100);fOut.textContent=`Effective Flow: ${net} / ${m} min (${eff}% Cognitive Efficiency)`;fOut.style.color=eff>=75?'#2dd4bf':'#f59e0b';}uF();</script></body></html>
