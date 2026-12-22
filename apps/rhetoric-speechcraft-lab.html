@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Persuasive Rhetoric, Speechcraft &amp; Copywriting Lab</title>
+<meta name="description" content="Interactive literary and rhetoric arts lab modeling Aristotle's Ethos-Pathos-Logos persuasion triad and live speech/copywriting readability and cadence analysis.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/rhetoric-speechcraft-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--sky:#38bdf8;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#9a3412 55%,#1e3a8a 100%);border:1px solid #f97316;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:start}
+input[type=range],textarea{width:100%;padding:10px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px;font-family:inherit;font-size:14px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#fed7aa;letter-spacing:.08em">NEXUS LITERARY &amp; STORYTELLING ARTS SUITE &bull; RHETORIC &amp; SPEECHCRAFT LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Persuasive Rhetoric, Speechcraft &amp; Copywriting Lab</h1>
+  <p style="margin:0;color:#ffedd5;font-size:14px">From public speeches and startup pitches to high-converting product copy, persuasive language unites credibility (Ethos), human emotion (Pathos), and clear evidence (Logos).</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Aristotelian Persuasion Triad Calibrator (Ethos &bull; Pathos &bull; Logos)</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Ethos (Credibility, Track Record &amp; Proof): <span id="ethosVal" style="color:#38bdf8">80%</span></label>
+      <input type="range" id="ethosSlider" min="10" max="100" step="5" value="80" oninput="updateTriad()">
+
+      <label style="font-size:13px;font-weight:700">Pathos (Story, Empathy &amp; Stakes): <span id="pathosVal" style="color:#fb7185">75%</span></label>
+      <input type="range" id="pathosSlider" min="10" max="100" step="5" value="75" oninput="updateTriad()">
+
+      <label style="font-size:13px;font-weight:700">Logos (Numbers, Logic &amp; Mechanism): <span id="logosVal" style="color:#2dd4bf">85%</span></label>
+      <input type="range" id="logosSlider" min="10" max="100" step="5" value="85" oninput="updateTriad()">
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">PERSUASION BALANCE &amp; AUDIENCE FIT</div>
+        <div id="triadStat" style="font-size:18px;font-weight:800;color:#2dd4bf">80% Balanced Persuasion &bull; Executive &amp; Public Ready</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">RHETORICAL CRAFT RECOMMENDATION</div>
+        <div id="triadNote" style="font-size:13px;color:#cbd5e1">Strong Logos convinces the analytical mind, Pathos sparks action, and Ethos removes skepticism?combining all three turns passive readers into committed supporters.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Live Speech Opening &amp; Copywriting Clarity Analyzer</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Paste Your Speech Opening, Pitch, or Sales Headline</label>
+      <textarea id="copyInput" rows="4" oninput="analyzeCopy()">Every day, families and small businesses lose money to guesswork. We built zero-login tools that turn complex math into clear, instant decisions. Try it free today and see the difference in seconds.</textarea>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CADENCE, WORD COUNT &amp; CLARITY SCORE</div>
+        <div id="copyStat" style="font-size:18px;font-weight:800;color:#2dd4bf">34 Words &bull; 11.3 Words/Sentence (Crisp &amp; Punchy)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">SPEECHCRAFT &amp; COPYWRITING RULE</div>
+        <div style="font-size:13px;color:#cbd5e1">Keeping average sentence length under 15 words and leading with concrete verbs maximizes spoken clarity and audience retention.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="story-narrative-arts-lab.html" style="color:#fcd34d;font-weight:700;text-decoration:none">&larr; Story Arc Lab</a> &bull; <a href="poetry-meter-rhyme-lab.html" style="color:#e9d5ff;font-weight:700;text-decoration:none">Poetics Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+
+<script>
+function updateTriad(){
+  const e = parseInt(document.getElementById('ethosSlider').value, 10);
+  const p = parseInt(document.getElementById('pathosSlider').value, 10);
+  const l = parseInt(document.getElementById('logosSlider').value, 10);
+  document.getElementById('ethosVal').textContent = e + "%";
+  document.getElementById('pathosVal').textContent = p + "%";
+  document.getElementById('logosVal').textContent = l + "%";
+
+  const avg = Math.round((e + p + l) / 3);
+  const st = document.getElementById('triadStat');
+  const nt = document.getElementById('triadNote');
+  if(e >= 65 && p >= 65 && l >= 65){
+    st.textContent = `${avg}% Full-Spectrum Persuasion ? High Trust & Action`;
+    st.style.color = "#2dd4bf";
+    nt.textContent = "All three Aristotelian pillars are strong?ideal for investor pitches, keynote speeches, and high-trust landing pages.";
+  } else if(l > p + 25){
+    st.textContent = `${avg}% Data-Heavy (Logos Dominant)`;
+    st.style.color = "#38bdf8";
+    nt.textContent = "Strong facts and logic, but adding a human story or concrete before/after transformation (Pathos) will double audience engagement.";
+  } else {
+    st.textContent = `${avg}% Developing Persuasion Balance`;
+    st.style.color = "#f59e0b";
+    nt.textContent = "Strengthen whichever pillar sits lowest by adding verified proof (Ethos), vivid stakes (Pathos), or clear numbers (Logos).";
+  }
+}
+
+function analyzeCopy(){
+  const txt = document.getElementById('copyInput').value.trim();
+  const words = txt ? txt.split(/\s+/).length : 0;
+  const sents = txt ? Math.max(1, txt.split(/[.!?]+/).filter(s => s.trim().length > 0).length) : 1;
+  const avgLen = words / sents;
+  const tag = avgLen <= 15 ? "Crisp & Punchy" : (avgLen <= 22 ? "Moderate Academic Flow" : "Dense ? Split Long Sentences");
+  const st = document.getElementById('copyStat');
+  st.textContent = `${words} Words ? ${avgLen.toFixed(1)} Words/Sentence (${tag})`;
+  st.style.color = avgLen <= 16 ? "#2dd4bf" : (avgLen <= 22 ? "#f59e0b" : "#fb7185");
+}
+
+updateTriad();
+analyzeCopy();
+</script>
+</body>
+</html>
