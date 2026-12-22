@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Logical Fallacies, Critical Thinking &amp; Argument Evaluator Lab</title>
+<meta name="description" content="Interactive philosophy, logic, and critical thinking lab testing deductive validity vs soundness and identifying everyday logical fallacies.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/logic-critical-thinking-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#065f46 100%);border:1px solid #38bdf8;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:start}
+select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:13px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:.08em">NEXUS HUMANITIES &amp; PHILOSOPHY SUITE &bull; CRITICAL THINKING &amp; LOGIC LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Logical Fallacies, Critical Thinking &amp; Argument Evaluator Lab</h1>
+  <p style="margin:0;color:#e0f2fe;font-size:14px">Clear thinking protects your time, capital, and peace of mind. Test deductive validity vs. factual soundness and spot hidden reasoning traps in everyday arguments, news, and negotiations.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Deductive Validity vs. Factual Soundness Simulator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Argument Logical Form (Structure)</label>
+      <select id="logicForm" onchange="evalLogic()">
+        <option value="valid" selected>Valid Modus Ponens (If P &rarr; Q; P is true; Therefore Q)</option>
+        <option value="converse">Invalid Affirming the Consequent (If P &rarr; Q; Q is true; Therefore P)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Premise Factual Accuracy</label>
+      <select id="premiseTruth" onchange="evalLogic()">
+        <option value="true" selected>All Starting Premises Are Factually Verified</option>
+        <option value="false">At Least One Starting Premise Is False / Unverified</option>
+      </select>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">PHILOSOPHICAL VERDICT</div>
+        <div id="logicVerdict" style="font-size:18px;font-weight:800;color:#2dd4bf">VALID &amp; SOUND &bull; Conclusion Guaranteed True</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CRITICAL THINKING RULE</div>
+        <div id="logicNote" style="font-size:13px;color:#cbd5e1">An argument is only <strong>Sound</strong> when both its logical structure is valid AND every premise matches reality?if a premise is false, flawless logic still produces a false conclusion.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Everyday Logical Fallacy &amp; Reasoning Trap Detector</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Select Reasoning Trap to Inspect</label>
+      <select id="fallacySelect" onchange="updateFallacy()">
+        <option value="sunk" selected>Sunk Cost Fallacy ("We already spent so much, we can't stop now")</option>
+        <option value="dilemma">False Dilemma ("Either accept this exact offer or lose everything")</option>
+        <option value="posthoc">False Cause / Post Hoc ("B happened after A, so A caused B")</option>
+        <option value="strawman">Straw Man ("Distorting someone's point to attack an easier version")</option>
+        <option value="adhominem">Ad Hominem ("Attacking the speaker instead of the evidence")</option>
+        <option value="bandwagon">Bandwagon Appeal ("Everyone is buying it, so it must be smart")</option>
+      </select>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">WHY THIS TRAP FAILS</div>
+        <div id="fallacyWhy" style="font-size:13px;color:#cbd5e1">Past money or time already spent cannot be recovered?rational decisions depend strictly on future costs and future expected returns.</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CLARIFYING COUNTER-QUESTION TO ASK</div>
+        <div id="fallacyAsk" style="font-size:14px;font-weight:700;color:#f59e0b">"If we were starting fresh today with zero prior spend, would we still invest another Naira into this?"</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="../science.html" style="color:#38bdf8;font-weight:700;text-decoration:none">16 Science Labs</a> &bull; <a href="../arts.html" style="color:#fda4af;font-weight:700;text-decoration:none">13 Arts Labs</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+
+<script>
+function evalLogic(){
+  const form = document.getElementById('logicForm').value;
+  const truth = document.getElementById('premiseTruth').value;
+  const v = document.getElementById('logicVerdict');
+  const n = document.getElementById('logicNote');
+  if(form === 'valid' && truth === 'true'){
+    v.textContent = "VALID & SOUND ? Conclusion Guaranteed True";
+    v.style.color = "#2dd4bf";
+    n.textContent = "Both logical structure and factual premises hold?you can act on this conclusion with high confidence.";
+  } else if(form === 'valid' && truth === 'false'){
+    v.textContent = "VALID STRUCTURE, UNSOUND PREMISE ? Unreliable";
+    v.style.color = "#f59e0b";
+    n.textContent = "The reasoning steps follow logically, but because a starting assumption is false, the conclusion cannot be trusted.";
+  } else {
+    v.textContent = "FORMALLY INVALID ? Logical Leap (Converse Error)";
+    v.style.color = "#fb7185";
+    n.textContent = "Example: 'If it rains, the ground is wet. The ground is wet, therefore it rained'?ignoring sprinklers or a burst pipe.";
+  }
+}
+
+const fallacies = {
+  sunk: {
+    why: "Past money or time already spent cannot be recovered?rational decisions depend strictly on future costs and future expected returns.",
+    ask: ""If we were starting fresh today with zero prior spend, would we still invest another Naira into this?""
+  },
+  dilemma: {
+    why: "Artificially limits complex reality to two extreme options when creative third paths or compromises exist.",
+    ask: ""What third or fourth option exists outside these two extremes?""
+  },
+  posthoc: {
+    why: "Temporal sequence alone does not prove causation?a third hidden variable or coincidence may explain both events.",
+    ask: ""What controlled evidence shows A directly caused B rather than mere timing?""
+  },
+  strawman: {
+    why: "Exaggerating an opponent's position avoids addressing their strongest real argument.",
+    ask: ""Can we summarize their actual strongest point accurately before responding?""
+  },
+  adhominem: {
+    why: "A claim's factual truth depends on evidence and math, independent of who states it.",
+    ask: ""Setting personalities aside, what do the underlying numbers and evidence show?""
+  },
+  bandwagon: {
+    why: "Crowd popularity often reflects marketing or herd momentum rather than intrinsic value or safety.",
+    ask: ""Does this survive first-principles math even if nobody else were doing it?""
+  }
+};
+
+function updateFallacy(){
+  const f = fallacies[document.getElementById('fallacySelect').value];
+  document.getElementById('fallacyWhy').textContent = f.why;
+  document.getElementById('fallacyAsk').textContent = f.ask;
+}
+
+evalLogic();
+updateFallacy();
+</script>
+</body>
+</html>
