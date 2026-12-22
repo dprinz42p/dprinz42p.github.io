@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Three-Point Film Lighting, Color Temperature &amp; Mood Lab</title>
+<meta name="description" content="Interactive cinematography and stage lighting simulator exploring Key-to-Fill contrast ratios (2:1 to 8:1), rim light separation, and 2,700K-6,500K color temperature mood.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/film-lighting-mood-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--sky:#38bdf8;--rose:#fb7185;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#78350f 55%,#1e3a8a 100%);border:1px solid #f59e0b;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:260px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#fcd34d;letter-spacing:.08em">NEXUS MEDIA, FILM &amp; DRAMATIC ARTS SUITE &bull; STUDIO LIGHTING &amp; COLOR GRADING LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Three-Point Film Lighting, Color Temperature (Kelvin) &amp; Mood Lab</h1>
+  <p style="margin:0;color:#fef3c7;font-size:14px">Lighting paints the emotional subtext of every film, YouTube video, and stage play. Shape Key-to-Fill shadow contrast, Rim separation, and Kelvin color temperature live.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Interactive Three-Point Lighting &amp; Kelvin Mood Simulator</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="lightStudioCanvas" width="460" height="260"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Key-to-Fill Lighting Contrast Ratio</label>
+      <select id="contrastRatio" onchange="drawStudio()">
+        <option value="2">2:1 High-Key Bright (Comedy, Commercial &amp; YouTube)</option>
+        <option value="4" selected>4:1 Balanced Narrative (Cinematic Drama &amp; Interview)</option>
+        <option value="8">8:1 Low-Key Chiaroscuro (Thriller, Mystery &amp; Film Noir)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">Color Temperature (Kelvin): <span id="kelvinVal" style="color:#f59e0b">3,400 K (Warm Golden Tungsten)</span></label>
+      <input type="range" id="kelvinSlider" min="2700" max="6500" step="200" value="3400" oninput="drawStudio()">
+
+      <label style="font-size:13px;font-weight:700">Back / Rim Hair Light Separation: <span id="rimVal" style="color:#38bdf8">80%</span></label>
+      <input type="range" id="rimSlider" min="0" max="100" step="10" value="80" oninput="drawStudio()">
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CINEMATIC MOOD &amp; LIGHTING RECIPE</div>
+        <div id="moodNote" style="font-size:13px;color:#cbd5e1">4:1 contrast sculpts natural cheek shadow depth while warm 3,400K key light and strong rim backlight lift the subject cleanly off the background.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="cinema-framing-arts-lab.html" style="color:#fda4af;font-weight:700;text-decoration:none">&larr; Cinematography Framing Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+function drawStudio(){
+  const ratio = parseInt(document.getElementById('contrastRatio').value, 10);
+  const k = parseInt(document.getElementById('kelvinSlider').value, 10);
+  const rim = parseInt(document.getElementById('rimSlider').value, 10);
+
+  const kLabel = k <= 3200 ? "Warm Sunset / Tungsten" : (k <= 4800 ? "Neutral Studio White" : "Cool Daylight / Moonlight Blue");
+  document.getElementById('kelvinVal').textContent = `${k.toLocaleString()} K (${kLabel})`;
+  document.getElementById('rimVal').textContent = rim + "%";
+
+  const c = document.getElementById('lightStudioCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  // Ambient backdrop brightness driven by contrast ratio
+  const bgAlpha = ratio === 2 ? 0.35 : (ratio === 4 ? 0.18 : 0.06);
+  const tint = k <= 3600 ? `rgba(245, 158, 11, ${bgAlpha})` : (k <= 5000 ? `rgba(226, 232, 240, ${bgAlpha})` : `rgba(56, 189, 248, ${bgAlpha})`);
+  ctx.fillStyle = "#060a14"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = tint; ctx.fillRect(0, 0, c.width, c.height);
+
+  const cx = c.width / 2, cy = 135, r = 52;
+
+  // Rim / Backlight halo behind subject
+  if(rim > 0){
+    const rimGrad = ctx.createRadialGradient(cx, cy - 8, r * 0.85, cx, cy - 8, r + 24);
+    rimGrad.addColorStop(0, `rgba(255, 255, 255, ${(rim / 100) * 0.85})`);
+    rimGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.beginPath(); ctx.arc(cx, cy - 8, r + 24, 0, Math.PI * 2);
+    ctx.fillStyle = rimGrad; ctx.fill();
+  }
+
+  // Subject portrait head lit by Key (left) + Fill (right)
+  const keyColor = k <= 3600 ? "#fde68a" : (k <= 5000 ? "#ffffff" : "#bae6fd");
+  const fillColor = ratio === 2 ? "#94a3b8" : (ratio === 4 ? "#334155" : "#090d16");
+  const faceGrad = ctx.createLinearGradient(cx - r, cy - 20, cx + r, cy + 20);
+  faceGrad.addColorStop(0, keyColor);
+  faceGrad.addColorStop(0.55, "#475569");
+  faceGrad.addColorStop(1, fillColor);
+
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = faceGrad; ctx.fill();
+
+  // Labels for Key, Fill, Rim positions
+  ctx.fillStyle = "#fcd34d"; ctx.font = "bold 11px system-ui"; ctx.textAlign = "left";
+  ctx.fillText("KEY LIGHT (100%)", 22, 34);
+  ctx.textAlign = "right"; ctx.fillStyle = "#7dd3fc";
+  ctx.fillText(`FILL LIGHT (${Math.round(100 / ratio)}%)`, c.width - 22, 34);
+  ctx.textAlign = "center"; ctx.fillStyle = "#e2e8f0";
+  ctx.fillText(`RIM BACKLIGHT (${rim}%)`, cx, 24);
+}
+
+drawStudio();
+</script>
+</body>
+</html>
