@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Bayes&apos; Theorem Signal Updating &amp; Base-Rate Reasoning Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/bayes-theorem-updating-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#312e81 55%,#0284c7);border:1px solid #38bdf8;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#7dd3fc">NEXUS MATHEMATICS &amp; PROBABILITY SUITE &bull; BAYESIAN INFERENCE LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Bayes&apos; Theorem Signal Updating &amp; Base-Rate Reasoning Lab</h1>
+<p style="margin:0;color:#e0f2fe;font-size:14px">Update your beliefs mathematically when new evidence arrives?avoiding the Base-Rate Fallacy in medical screening, fraud alerts, and product experiments.</p></div>
+<div class="card">
+<label>Prior Base Rate P(H): <strong id="prV" style="color:#38bdf8">5%</strong></label><input type="range" id="prS" min="1" max="50" step="1" value="5" oninput="uB()">
+<label>Signal Sensitivity P(E|H): <strong id="seV" style="color:#2dd4bf">95%</strong></label><input type="range" id="seS" min="70" max="99" step="1" value="95" oninput="uB()">
+<label>False-Positive Rate P(E|&not;H): <strong id="fpV" style="color:#f59e0b">5%</strong></label><input type="range" id="fpS" min="1" max="20" step="1" value="5" oninput="uB()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">UPDATED POSTERIOR PROBABILITY P(H|E) AFTER POSITIVE SIGNAL</div>
+<div id="bOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Bayesian Base-Rate Rule:</strong> When an event is rare (low prior base rate), even a 95%-accurate test produces substantial false positives unless confirmed by an independent second signal.</div></div>
+<p style="text-align:center;font-size:13px"><a href="monte-carlo-probability-lab.html" style="color:#c7d2fe;font-weight:700;text-decoration:none">&larr; Monte Carlo Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uB(){const p=+prS.value/100,s=+seS.value/100,fp=+fpS.value/100;prV.textContent=Math.round(p*100)+'%';seV.textContent=Math.round(s*100)+'%';fpV.textContent=Math.round(fp*100)+'%';const post=(s*p)/(s*p+fp*(1-p));bOut.textContent=`Posterior Probability: ${(post*100).toFixed(1)}% (${(post/p).toFixed(1)}x Prior Lift)`;}uB();</script></body></html>
