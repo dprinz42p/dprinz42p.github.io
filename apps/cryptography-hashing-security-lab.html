@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Cryptography, SHA-256 Avalanche Hashing &amp; Security Integrity Lab</title>
+<meta name="description" content="Interactive computer science and cybersecurity lab demonstrating real-time SHA-256 cryptographic hashing, the avalanche effect, and password entropy.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/cryptography-hashing-security-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#065f46 55%,#1e3a8a 100%);border:1px solid #14b8a6;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:start}
+input[type=text],input[type=range],select{width:100%;padding:10px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px;font-family:inherit}
+.hash-box{background:#050811;border:1px solid #1e293b;padding:12px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:12px;color:#2dd4bf;word-break:break-all;margin-top:6px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:13px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#5eead4;letter-spacing:.08em">NEXUS COMPUTER SCIENCE &amp; AI ARCHITECTURE SUITE &bull; CRYPTOGRAPHY LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Cryptography, SHA-256 Avalanche Hashing &amp; Integrity Lab</h1>
+  <p style="margin:0;color:#d1fae5;font-size:14px">Modern banking, HTTPS security, software downloads, and blockchain ledgers rely on one-way cryptographic hashes. Change a single letter below and watch the SHA-256 avalanche effect in real time.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Real-Time SHA-256 Hash &amp; Avalanche Effect Simulator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Original Ledger / Message Record</label>
+      <input type="text" id="msgA" value="Nexus Invoice #1042: 29.00 USDC Paid" oninput="computeHashes()">
+      <div style="font-size:11px;color:#94a3b8;font-weight:700">SHA-256 DIGEST A (256-BIT HEX)</div>
+      <div id="hashA" class="hash-box">Computing...</div>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Modified Record (Try Changing 1 Character)</label>
+      <input type="text" id="msgB" value="Nexus Invoice #1042: 29.01 USDC Paid" oninput="computeHashes()">
+      <div style="font-size:11px;color:#94a3b8;font-weight:700">SHA-256 DIGEST B (256-BIT HEX)</div>
+      <div id="hashB" class="hash-box" style="color:#38bdf8">Computing...</div>
+    </div>
+  </div>
+  <div class="stat-box" style="margin-top:12px">
+    <div style="font-size:11px;color:#94a3b8;font-weight:700">AVALANCHE EFFECT BIT-FLIP DIFFERENCE</div>
+    <div id="avalancheStat" style="font-size:18px;font-weight:800;color:#f59e0b">129 of 256 bits flipped (50.4%) &bull; Tamper Instantly Detected</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Passphrase Entropy &amp; Brute-Force Resistance Calculator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Passphrase Character Length: <span id="lenVal" style="color:#2dd4bf">16 characters</span></label>
+      <input type="range" id="lenSlider" min="6" max="28" step="1" value="16" oninput="calcEntropy()">
+
+      <label style="font-size:13px;font-weight:700">Character Pool Complexity</label>
+      <select id="poolSelect" onchange="calcEntropy()">
+        <option value="26">Lowercase Letters Only (26 chars)</option>
+        <option value="62">Letters + Numbers (62 chars)</option>
+        <option value="94" selected>Full Keyboard + Symbols (94 chars)</option>
+      </select>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CRYPTOGRAPHIC ENTROPY (E = L &times; log&#8322; N)</div>
+        <div id="entStat" style="font-size:18px;font-weight:800;color:#2dd4bf">105 Bits of Entropy &bull; Virtually Uncrackable</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CYBERSECURITY HYGIENE RULE</div>
+        <div style="font-size:13px;color:#cbd5e1">Every extra character multiplies search space exponentially?combining a 16+ character passphrase with hardware/app 2FA blocks credential attacks.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="algorithms-complexity-cs-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">&larr; Sorting &amp; Big-O Lab</a> &bull; <a href="neural-network-weights-lab.html" style="color:#d8b4fe;font-weight:700;text-decoration:none">Neural Networks Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+
+<script>
+async function sha256Hex(str){
+  const buf = new TextEncoder().encode(str);
+  const digest = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function countBitDiff(hex1, hex2){
+  let diff = 0;
+  for(let i = 0; i < hex1.length; i++){
+    let xor = parseInt(hex1[i], 16) ^ parseInt(hex2[i], 16);
+    while(xor > 0){ diff += xor & 1; xor >>= 1; }
+  }
+  return diff;
+}
+
+async function computeHashes(){
+  const a = document.getElementById('msgA').value;
+  const b = document.getElementById('msgB').value;
+  const ha = await sha256Hex(a);
+  const hb = await sha256Hex(b);
+  document.getElementById('hashA').textContent = ha;
+  document.getElementById('hashB').textContent = hb;
+  const bits = countBitDiff(ha, hb);
+  const pct = ((bits / 256) * 100).toFixed(1);
+  const st = document.getElementById('avalancheStat');
+  if(bits === 0){
+    st.textContent = "0 of 256 bits flipped (0.0%) ? Exact Match Verified";
+    st.style.color = "#2dd4bf";
+  } else {
+    st.textContent = `${bits} of 256 bits flipped (${pct}%) ? Avalanche Effect Triggered`;
+    st.style.color = "#f59e0b";
+  }
+}
+
+function calcEntropy(){
+  const len = parseInt(document.getElementById('lenSlider').value, 10);
+  const pool = parseInt(document.getElementById('poolSelect').value, 10);
+  document.getElementById('lenVal').textContent = len + " characters";
+  const bits = Math.round(len * Math.log2(pool));
+  const st = document.getElementById('entStat');
+  const grade = bits >= 90 ? "Military-Grade Resilience" : (bits >= 65 ? "Strong Everyday Security" : "Vulnerable to Fast GPU Guessing");
+  st.textContent = `${bits} Bits of Entropy ? ${grade}`;
+  st.style.color = bits >= 90 ? "#2dd4bf" : (bits >= 65 ? "#38bdf8" : "#fb7185");
+}
+
+computeHashes();
+calcEntropy();
+</script>
+</body>
+</html>
