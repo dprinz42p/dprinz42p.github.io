@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Choice Architecture, Default Nudges &amp; Social Proof Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/choice-architecture-nudges-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#065f46 55%,#4c1d95);border:1px solid #14b8a6;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+select{width:100%;padding:9px;border-radius:8px;background:#090f1d;color:#fff;border:1px solid #334155;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#5eead4">NEXUS BEHAVIORAL SCIENCE SUITE &bull; CHOICE ARCHITECTURE LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Choice Architecture, Default Nudges &amp; Social Proof Lab</h1>
+<p style="margin:0;color:#d1fae5;font-size:14px">People rarely choose in a vacuum?how options are framed, ordered, and defaulted shapes follow-through in savings plans, health habits, and ethical product design.</p></div>
+<div class="card">
+<label>Default Option Framing</label><select id="defS" onchange="uN()"><option value="78" selected>Smart Auto-Save / Healthy Default (~78% Base Adoption)</option><option value="24">Manual Multi-Form Opt-In (~24% Base Adoption)</option></select>
+<label>Choice Simplicity &amp; Social Proof Cue</label><select id="socS" onchange="uN()"><option value="14" selected>3 Clear Options + Verified Peer Proof (+14% Lift)</option><option value="0">15+ Cluttered Choices / Choice Overload (+0% Lift)</option></select>
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">PREDICTED FOLLOW-THROUGH &amp; ADOPTION RATE</div>
+<div id="nOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Choice Overload Rule:</strong> Presenting 3 clear, well-structured choices with a beneficial default eliminates decision fatigue and boosts positive follow-through by 3&times; to 4&times;.</div></div>
+<p style="text-align:center;font-size:13px"><a href="habit-loop-psychology-lab.html" style="color:#d8b4fe;font-weight:700;text-decoration:none">&larr; Habit Loop Lab</a> &bull; <a href="cognitive-load-focus-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">Cognitive Focus Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uN(){const rate=Math.min(96,+defS.value + +socS.value);nOut.textContent=`${rate}% Expected Adoption ? `+(rate>=70?'High-Clarity Ethical Nudge':'High Decision Friction');}uN();</script></body></html>
