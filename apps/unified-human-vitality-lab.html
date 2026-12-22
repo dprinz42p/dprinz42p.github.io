@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Unified Human Vitality &amp; Preventive Longevity Lab | Cardio + Hydration + Metabolism</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/unified-human-vitality-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#060a12;color:#f8fafc;max-width:960px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#881337 45%,#065f46 85%);border:1px solid #14b8a6;padding:26px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+.pill{display:inline-block;background:#1e293b;color:#e2e8f0;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;margin:3px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#5eead4">NEXUS GRAND HEALTH SYNTHESIS &bull; CARDIO + HYDRATION + METABOLISM</span>
+<h1 style="margin:6px 0;font-size:26px">Unified Human Vitality &amp; Preventive Longevity Lab</h1>
+<p style="margin:0;color:#d1fae5;font-size:14px">Daily energy and long-term resilience emerge when cardiovascular Zone 2 fitness, electrolyte hydration, and post-meal glucose control align.</p></div>
+<div class="card">
+<label>1. [Cardio] Weekly Zone 2 Aerobic Minutes: <strong id="zV" style="color:#fda4af">150 min</strong></label><input type="range" id="zS" min="0" max="300" step="15" value="150" oninput="uV()">
+<label>2. [Hydration] Daily Water + Electrolyte Adherence: <strong id="hV" style="color:#38bdf8">85%</strong></label><input type="range" id="hS" min="30" max="100" step="5" value="85" oninput="uV()">
+<label>3. [Metabolism] Post-Meal Walk &amp; Fiber Habit Score: <strong id="mV" style="color:#2dd4bf">80%</strong></label><input type="range" id="mS" min="20" max="100" step="5" value="80" oninput="uV()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">COMPOSITE HUMAN VITALITY &amp; LONGEVITY INDEX</div>
+<div id="vOut" style="font-size:19px;font-weight:800;color:#2dd4bf"></div></div></div>
+<div class="card"><a href="cardio-vo2-longevity-lab.html" class="pill">1. Cardio VO&#8322; Max</a><a href="hydration-electrolyte-health-lab.html" class="pill">2. Hydration &amp; Electrolytes</a><a href="metabolic-glucose-health-lab.html" class="pill">3. Metabolic Glucose</a><a href="../index.html" class="pill" style="background:#14b8a6;color:#06201e">Nexus Labs Home &rarr;</a></div>
+<script>function uV(){const z=Math.min(100,(+zS.value/180)*100),h=+hS.value,m=+mS.value;zV.textContent=zS.value+' min';hV.textContent=h+'%';mV.textContent=m+'%';const idx=Math.round((z+h+m)/3);vOut.textContent=`${idx}% Vitality Score ? `+(idx>=75?'Optimal Longevity Trajectory':'Boost Weakest Pillar');}uV();</script></body></html>
