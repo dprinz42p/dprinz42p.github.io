@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Opportunity Cost, Marginal Utility &amp; Compound Leverage Lab</title>
+<meta name="description" content="Interactive economics and capital allocation lab simulating true opportunity cost, compound growth foregone, and diminishing marginal utility curves.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/opportunity-cost-utility-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--sky:#38bdf8;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#78350f 55%,#065f46 100%);border:1px solid #f59e0b;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+canvas{width:100%;height:240px;background:#050811;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:13px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#fcd34d;letter-spacing:.08em">NEXUS ECONOMICS &amp; STRATEGIC DECISION SUITE &bull; OPPORTUNITY COST &amp; LEVERAGE LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Opportunity Cost, Marginal Utility &amp; Compound Leverage Lab</h1>
+  <p style="margin:0;color:#fef3c7;font-size:14px">The true cost of anything is what you give up to get it. Quantify the compound future value foregone by non-productive spending and find the 80/20 Pareto sweet spot before diminishing returns set in.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Opportunity Cost &amp; Compound Capital Foregone Simulator</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Capital Allocation Amount: <span id="capVal" style="color:#f59e0b">$500 / &#8358;750,000</span></label>
+      <input type="range" id="capSlider" min="100" max="5000" step="100" value="500" oninput="calcOpp()">
+
+      <label style="font-size:13px;font-weight:700">Productive Asset Annual Yield: <span id="yldVal" style="color:#2dd4bf">18% / yr</span></label>
+      <input type="range" id="yldSlider" min="8" max="35" step="1" value="18" oninput="calcOpp()">
+
+      <label style="font-size:13px;font-weight:700">Compounding Horizon: <span id="yrVal" style="color:#38bdf8">10 Years</span></label>
+      <input type="range" id="yrSlider" min="3" max="15" step="1" value="10" oninput="calcOpp()">
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">TRUE OPPORTUNITY COST (COMPOUND VALUE FOREGONE)</div>
+        <div id="oppStat" style="font-size:19px;font-weight:800;color:#2dd4bf">$2,617 (5.2&times; Initial Capital)</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CAPITAL ALLOCATION RULE</div>
+        <div style="font-size:13px;color:#cbd5e1">Every unit of capital deployed into solar savings, productive inventory, or high-margin digital assets compounds?whereas impulse consumption locks in permanent opportunity cost.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Diminishing Marginal Utility &amp; 80/20 Pareto Leverage Curve</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="utilCanvas" width="460" height="240"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">Effort / Feature Units Invested: <span id="effVal" style="color:#38bdf8">3 / 10 (High-Leverage Core)</span></label>
+      <input type="range" id="effSlider" min="1" max="10" step="1" value="3" oninput="drawUtil()">
+
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">CUMULATIVE VALUE CAPTURED &amp; MARGINAL GAIN</div>
+        <div id="utilStat" style="font-size:18px;font-weight:800;color:#2dd4bf">76% Value Captured &bull; +16% Marginal Gain</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">PARETO PRINCIPLE INSIGHT</div>
+        <div style="font-size:13px;color:#cbd5e1">The first 20%&ndash;30% of focused effort captures ~75%&ndash;80% of real-world utility; beyond unit 7, marginal gains flatten rapidly while complexity costs rise.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="supply-demand-economics-lab.html" style="color:#fcd34d;font-weight:700;text-decoration:none">&larr; Supply &amp; Demand Lab</a> &bull; <a href="game-theory-strategy-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">Game Theory Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+
+<script>
+function calcOpp(){
+  const cap = parseInt(document.getElementById('capSlider').value, 10);
+  const r = parseInt(document.getElementById('yldSlider').value, 10) / 100;
+  const yrs = parseInt(document.getElementById('yrSlider').value, 10);
+  document.getElementById('capVal').innerHTML = `$${cap.toLocaleString()} / &#8358;${(cap * 1500).toLocaleString()}`;
+  document.getElementById('yldVal').textContent = Math.round(r * 100) + "% / yr";
+  document.getElementById('yrVal').textContent = yrs + " Years";
+
+  const fv = cap * Math.pow(1 + r, yrs);
+  const mult = fv / cap;
+  document.getElementById('oppStat').textContent = `$${Math.round(fv).toLocaleString()} (${mult.toFixed(1)}x Initial Capital)`;
+}
+
+function drawUtil(){
+  const u = parseInt(document.getElementById('effSlider').value, 10);
+  const valAt = x => Math.round(100 * (1 - Math.exp(-0.48 * x)));
+  const totalV = valAt(u);
+  const margV = totalV - valAt(u - 1);
+  document.getElementById('effVal').textContent = `${u} / 10`;
+  document.getElementById('utilStat').textContent = `${totalV}% Value Captured ? +${margV}% Marginal Gain`;
+
+  const c = document.getElementById('utilCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(40, 20); ctx.lineTo(40, 210); ctx.lineTo(430, 210); ctx.stroke();
+
+  ctx.beginPath(); ctx.strokeStyle = "#14b8a6"; ctx.lineWidth = 3;
+  for(let x = 0; x <= 10; x += 0.2){
+    const px = 40 + (x / 10) * 380;
+    const py = 210 - (valAt(x) / 100) * 175;
+    if(x === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  const cx = 40 + (u / 10) * 380;
+  const cy = 210 - (totalV / 100) * 175;
+  ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+  ctx.fillStyle = "#f59e0b"; ctx.fill();
+}
+
+calcOpp();
+drawUtil();
+</script>
+</body>
+</html>
