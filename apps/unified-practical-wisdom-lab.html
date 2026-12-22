@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Unified Practical Wisdom &amp; Decision Architecture Lab | Logic + Ethics + Stoicism</title>
+<meta name="description" content="Grand synthesis humanities and philosophy lab uniting Logical Soundness, Ethical Integrity, and Stoic Controllable Action into a live Decision Compass.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/unified-practical-wisdom-lab.html">
+<style>
+:root{--bg:#060a12;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--sky:#38bdf8;--amber:#f59e0b;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:1000px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 45%,#065f46 80%,#78350f 100%);border:1px solid #38bdf8;padding:28px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+canvas{width:100%;height:250px;background:#04070e;border:1px solid #1e293b;border-radius:14px;display:block}
+input[type=range],select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.pillar{background:#090f1d;border:1px solid #1e293b;padding:14px;border-radius:12px}
+.nav-pill{display:inline-block;background:#1e293b;color:#e2e8f0;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;margin:3px}
+.nav-pill:hover{background:#38bdf8;color:#061224}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:.08em">NEXUS GRAND HUMANITIES SYNTHESIS &bull; LOGIC + ETHICS + STOIC WISDOM</span>
+  <h1 style="margin:6px 0 8px;font-size:27px">Unified Practical Wisdom &amp; Decision Architecture Lab</h1>
+  <p style="margin:0;color:#e0f2fe;font-size:14px">Wise decisions pass three tests simultaneously: they rest on verified facts (Logic), treat people fairly (Ethics), and focus 100% on controllable execution (Stoicism). Stress-test any decision below.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Three-Pillar Decision Compass &amp; Wisdom Stress-Test</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="compassCanvas" width="440" height="250"></canvas>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">1. [Logic] Evidence &amp; First-Principles Soundness: <span id="lVal" style="color:#38bdf8">8 / 10</span></label>
+      <input type="range" id="lSlider" min="1" max="10" step="1" value="8" oninput="updateWisdom()">
+
+      <label style="font-size:13px;font-weight:700">2. [Ethics] Fairness, Honesty &amp; Stakeholder Trust: <span id="eVal" style="color:#c084fc">9 / 10</span></label>
+      <input type="range" id="eSlider" min="1" max="10" step="1" value="9" oninput="updateWisdom()">
+
+      <label style="font-size:13px;font-weight:700">3. [Stoicism] Focus on Controllable Action: <span id="sVal" style="color:#2dd4bf">9 / 10</span></label>
+      <input type="range" id="sSlider" min="1" max="10" step="1" value="9" oninput="updateWisdom()">
+
+      <div class="pillar">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">COMPOSITE PRACTICAL WISDOM RATING</div>
+        <div id="wStat" style="font-size:18px;font-weight:800;color:#2dd4bf">87% High-Clarity Decision &bull; Ready for Action</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="pillar" style="border-top:3px solid #38bdf8">
+      <div style="font-size:11px;font-weight:800;color:#7dd3fc">PILLAR 1: LOGIC</div>
+      <div id="pLogic" style="font-size:13px;color:#cbd5e1;margin-top:4px">Premises checked against base-rate math with zero sunk-cost traps.</div>
+    </div>
+    <div class="pillar" style="border-top:3px solid #a855f7">
+      <div style="font-size:11px;font-weight:800;color:#d8b4fe">PILLAR 2: ETHICS</div>
+      <div id="pEthics" style="font-size:13px;color:#cbd5e1;margin-top:4px">Transparent, fair, and sustainable across Utilitarian, Duty, and Virtue lenses.</div>
+    </div>
+    <div class="pillar" style="border-top:3px solid #14b8a6">
+      <div style="font-size:11px;font-weight:800;color:#5eead4">PILLAR 3: STOICISM</div>
+      <div id="pStoic" style="font-size:13px;color:#cbd5e1;margin-top:4px">Energy directed strictly toward execution rather than uncontrollable noise.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:18px">Explore All Humanities &amp; Philosophy Labs</h2>
+  <div>
+    <a href="logic-critical-thinking-lab.html" class="nav-pill">1. Logical Fallacies &amp; Critical Thinking</a>
+    <a href="decision-ethics-philosophy-lab.html" class="nav-pill">2. Moral &amp; Decision Ethics Dilemmas</a>
+    <a href="stoic-wisdom-biases-lab.html" class="nav-pill">3. Stoic Resilience &amp; Cognitive Biases</a>
+    <a href="../science.html" class="nav-pill">16 Science Labs &rarr;</a>
+    <a href="../arts.html" class="nav-pill">13 Arts Labs &rarr;</a>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">&larr; Back to Nexus Labs Home</a></p>
+
+<script>
+function updateWisdom(){
+  const l = parseInt(document.getElementById('lSlider').value, 10);
+  const e = parseInt(document.getElementById('eSlider').value, 10);
+  const s = parseInt(document.getElementById('sSlider').value, 10);
+  document.getElementById('lVal').textContent = l + " / 10";
+  document.getElementById('eVal').textContent = e + " / 10";
+  document.getElementById('sVal').textContent = s + " / 10";
+
+  const pct = Math.round(((l + e + s) / 30) * 100);
+  const st = document.getElementById('wStat');
+  st.textContent = `${pct}% Practical Wisdom Alignment ? ` + (pct >= 75 ? "High-Clarity Decision" : (pct >= 50 ? "Refine Weakest Pillar" : "Pause & Re-Evaluate"));
+  st.style.color = pct >= 75 ? "#2dd4bf" : (pct >= 50 ? "#f59e0b" : "#fb7185");
+
+  const c = document.getElementById('compassCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  const cx = c.width / 2, cy = c.height / 2 + 6, maxR = 88;
+  // Concentric rings
+  [0.33, 0.66, 1.0].forEach(f => {
+    ctx.beginPath(); ctx.arc(cx, cy, maxR * f, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.25)"; ctx.lineWidth = 1; ctx.stroke();
+  });
+
+  // Triangle vertices for Logic (top), Ethics (bottom-left), Stoicism (bottom-right)
+  const p1 = {x: cx, y: cy - (l / 10) * maxR};
+  const p2 = {x: cx - Math.cos(Math.PI / 6) * (e / 10) * maxR, y: cy + Math.sin(Math.PI / 6) * (e / 10) * maxR};
+  const p3 = {x: cx + Math.cos(Math.PI / 6) * (s / 10) * maxR, y: cy + Math.sin(Math.PI / 6) * (s / 10) * maxR};
+
+  ctx.beginPath();
+  ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(20, 184, 166, 0.28)";
+  ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 2.5;
+  ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = "#7dd3fc"; ctx.font = "bold 11px system-ui"; ctx.textAlign = "center";
+  ctx.fillText("LOGIC", cx, cy - maxR - 10);
+  ctx.fillText("ETHICS", cx - maxR - 14, cy + maxR * 0.65);
+  ctx.fillText("STOICISM", cx + maxR + 18, cy + maxR * 0.65);
+}
+
+updateWisdom();
+</script>
+</body>
+</html>
