@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Stoic Resilience, Cognitive Biases &amp; Practical Wisdom Lab</title>
+<meta name="description" content="Interactive philosophy and psychology lab applying the Stoic Dichotomy of Control and first-principles mental models to overcome cognitive biases.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/stoic-wisdom-biases-lab.html">
+<style>
+:root{--bg:#070c14;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--amber:#f59e0b;--sky:#38bdf8;--purple:#a855f7;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:980px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#065f46 55%,#78350f 100%);border:1px solid #10b981;padding:26px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:start}
+select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:5px 0 12px}
+.stat-box{background:#090f1d;border:1px solid #1e293b;padding:13px;border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#6ee7b7;letter-spacing:.08em">NEXUS HUMANITIES &amp; PHILOSOPHY SUITE &bull; STOICISM &amp; MENTAL MODELS LAB</span>
+  <h1 style="margin:6px 0 8px;font-size:26px">Stoic Resilience, Cognitive Biases &amp; Practical Wisdom Lab</h1>
+  <p style="margin:0;color:#d1fae5;font-size:14px">Calm, decisive builders separate what they can directly control from external noise?and use structured mental models to outsmart automatic cognitive blind spots.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">1. Stoic Dichotomy of Control &amp; Energy Redirector</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Select Real-World Pressure or Uncertainty</label>
+      <select id="stoicCase" onchange="updateStoic()">
+        <option value="market" selected>Currency / Market Volatility &amp; Inflation Shifts</option>
+        <option value="client">Slow Client Replies or Delayed Project Approval</option>
+        <option value="exam">High-Stakes Exam, Pitch, or Launch Nerves</option>
+        <option value="critics">Unfair Criticism or Social Comparison Noise</option>
+      </select>
+    </div>
+    <div>
+      <div class="stat-box" style="border-left:3px solid #fb7185">
+        <div style="font-size:11px;color:#fda4af;font-weight:800">OUTSIDE YOUR CONTROL (RELEASE WORRY)</div>
+        <div id="outCtrl" style="font-size:13px;color:#cbd5e1">Macro central bank rates, global commodity swings, and other people's immediate reaction speed.</div>
+      </div>
+      <div class="stat-box" style="border-left:3px solid #14b8a6">
+        <div style="font-size:11px;color:#2dd4bf;font-weight:800">100% IN YOUR CONTROL (CHANNEL ENERGY HERE)</div>
+        <div id="inCtrl" style="font-size:14px;font-weight:700;color:#f8fafc">Your cost structure, multi-currency pricing, cash buffer discipline, and daily skill execution.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">2. Cognitive Bias &amp; First-Principles Mental Model Antidotes</h2>
+  <div class="grid2">
+    <div>
+      <label style="font-size:13px;font-weight:700">Select Cognitive Bias to Counter</label>
+      <select id="biasSelect" onchange="updateBias()">
+        <option value="confirm" selected>Confirmation Bias (Seeking only evidence that agrees with us)</option>
+        <option value="planning">Planning Fallacy (Underestimating time, cost, and friction)</option>
+        <option value="loss">Loss Aversion (Fearing small losses 2&times; more than equal gains)</option>
+        <option value="avail">Availability Heuristic (Overweighting vivid recent headlines)</option>
+        <option value="status">Status Quo Bias (Sticking with broken habits out of familiarity)</option>
+      </select>
+    </div>
+    <div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">MENTAL MODEL ANTIDOTE</div>
+        <div id="modelTitle" style="font-size:16px;font-weight:800;color:#f59e0b">Red-Team Disconfirmation &amp; Steelmanning</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700">PRACTICAL EXECUTION STEP</div>
+        <div id="modelStep" style="font-size:13px;color:#cbd5e1">Write down the top 3 reasons your current plan could fail?and solve those edge cases before committing resources.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="logic-critical-thinking-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">&larr; Logic Lab</a> &bull; <a href="decision-ethics-philosophy-lab.html" style="color:#c7d2fe;font-weight:700;text-decoration:none">Decision Ethics Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+
+<script>
+const stoicMap = {
+  market: {
+    out: "Macro central bank rates, exchange rate swings, and competitor pricing.",
+    inc: "Your unit profit margins, zero-waste inventory, multi-currency pricing, and daily shipping velocity."
+  },
+  client: {
+    out: "When a prospect checks their inbox or clears internal budget approvals.",
+    inc: "Clarity of your 1-page offer, live interactive demos, async intake links, and shipping new value every session."
+  },
+  exam: {
+    out: "The exact exam questions chosen or how other candidates perform.",
+    inc: "Active-recall practice reps, calm breathing, structured problem breakdown, and thorough rest."
+  },
+  critics: {
+    out: "Unsolicited opinions from spectators who aren't building in the arena.",
+    inc: "Taking useful technical feedback calmly while keeping your focus locked on real users and craft quality."
+  }
+};
+
+const biasMap = {
+  confirm: {
+    title: "Pre-Mortem & Steelman Disconfirmation",
+    step: "Ask: 'Suppose this project failed 6 months from now?what was the single biggest cause?' Then engineer against it today."
+  },
+  planning: {
+    title: "Reference-Class Forecasting + 30% Buffer",
+    step: "Anchor estimates on real past builds rather than best-case optimism, and build modular MVPs that ship fast."
+  },
+  loss: {
+    title: "Asymmetric Downside-Capped Experiments",
+    step: "Keep downside risk tiny and reversible while preserving unlimited upside?turning fear into calm experimentation."
+  },
+  avail: {
+    title: "Base-Rate & Long-Horizon Data Check",
+    step: "Zoom out from dramatic single stories to 5-year averages and underlying unit math before changing strategy."
+  },
+  status: {
+    title: "Zero-Based Clean-Slate Reset",
+    step: "Ask: 'If I were designing this workflow from scratch today with zero legacy baggage, how would I build it?'"
+  }
+};
+
+function updateStoic(){
+  const s = stoicMap[document.getElementById('stoicCase').value];
+  document.getElementById('outCtrl').textContent = s.out;
+  document.getElementById('inCtrl').textContent = s.inc;
+}
+
+function updateBias(){
+  const b = biasMap[document.getElementById('biasSelect').value];
+  document.getElementById('modelTitle').textContent = b.title;
+  document.getElementById('modelStep').textContent = b.step;
+}
+
+updateStoic();
+updateBias();
+</script>
+</body>
+</html>
