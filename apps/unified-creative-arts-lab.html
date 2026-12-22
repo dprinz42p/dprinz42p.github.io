@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Unified Creative Arts Studio Lab | Visual + Music + Literature + Cinema</title>
+<meta name="description" content="Grand synthesis creative arts simulator uniting Visual Color & Lighting, Web Audio Music Harmony, Story Arc Tension, and Cinema Framing in one live studio.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/unified-creative-arts-lab.html">
+<style>
+:root{--bg:#060a12;--card:#0f172a;--border:#1e293b;--accent:#14b8a6;--rose:#f43f5e;--amber:#f59e0b;--purple:#a855f7;--sky:#38bdf8;--text:#f8fafc;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:1020px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#881337 35%,#4c1d95 70%,#0369a1 100%);border:1px solid #f43f5e;padding:28px;border-radius:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:center}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+canvas{width:100%;height:260px;background:#04070e;border:1px solid #1e293b;border-radius:14px;display:block}
+select{width:100%;padding:9px;border-radius:9px;border:1px solid #334155;background:#090f1d;color:#fff;box-sizing:border-box;margin:4px 0 11px}
+.btn{background:var(--accent);color:#06201e;border:none;padding:10px 15px;border-radius:9px;font-weight:800;cursor:pointer;font-size:12px;margin-top:6px}
+.pillar{background:#090f1d;border:1px solid #1e293b;padding:14px;border-radius:12px}
+.nav-pill{display:inline-block;background:#1e293b;color:#e2e8f0;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;margin:3px}
+.nav-pill:hover{background:#f43f5e;color:#fff}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span style="font-size:11px;font-weight:800;color:#fda4af;letter-spacing:.08em">NEXUS GRAND SYNTHESIS &bull; VISUAL + MUSIC + LITERATURE + CINEMA</span>
+  <h1 style="margin:6px 0 8px;font-size:27px">Unified Creative Arts Studio Lab: How All Four Arts Move Humanity</h1>
+  <p style="margin:0;color:#ffe4e6;font-size:14px">Great cinema, music videos, games, and live theatre fuse Visual Composition, Musical Harmony, Story Tension, and Cinematography into one emotional experience. Direct and audition a unified scene below.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:19px">Multi-Sensory Creative Direction &amp; Live Scene Synthesizer</h2>
+  <div class="grid2">
+    <div>
+      <canvas id="artsCanvas" width="460" height="260"></canvas>
+      <button class="btn" onclick="auditionSceneAudio()">Audition Scene Musical Chord &amp; Pulse</button>
+    </div>
+    <div>
+      <label style="font-size:13px;font-weight:700">1. [Visual + Lighting] Palette &amp; Kelvin Atmosphere</label>
+      <select id="visMood" onchange="updateArtsUnity()">
+        <option value="golden" selected>Warm Golden Sunset (3,200K Amber &amp; Rose Harmony)</option>
+        <option value="cyber">Neon Electric Night (Triadic Magenta &amp; Cyan)</option>
+        <option value="emerald">Lush Daylight Sanctuary (5,400K Emerald &amp; Teal)</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">2. [Music + Sonic] Harmonic Scale &amp; Groove</label>
+      <select id="musMood" onchange="updateArtsUnity()">
+        <option value="major" selected>Uplifting Major / Afropop I&ndash;V&ndash;vi&ndash;IV Progression</option>
+        <option value="minor">Dramatic Natural Minor i&ndash;VI&ndash;III&ndash;VII Tension</option>
+        <option value="pentatonic">Soulful Highlife Pentatonic Reflection</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">3. [Literature] Narrative Story Beat</label>
+      <select id="litBeat" onchange="updateArtsUnity()">
+        <option value="inciting">Act I: Inciting Call to Adventure</option>
+        <option value="midpoint" selected>Act II: Midpoint Revelation &amp; Rising Stakes</option>
+        <option value="climax">Act III: Heroic Climax &amp; Transformation</option>
+      </select>
+
+      <label style="font-size:13px;font-weight:700">4. [Cinema] Viewfinder Aspect Ratio</label>
+      <select id="camRatio" onchange="updateArtsUnity()">
+        <option value="239" selected>2.39:1 Anamorphic Widescreen Cinema</option>
+        <option value="169">16:9 Narrative HD Broadcast</option>
+        <option value="916">9:16 Vertical Creator Frame</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid4">
+    <div class="pillar" style="border-top:3px solid #f43f5e">
+      <div style="font-size:11px;font-weight:800;color:#fda4af">VISUAL &amp; SPATIAL</div>
+      <div id="visOut" style="font-size:14px;font-weight:700;margin-top:4px">Golden Ratio 3,200K Glow</div>
+      <div style="font-size:12px;color:#94a3b8;margin-top:4px">Guides the viewer's eye through color contrast and focal geometry.</div>
+    </div>
+    <div class="pillar" style="border-top:3px solid #a855f7">
+      <div style="font-size:11px;font-weight:800;color:#d8b4fe">MUSIC &amp; SONIC</div>
+      <div id="musOut" style="font-size:14px;font-weight:700;margin-top:4px">Major Triad Harmonic Lift</div>
+      <div style="font-size:12px;color:#94a3b8;margin-top:4px">Sets emotional pulse through frequency ratios and syncopation.</div>
+    </div>
+    <div class="pillar" style="border-top:3px solid #f59e0b">
+      <div style="font-size:11px;font-weight:800;color:#fcd34d">LITERATURE &amp; STORY</div>
+      <div id="litOut" style="font-size:14px;font-weight:700;margin-top:4px">Act II Midpoint Stakes</div>
+      <div style="font-size:12px;color:#94a3b8;margin-top:4px">Anchors every frame and lyric in character motivation and conflict.</div>
+    </div>
+    <div class="pillar" style="border-top:3px solid #14b8a6">
+      <div style="font-size:11px;font-weight:800;color:#5eead4">CINEMA &amp; MEDIA</div>
+      <div id="camOut" style="font-size:14px;font-weight:700;margin-top:4px">2.39:1 Widescreen Scope</div>
+      <div style="font-size:12px;color:#94a3b8;margin-top:4px">Unites framing, lighting, and cut pacing into a living story.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:18px">Explore All 12 Individual Nexus Arts Labs</h2>
+  <div>
+    <a href="visual-color-arts-lab.html" class="nav-pill">1. Color &amp; Typography Lab</a>
+    <a href="perspective-light-arts-lab.html" class="nav-pill">2. Perspective &amp; Chiaroscuro</a>
+    <a href="spatial-architecture-arts-lab.html" class="nav-pill">3. Architecture &amp; Geometry</a>
+    <a href="music-sonic-arts-lab.html" class="nav-pill">4. Scales &amp; Polyrhythms</a>
+    <a href="vocal-pitch-ear-lab.html" class="nav-pill">5. Vocal Pitch &amp; Ear Training</a>
+    <a href="acoustic-mix-eq-lab.html" class="nav-pill">6. Acoustics &amp; Studio EQ</a>
+    <a href="story-narrative-arts-lab.html" class="nav-pill">7. Story Arc &amp; Archetypes</a>
+    <a href="poetry-meter-rhyme-lab.html" class="nav-pill">8. Poetic Meter &amp; Rhyme</a>
+    <a href="rhetoric-speechcraft-lab.html" class="nav-pill">9. Rhetoric &amp; Speechcraft</a>
+    <a href="cinema-framing-arts-lab.html" class="nav-pill">10. Cinematography Framing</a>
+    <a href="film-lighting-mood-lab.html" class="nav-pill">11. Film Lighting &amp; Mood</a>
+    <a href="film-editing-pacing-lab.html" class="nav-pill">12. Film Editing &amp; Pacing</a>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b"><a href="../science.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; 16 Science Labs Portal</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Back to Nexus Labs Home &rarr;</a></p>
+
+<script>
+const canvas = document.getElementById('artsCanvas');
+const ctx = canvas.getContext('2d');
+let phase = 0;
+
+function updateArtsUnity(){
+  const vis = document.getElementById('visMood').value;
+  const mus = document.getElementById('musMood').value;
+  const lit = document.getElementById('litBeat').value;
+  const cam = document.getElementById('camRatio').value;
+
+  document.getElementById('visOut').textContent = vis === 'golden' ? "Golden Ratio 3,200K Glow" : (vis === 'cyber' ? "Neon Triadic Contrast" : "5,400K Emerald Sanctuary");
+  document.getElementById('musOut').textContent = mus === 'major' ? "Major Triad Harmonic Lift" : (mus === 'minor' ? "Minor Dramatic Tension" : "Pentatonic Folk Resonance");
+  document.getElementById('litOut').textContent = lit === 'inciting' ? "Act I Inciting Hook" : (lit === 'midpoint' ? "Act II Midpoint Stakes" : "Act III Heroic Climax");
+  document.getElementById('camOut').textContent = cam === '239' ? "2.39:1 Widescreen Scope" : (cam === '169' ? "16:9 Narrative HD" : "9:16 Vertical Frame");
+}
+
+function drawScene(){
+  const vis = document.getElementById('visMood').value;
+  const lit = document.getElementById('litBeat').value;
+  const cam = document.getElementById('camRatio').value;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const palettes = {
+    golden: ["#451a03", "#be123c", "#f59e0b"],
+    cyber: ["#1e1b4b", "#86198f", "#38bdf8"],
+    emerald: ["#064e3b", "#0f766e", "#2dd4bf"]
+  };
+  const [c1, c2, c3] = palettes[vis];
+
+  const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+  grad.addColorStop(0, c1); grad.addColorStop(1, c2);
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Golden Ratio focal orb + harmonic wave
+  const fx = canvas.width * 0.618, fy = canvas.height * 0.382;
+  ctx.beginPath(); ctx.arc(fx, fy, 26 + Math.sin(phase) * 3, 0, Math.PI * 2);
+  ctx.fillStyle = c3; ctx.fill();
+
+  const amp = lit === 'inciting' ? 16 : (lit === 'midpoint' ? 28 : 42);
+  ctx.beginPath(); ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = 2.5;
+  for(let x = 0; x <= canvas.width; x += 4){
+    const y = canvas.height * 0.68 + Math.sin(x * 0.03 + phase) * amp;
+    if(x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Cinema aspect ratio mattes
+  ctx.fillStyle = "#03050a";
+  if(cam === '239'){
+    ctx.fillRect(0, 0, canvas.width, 36);
+    ctx.fillRect(0, canvas.height - 36, canvas.width, 36);
+  } else if(cam === '916'){
+    ctx.fillRect(0, 0, 155, canvas.height);
+    ctx.fillRect(canvas.width - 155, 0, 155, canvas.height);
+  }
+
+  phase += 0.04;
+  requestAnimationFrame(drawScene);
+}
+
+function auditionSceneAudio(){
+  const mus = document.getElementById('musMood').value;
+  const ac = new (window.AudioContext || window.webkitAudioContext)();
+  const root = 261.63;
+  const notes = mus === 'minor' ? [0, 3, 7, 12] : (mus === 'pentatonic' ? [0, 4, 7, 9] : [0, 4, 7, 12]);
+  notes.forEach((semi, i) => {
+    const osc = ac.createOscillator(), g = ac.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(root * Math.pow(2, semi / 12), ac.currentTime + i * 0.14);
+    g.gain.setValueAtTime(0.13, ac.currentTime + i * 0.14);
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + i * 0.14 + 0.7);
+    osc.connect(g); g.connect(ac.destination);
+    osc.start(ac.currentTime + i * 0.14); osc.stop(ac.currentTime + i * 0.14 + 0.72);
+  });
+}
+
+updateArtsUnity();
+drawScene();
+</script>
+</body>
+</html>
