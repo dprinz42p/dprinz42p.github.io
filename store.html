@@ -105,5 +105,23 @@ TX Hash: ${tx}`);
 }
 </script>
 
-</body>
+<script>
+window.verifyAndClaimUsdc = async function() {
+  const tx = (document.getElementById('txHashInput')?.value || '').trim();
+  const brand = (document.getElementById('buyerEmailOrBrand')?.value || 'Client').trim();
+  const el = document.getElementById('txStatus');
+  if (!/^0x([A-Fa-f0-9]{64})$/.test(tx)) { if (el) { el.textContent = 'Invalid 66-character Base Mainnet TX hash.'; el.style.color = '#fb7185'; } return; }
+  if (el) { el.textContent = 'Querying mainnet.base.org RPC receipt...'; el.style.color = '#38bdf8'; }
+  let statusNote = 'RPC Pending ? Manual Verification Required';
+  try {
+    const r = await fetch('https://base.org', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_getTransactionReceipt',params:[tx]}) });
+    const j = await r.json();
+    if (j?.result?.status === '0x1') statusNote = 'Base RPC Receipt Confirmed (Block ' + parseInt(j.result.blockNumber, 16) + ') ? Pending Recipient/Amount Audit';
+    else if (j?.result?.status === '0x0') { if (el) { el.textContent = 'Transaction reverted on-chain (0x0).'; el.style.color = '#fb7185'; } return; }
+  } catch (e) {}
+  const ticket = 'NX-' + Math.floor(100000 + Math.random() * 900000);
+  if (el) { el.textContent = statusNote + ' | Ticket: ' + ticket; el.style.color = '#2dd4bf'; }
+  window.open('https://wa.me?text=' + encodeURIComponent(`Nexus Bundle Claim\nTicket: ${ticket}\nBrand/Email: ${brand}\nStatus: ${statusNote}\nTX: ${tx}`), '_blank');
+};
+</script></body>
 </html>
