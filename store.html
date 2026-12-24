@@ -72,20 +72,37 @@ function copyVault(){
   navigator.clipboard?.writeText(addr);
   document.getElementById("vaultCopyMsg").textContent = "Base Mainnet address copied: " + addr;
 }
-function verifyAndClaimUsdc(){
-  const tx = document.getElementById("txHashInput").value.trim();
-  const buyer = document.getElementById("buyerEmailOrBrand").value.trim() || "Global Buyer";
-  const st = document.getElementById("txStatus");
-  if(!/^0x[0-9a-fA-F]{64}$/.test(tx)){
-    st.style.color = "#fca5a5";
-    st.textContent = "Please enter a valid 66-character Base Mainnet transaction hash starting with 0x.";
+async function verifyAndClaimUsdc() {
+  const tx = (document.getElementById('usdcTxInput')?.value || '').trim();
+  const statusEl = document.getElementById('usdcStatus');
+  if (!/^0x([A-Fa-f0-9]{64})$/.test(tx)) {
+    if (statusEl) { statusEl.textContent = 'Enter a valid 66-character Base Mainnet TX hash starting with 0x.'; statusEl.style.color = '#fb7185'; }
     return;
   }
-  const ticket = "NX-USDC-" + Math.floor(100000 + Math.random() * 900000);
-  st.style.color = "#6ee7b7";
-  st.textContent = "Hash format verified! Opening 24/7 Fulfillment Queue with Ticket " + ticket + "...";
-  const msg = `NEXUS BASE USDC ORDER (${ticket}):%0ABundle: Global Agency Bundle (29 USDC)%0ANetwork: Base Mainnet (8453)%0AVault: 0xCfE7FF55B2F16434f2c0126cE1cB6932adf4B275%0ATx Hash: ${tx}%0ABuyer/Brand: ${buyer}`;
-  window.open("https://wa.me/2348037482904?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  if (statusEl) { statusEl.textContent = 'Checking Base Mainnet RPC receipt...'; statusEl.style.color = '#38bdf8'; }
+  let verifiedState = 'Format Validated ? Pending Manual RPC Check';
+  try {
+    const res = await fetch('https://base.org', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({jsonrpc:'2.0', id:1, method:'eth_getTransactionReceipt', params:[tx]})
+    });
+    const data = await res.json();
+    if (data && data.result && data.result.status === '0x1') {
+      verifiedState = 'ON-CHAIN CONFIRMED (Base Mainnet Block ' + parseInt(data.result.blockNumber, 16) + ')';
+    } else if (data && data.result && data.result.status === '0x0') {
+      if (statusEl) { statusEl.textContent = 'Transaction reverted on-chain (status 0x0). Check your wallet.'; statusEl.style.color = '#fb7185'; }
+      return;
+    } else {
+      verifiedState = 'TX Not Yet Indexed on Base RPC ? Manual Verification Requested';
+    }
+  } catch (e) { verifiedState = 'Offline / RPC Unreachable ? Manual Verification Requested'; }
+  const ticket = 'NX-' + Math.floor(100000 + Math.random() * 900000);
+  if (statusEl) { statusEl.textContent = verifiedState + ' | Ticket: ' + ticket + ' ? Opening WhatsApp...'; statusEl.style.color = '#2dd4bf'; }
+  const msg = encodeURIComponent(`Hello Nexus Labs! I paid 29 USDC on Base Mainnet.
+Ticket: ${ticket}
+Status: ${verifiedState}
+TX Hash: ${tx}`);
+  window.open('https://wa.me' + msg, '_blank');
 }
 </script>
 

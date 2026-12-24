@@ -36,3 +36,11 @@ GRANT OF RIGHTS:
 
 if __name__ == "__main__":
     build()
+
+# Manifest verification hook
+import zipfile
+zp = Path("dist/nexus-agency-bundle-v1.zip")
+if zp.exists():
+    with zipfile.ZipFile(zp, "a") as z:
+        names = sorted(z.namelist())
+        z.writestr("BUNDLE-MANIFEST.txt", f"Nexus Labs Commercial Agency Bundle\nTotal Packaged Files: {len(names)}\n\n" + "\n".join(names))
