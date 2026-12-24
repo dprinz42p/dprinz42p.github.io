@@ -1,3 +1,5 @@
+> **Nexus ? useful technology, accessible to everyone.**
+
 # Nexus Labs  Resource & Scarcity Optimization Calculators
 
 An open-source, zero-dependency suite of **37+ multi-currency web calculators** engineered to eliminate energy, financial, agricultural, construction, and SME resource waste.

@@ -1,46 +1,20 @@
-import zipfile
+import hashlib, zipfile
 from pathlib import Path
-from datetime import date
 
 def build():
-    dist = Path("dist")
-    dist.mkdir(exist_ok=True)
-    zip_path = dist / "nexus-agency-bundle-v1.zip"
-
-    license_txt = f"""NEXUS LABS COMMERCIAL WHITE-LABEL & AGENCY LICENSE
-Issued: {date.today().isoformat()}
-Author: Alugbara Prince (Nexus Labs)
-
-GRANT OF RIGHTS:
-1. Unlimited Client Deployments: You may customize, rebrand, and deploy the included HTML5 portals, calculators, and embed.js widget loader for unlimited client websites and local businesses.
-2. Zero Recurring Royalties: One-time license with no ongoing platform fees.
-3. Quickstart: Open any .html file in a browser or upload directly to GitHub Pages, Netlify, Vercel, or cPanel hosting.
-"""
-
-    included_files = []
-    for folder in ["clients", "apps", "tools"]:
-        p = Path(folder)
-        if p.exists():
-            included_files.extend(sorted(p.glob("*.html")))
-    for root_file in ["embed.js", "intake.html", "README.md"]:
-        rf = Path(root_file)
-        if rf.exists():
-            included_files.append(rf)
-
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("COMMERCIAL-WHITE-LABEL-LICENSE.txt", license_txt)
-        for f in included_files:
-            zf.write(f, arcname=f.as_posix())
-
-    print(f"PACKAGED: {zip_path} ({len(included_files)} files, {zip_path.stat().st_size / 1024:.1f} KB)")
+    Path("dist").mkdir(exist_ok=True)
+    out = Path("dist/nexus-agency-bundle-v1.zip")
+    files = sorted([p for p in Path(".").rglob("*.html") if ".git" not in p.parts and "dist" not in p.parts])
+    extras = [Path(x) for x in ["embed.js", "README.md", "LICENSE", "nexus-inventory.json"] if Path(x).exists()]
+    manifest = ["NEXUS COMMERCIAL AGENCY BUNDLE v1.0", "License: MIT open-source core + Commercial White-Label Deployment Rights", ""]
+    with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for p in files + extras:
+            data = p.read_bytes()
+            sha = hashlib.sha256(data).hexdigest()
+            zf.writestr(p.as_posix(), data)
+            manifest.append(f"{sha}  {p.as_posix()}")
+        zf.writestr("BUNDLE-MANIFEST.txt", "\n".join(manifest))
+    print(f"Built {out} ({len(files)+len(extras)} verified files with SHA-256 manifest)")
 
 if __name__ == "__main__":
     build()
-
-# Manifest verification hook
-import zipfile
-zp = Path("dist/nexus-agency-bundle-v1.zip")
-if zp.exists():
-    with zipfile.ZipFile(zp, "a") as z:
-        names = sorted(z.namelist())
-        z.writestr("BUNDLE-MANIFEST.txt", f"Nexus Labs Commercial Agency Bundle\nTotal Packaged Files: {len(names)}\n\n" + "\n".join(names))
