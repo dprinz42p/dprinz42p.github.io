@@ -73,14 +73,15 @@ function copyVault(){
   document.getElementById("vaultCopyMsg").textContent = "Base Mainnet address copied: " + addr;
 }
 async function verifyAndClaimUsdc() {
-  const tx = (document.getElementById('usdcTxInput')?.value || '').trim();
-  const statusEl = document.getElementById('usdcStatus');
+  const txEl = document.getElementById('txHashInput') || document.getElementById('usdcTxInput');
+  const statusEl = document.getElementById('txStatus') || document.getElementById('usdcStatus');
+  const tx = (txEl ? txEl.value : '').trim();
   if (!/^0x([A-Fa-f0-9]{64})$/.test(tx)) {
     if (statusEl) { statusEl.textContent = 'Enter a valid 66-character Base Mainnet TX hash starting with 0x.'; statusEl.style.color = '#fb7185'; }
     return;
   }
-  if (statusEl) { statusEl.textContent = 'Checking Base Mainnet RPC receipt...'; statusEl.style.color = '#38bdf8'; }
-  let verifiedState = 'Format Validated ? Pending Manual RPC Check';
+  if (statusEl) { statusEl.textContent = 'Checking preliminary Base Mainnet RPC receipt...'; statusEl.style.color = '#38bdf8'; }
+  let rpcNote = 'Format Validated ? Pending Manual On-Chain Verification';
   try {
     const res = await fetch('https://base.org', {
       method: 'POST', headers: {'Content-Type': 'application/json'},
@@ -88,21 +89,19 @@ async function verifyAndClaimUsdc() {
     });
     const data = await res.json();
     if (data && data.result && data.result.status === '0x1') {
-      verifiedState = 'ON-CHAIN CONFIRMED (Base Mainnet Block ' + parseInt(data.result.blockNumber, 16) + ')';
+      rpcNote = 'RPC Receipt Found (Block ' + parseInt(data.result.blockNumber, 16) + ') ? Pending Recipient/Amount Audit';
     } else if (data && data.result && data.result.status === '0x0') {
-      if (statusEl) { statusEl.textContent = 'Transaction reverted on-chain (status 0x0). Check your wallet.'; statusEl.style.color = '#fb7185'; }
+      if (statusEl) { statusEl.textContent = 'Transaction reverted on-chain (status 0x0). Please check your wallet.'; statusEl.style.color = '#fb7185'; }
       return;
-    } else {
-      verifiedState = 'TX Not Yet Indexed on Base RPC ? Manual Verification Requested';
     }
-  } catch (e) { verifiedState = 'Offline / RPC Unreachable ? Manual Verification Requested'; }
+  } catch (e) {}
   const ticket = 'NX-' + Math.floor(100000 + Math.random() * 900000);
-  if (statusEl) { statusEl.textContent = verifiedState + ' | Ticket: ' + ticket + ' ? Opening WhatsApp...'; statusEl.style.color = '#2dd4bf'; }
-  const msg = encodeURIComponent(`Hello Nexus Labs! I paid 29 USDC on Base Mainnet.
+  if (statusEl) { statusEl.textContent = rpcNote + ' | Ticket: ' + ticket + ' ? Opening WhatsApp...'; statusEl.style.color = '#2dd4bf'; }
+  const msg = encodeURIComponent(`Hello Nexus Labs! I submitted a 29 USDC Base Mainnet payment.
 Ticket: ${ticket}
-Status: ${verifiedState}
+Check: ${rpcNote}
 TX Hash: ${tx}`);
-  window.open('https://wa.me' + msg, '_blank');
+  window.open('https://wa.me?text=' + msg, '_blank');
 }
 </script>
 
