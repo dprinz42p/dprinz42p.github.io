@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Solar Shading Overhang, Glazing Orientation &amp; Daylighting Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/solar-shading-daylight-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#78350f 55%,#0c4a6e);border:1px solid #f59e0b;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input,select{width:100%;padding:8px;border-radius:8px;background:#090f1d;color:#fff;border:1px solid #334155;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#fcd34d">NEXUS ARCHITECTURE &amp; BIOCLIMATIC DESIGN SUITE &bull; SOLAR GEOMETRY &amp; DAYLIGHT LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Solar Shading Overhang, Glazing Orientation &amp; Daylighting Lab</h1>
+<p style="margin:0;color:#fef3c7;font-size:14px">Orienting long facades North-South and sizing deep roof eaves or brise-soleil louvers blocks harsh afternoon sun while flooding interiors with glare-free natural daylight.</p></div>
+<div class="card">
+<label>Roof Eave / Shading Overhang Depth (m): <strong id="oV" style="color:#f59e0b">0.9 m</strong></label><input type="range" id="oS" min="0.2" max="1.6" step="0.1" value="0.9" oninput="uS()">
+<label>Primary Window Facade Orientation</label><select id="fS" onchange="uS()"><option value="1.25" selected>North-South Long Axis (Minimal Low-Angle Sun Gain)</option><option value="0.72">East-West Unshaded Glazing (Heavy Afternoon Heat Gain)</option></select>
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">SOLAR RADIATION BLOCKED &amp; DAYLIGHT AUTONOMY SCORE</div>
+<div id="sOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Tropical Orientation Rule:</strong> Keep East and West walls solid or shaded by deep verandas/trees?a 0.9 m to 1.2 m overhang on North/South walls blocks high midday rays while cutting daytime lighting electricity by 70%.</div></div>
+<p style="text-align:center;font-size:13px"><a href="passive-ventilation-architecture-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">&larr; Passive Ventilation Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uS(){const ov=+oS.value,ori=+fS.value;oV.textContent=ov.toFixed(1)+' m';const shade=Math.min(94,Math.round((42+ov*32)*ori)),dl=Math.max(45,Math.round(88-ov*10));sOut.textContent=`${shade}% Peak Solar Heat Blocked ? ${dl}% Glare-Free Daylight Score`;}uS();</script></body></html>
