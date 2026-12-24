@@ -1,0 +1,14 @@
+{
+  "last_verified": "2026-12-24",
+  "counting_convention": "Interactive apps in apps/ (excluding duplicate SEO wrappers in tools/) + root hubs + 8 B2B demos",
+  "interactive_apps_count": 86,
+  "seo_landing_pages_count": 86,
+  "b2b_client_demos_count": 8,
+  "ai_studio_engines_count": 16,
+  "pricing": {
+    "public_tools": "Free",
+    "custom_compiler": "NGN 2,500",
+    "white_label_license": "NGN 25,000",
+    "agency_bundle": "$29 / NGN 25,000"
+  }
+}
