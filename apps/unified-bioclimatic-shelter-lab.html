@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Unified Bioclimatic Shelter &amp; Net-Zero Urban Design Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/unified-bioclimatic-shelter-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#060a12;color:#f8fafc;max-width:960px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#0c4a6e 50%,#78350f 90%);border:1px solid #38bdf8;padding:26px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+.pill{display:inline-block;background:#1e293b;color:#e2e8f0;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;margin:3px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#7dd3fc">NEXUS GRAND ARCHITECTURE SYNTHESIS &bull; AIRFLOW + SHADING + LOW-CARBON MASONRY</span>
+<h1 style="margin:6px 0;font-size:26px">Unified Bioclimatic Shelter &amp; Net-Zero Urban Design Lab</h1>
+<p style="margin:0;color:#e0f2fe;font-size:14px">Climate-responsive buildings stay cool naturally, harvest free daylight, and cut embodied construction carbon by pairing passive airflow, deep eaves, and local earth masonry.</p></div>
+<div class="card">
+<label>1. [Airflow] Cross-Ventilation &amp; Stack Opening Ratio: <strong id="aV" style="color:#38bdf8">85%</strong></label><input type="range" id="aS" min="20" max="100" step="5" value="85" oninput="uB()">
+<label>2. [Solar] Roof Overhang &amp; North-South Orientation: <strong id="sV" style="color:#fcd34d">90%</strong></label><input type="range" id="sS" min="20" max="100" step="5" value="90" oninput="uB()">
+<label>3. [Materials] Low-Carbon CEB &amp; Cool-Roof Adoption: <strong id="mV" style="color:#2dd4bf">85%</strong></label><input type="range" id="mS" min="20" max="100" step="5" value="85" oninput="uB()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">BIOCLIMATIC SHELTER SCORE &amp; COOLING / CARBON REDUCTION</div>
+<div id="bOut" style="font-size:19px;font-weight:800;color:#2dd4bf"></div></div></div>
+<div class="card"><a href="passive-ventilation-architecture-lab.html" class="pill">1. Passive Ventilation</a><a href="solar-shading-daylight-lab.html" class="pill">2. Solar Shading &amp; Daylight</a><a href="bioclimatic-materials-carbon-lab.html" class="pill">3. Low-Carbon CEB</a><a href="../index.html" class="pill" style="background:#14b8a6;color:#06201e">Nexus Labs Home &rarr;</a></div>
+<script>function uB(){const a=+aS.value,s=+sS.value,m=+mS.value;aV.textContent=a+'%';sV.textContent=s+'%';mV.textContent=m+'%';const idx=Math.round((a+s+m)/3),cut=Math.round(idx*0.72);bOut.textContent=`${idx}% Bioclimatic Rating ? ~${cut}% AC Cooling & Carbon Reduction`;}uB();</script></body></html>
