@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Low-Carbon Compressed Earth Blocks &amp; Embodied Carbon Lab</title>
+<link rel="canonical" href="https://dprinz42p.github.io/apps/bioclimatic-materials-carbon-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#78350f 55%,#065f46);border:1px solid #f59e0b;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input,select{width:100%;padding:8px;border-radius:8px;background:#090f1d;color:#fff;border:1px solid #334155;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#fcd34d">NEXUS ARCHITECTURE &amp; BIOCLIMATIC DESIGN SUITE &bull; SUSTAINABLE MATERIALS LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Low-Carbon Compressed Earth Blocks (CEB) &amp; Embodied Carbon Lab</h1>
+<p style="margin:0;color:#fef3c7;font-size:14px">Cement production accounts for ~8% of global CO&#8322;. Compare interlocking stabilized laterite earth blocks (CEB) against high-cement sandcrete blocks for embodied carbon and thermal comfort.</p></div>
+<div class="card">
+<label>Total Wall Area (m&sup2;): <strong id="aV" style="color:#38bdf8">180 m&sup2;</strong></label><input type="range" id="aS" min="40" max="600" step="20" value="180" oninput="uM()">
+<label>Structural Masonry System</label><select id="mS" onchange="uM()"><option value="14" selected>Interlocking Compressed Earth Blocks (14 kg CO&#8322;/m&sup2; &bull; Breathable Thermal Mass)</option><option value="48">Standard High-Cement Sandcrete Blocks (48 kg CO&#8322;/m&sup2; &bull; High Heat Gain)</option></select>
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">TOTAL WALL EMBODIED CO&#8322; &amp; CARBON SAVED VS. SANDCRETE</div>
+<div id="mOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Bioclimatic Earth Masonry Rule:</strong> Compressed stabilized laterite blocks cut embodied carbon by ~70%, eliminate mortar joint waste via interlocking profiles, and regulate indoor humidity naturally.</div></div>
+<p style="text-align:center;font-size:13px"><a href="passive-ventilation-architecture-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">&larr; Passive Ventilation</a> &bull; <a href="solar-shading-daylight-lab.html" style="color:#fcd34d;font-weight:700;text-decoration:none">Solar Shading Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uM(){const area=+aS.value,co2m=+mS.value;aV.textContent=area+' m?';const tot=area*co2m,base=area*48,saved=Math.max(0,base-tot);mOut.textContent=`Embodied CO?: ${tot.toLocaleString()} kg ? Saved vs. Sandcrete: ${saved.toLocaleString()} kg CO?`;}uM();</script></body></html>
