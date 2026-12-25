@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Readability, Sentence Clarity &amp; Plain-Language Lab | Linguistics</title>
+<meta name="description" content="Interactive applied linguistics and communication lab analyzing sentence length, reading speed, and plain-language clarity in real time.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/readability-clarity-linguistics-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#312e81 55%,#065f46);border:1px solid #818cf8;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+textarea{width:100%;height:110px;padding:10px;border-radius:8px;background:#090f1d;color:#fff;border:1px solid #334155;font-family:inherit;font-size:14px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#a5b4fc">NEXUS LINGUISTICS, MEDIA LITERACY &amp; COMMUNICATION SUITE &bull; CLARITY LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Readability, Sentence Clarity &amp; Plain-Language Lab</h1>
+<p style="margin:0;color:#e0e7ff;font-size:14px">Clear writing respects the reader's time. Keeping average sentences between 12 and 18 words boosts comprehension across mobile screens and busy decision-makers.</p></div>
+<div class="card">
+<label style="font-weight:700;display:block;margin-bottom:6px">Paste Any Pitch, Message, or Paragraph to Analyze</label>
+<textarea id="txtIn" oninput="uL()">Nexus builds fast, zero-subscription calculators and virtual science labs that run offline in any browser. Businesses capture instant WhatsApp orders while schools run 85 interactive experiments without costly lab hardware.</textarea>
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">LINGUISTIC METRICS, READING TIME &amp; PLAIN-LANGUAGE CLARITY SCORE</div>
+<div id="lOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Plain-Language Principle:</strong> Replace long multi-clause sentences (30+ words) with crisp subject-verb-object statements under 18 words so readers grasp your point on the first scan.</div></div>
+<p style="text-align:center;font-size:13px"><a href="../arts.html" style="color:#a5b4fc;font-weight:700;text-decoration:none">13 Arts &amp; Rhetoric Labs</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uL(){const raw=txtIn.value.trim(),words=raw?raw.split(/\s+/).length:0,sents=raw?Math.max(1,raw.split(/[.!?]+/).filter(x=>x.trim()).length):1,avg=(words/sents).toFixed(1),sec=Math.max(1,Math.round(words/3.5)),score=words===0?0:Math.max(40,Math.min(98,Math.round(100-Math.abs(avg-15)*2.2)));lOut.textContent=`${words} Words ? ${avg} Words/Sentence ? ~${sec}s Read ? ${score}% Clarity Score`;}uL();</script></body></html>
