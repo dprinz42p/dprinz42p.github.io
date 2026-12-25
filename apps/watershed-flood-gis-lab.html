@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Watershed Terrain, Elevation Runoff &amp; Flood Risk Lab</title>
+<meta name="description" content="Interactive physical geography and GIS hydrology simulator modeling rainfall intensity, terrain slope, permeable ground cover, and urban flood runoff risk.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/watershed-flood-gis-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#0c4a6e 55%,#065f46);border:1px solid #38bdf8;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#7dd3fc">NEXUS GEOGRAPHY, LOGISTICS &amp; SUPPLY CHAIN SUITE &bull; PHYSICAL GEOGRAPHY &amp; GIS LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Watershed Terrain, Elevation Runoff &amp; Flood Risk Lab</h1>
+<p style="margin:0;color:#e0f2fe;font-size:14px">Urban flooding occurs when intense tropical rainfall hits paved, low-lying terrain faster than soil infiltration and drainage channels can absorb it.</p></div>
+<div class="card">
+<label>Tropical Storm Rainfall Intensity (mm/hr): <strong id="rV" style="color:#38bdf8">65 mm/hr</strong></label><input type="range" id="rS" min="15" max="150" step="5" value="65" oninput="uW()">
+<label>Permeable Soil &amp; Vegetation Cover (%): <strong id="pV" style="color:#2dd4bf">40%</strong></label><input type="range" id="pS" min="5" max="90" step="5" value="40" oninput="uW()">
+<label>Terrain Slope Gradient (%): <strong id="sV" style="color:#fcd34d">4%</strong></label><input type="range" id="sS" min="1" max="20" step="1" value="4" oninput="uW()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">SURFACE RUNOFF COEFFICIENT &amp; WATERSHED FLOOD RISK</div>
+<div id="wOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Watershed GIS Principle:</strong> Replacing concrete compound paving with permeable interlocking pavers, retention basins, and riparian vegetation buffers slows peak runoff by 45%&ndash;70%.</div></div>
+<p style="text-align:center;font-size:13px"><a href="last-mile-logistics-route-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">&larr; Last-Mile Route Lab</a> &bull; <a href="inventory-eoq-supply-lab.html" style="color:#7dd3fc;font-weight:700;text-decoration:none">Inventory EOQ Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uW(){const mm=+rS.value,perm=+pS.value,slp=+sS.value;rV.textContent=mm+' mm/hr';pV.textContent=perm+'%';sV.textContent=slp+'%';const coeff=Math.max(0.15,Math.min(0.95,(1-perm/100)*0.85+slp*0.01)),runoff=Math.round(mm*coeff),lvl=runoff>65?'High Flood Risk':runoff>35?'Moderate Runoff':'Controlled Infiltration';wOut.textContent=`Runoff: ${runoff} mm/hr (${Math.round(coeff*100)}% Impervious) ? ${lvl}`;}uW();</script></body></html>
