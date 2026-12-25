@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Client Contract &amp; Payment Milestone Risk Lab | Law &amp; Governance</title>
+<meta name="description" content="Interactive legal and commercial contract simulator modeling upfront deposits, milestone staging, and scope-creep revision caps.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/contract-milestone-risk-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#1e1b4b 55%,#0f766e);border:1px solid #818cf8;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input,select{width:100%;padding:8px;border-radius:8px;background:#090f1d;color:#fff;border:1px solid #334155;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#a5b4fc">NEXUS LAW, IP &amp; GOVERNANCE SUITE &bull; CONTRACT ARCHITECTURE LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Client Contract &amp; Payment Milestone Risk Lab</h1>
+<p style="margin:0;color:#e0e7ff;font-size:14px">Well-structured service agreements prevent unpaid labor and endless revisions by tying each deliverable stage to clear deposits, acceptance windows, and revision limits.</p></div>
+<div class="card">
+<label>Upfront Mobilization Deposit (%): <strong id="dV" style="color:#38bdf8">50%</strong></label><input type="range" id="dS" min="0" max="100" step="10" value="50" oninput="uC()">
+<label>Included Revision Rounds</label><select id="rS" onchange="uC()"><option value="2" selected>2 Structured Revision Rounds (Protected Scope)</option><option value="5">5 Revision Rounds (Moderate Scope Drift)</option><option value="12">Unlimited Revisions (High Unpaid Labor Risk)</option></select>
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">COUNTERPARTY DEFAULT PROTECTION &amp; SCOPE SECURITY SCORE</div>
+<div id="cOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Commercial Contract Principle:</strong> Requiring 50% upfront before work starts, 50% upon live preview approval before source handoff, and capping revisions at 2 rounds eliminates 80%+ of freelance and agency payment disputes. <em>(Educational simulation only; not formal legal counsel.)</em></div></div>
+<p style="text-align:center;font-size:13px"><a href="../wisdom.html" style="color:#a5b4fc;font-weight:700;text-decoration:none">Wisdom &amp; Governance Portal</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uC(){const d=+dS.value,r=+rS.value;dV.textContent=d+'%';const prot=Math.min(98,Math.round(d*0.75+(r===2?25:r===5?12:0))),risk=100-prot;cOut.textContent=`${prot}% Payment & Scope Protection ? ${risk}% Unpaid Labor Exposure`;}uC();</script></body></html>
