@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Viral Referral K-Factor &amp; Word-of-Mouth Growth Lab</title>
+<meta name="description" content="Interactive entrepreneurship and growth simulator modeling viral coefficient K-factor, referral share rates, and compounding organic user growth.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/viral-k-factor-growth-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#78350f 55%,#065f46);border:1px solid #f59e0b;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#fcd34d">NEXUS ENTREPRENEURSHIP &amp; DIGITAL COMMERCE SUITE &bull; VIRAL GROWTH LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Viral Referral K-Factor &amp; Word-of-Mouth Growth Lab</h1>
+<p style="margin:0;color:#fef3c7;font-size:14px">Viral coefficient K equals Invites Sent per User (i) multiplied by Conversion Rate (c). When K exceeds 1.0, each cohort brings in more new users than its own size.</p></div>
+<div class="card">
+<label>Average Shares / Referrals per Active User (i): <strong id="iV" style="color:#38bdf8">4 shares</strong></label><input type="range" id="iS" min="1" max="12" step="1" value="4" oninput="uK()">
+<label>Referral Conversion Rate (%): <strong id="cV" style="color:#2dd4bf">28%</strong></label><input type="range" id="cS" min="5" max="60" step="1" value="28" oninput="uK()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">VIRAL COEFFICIENT (K-FACTOR) &amp; 4-CYCLE COHORT EXPANSION (FROM 10 USERS)</div>
+<div id="kOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Product-Led Growth Rule:</strong> Practical tools that save users money immediately (like Solar Sizers, Feed Formulators, or WhatsApp Calculators) get shared naturally in WhatsApp groups without paid ads.</div></div>
+<p style="text-align:center;font-size:13px"><a href="cac-ltv-unit-economics-lab.html" style="color:#fcd34d;font-weight:700;text-decoration:none">&larr; CAC-to-LTV Lab</a> &bull; <a href="pricing-gross-margin-lab.html" style="color:#fcd34d;font-weight:700;text-decoration:none">Pricing &amp; Margin Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uK(){const inv=+iS.value,conv=+cS.value/100;iV.textContent=inv+(inv===1?' share':' shares');cV.textContent=Math.round(conv*100)+'%';const k=(inv*conv).toFixed(2),c4=Math.round(10*(1+Number(k)+Math.pow(k,2)+Math.pow(k,3)+Math.pow(k,4))),st=k>=1?'Self-Sustaining Viral Loop (K >= 1.0)':'Organic Amplification Multiplier';kOut.textContent=`K-Factor: ${k} ? 10 Users -> ${c4} Users in 4 Cycles ? ${st}`;}uK();</script></body></html>
