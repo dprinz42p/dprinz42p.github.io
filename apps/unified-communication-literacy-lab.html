@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Unified Linguistics, Media Literacy &amp; Communication Lab</title>
+<meta name="description" content="Grand communication synthesis simulator uniting plain-language readability, source credibility verification, and audience register alignment.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/unified-communication-literacy-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#060a12;color:#f8fafc;max-width:960px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#312e81 50%,#065f46 90%);border:1px solid #818cf8;padding:26px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+.pill{display:inline-block;background:#1e293b;color:#e2e8f0;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;margin:3px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#a5b4fc">NEXUS GRAND COMMUNICATION SYNTHESIS &bull; CLARITY + CREDIBILITY + REGISTER</span>
+<h1 style="margin:6px 0;font-size:26px">Unified Linguistics, Media Literacy &amp; Communication Lab</h1>
+<p style="margin:0;color:#e0e7ff;font-size:14px">High-trust communication pairs crisp 15-word plain language, verified primary evidence, and audience-matched framing.</p></div>
+<div class="card">
+<label>1. [Linguistics] Plain-Language Sentence Clarity: <strong id="cV" style="color:#38bdf8">90%</strong></label><input type="range" id="cS" min="20" max="100" step="5" value="90" oninput="uC()">
+<label>2. [Media Literacy] Primary Source &amp; Evidence Verification: <strong id="mV" style="color:#a5b4fc">95%</strong></label><input type="range" id="mS" min="20" max="100" step="5" value="95" oninput="uC()">
+<label>3. [Sociolinguistics] Audience Register &amp; Outcome Framing: <strong id="rV" style="color:#2dd4bf">90%</strong></label><input type="range" id="rS" min="20" max="100" step="5" value="90" oninput="uC()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">COMMUNICATION TRUST, CLARITY &amp; PERSUASION INDEX</div>
+<div id="uOut" style="font-size:19px;font-weight:800;color:#2dd4bf"></div></div></div>
+<div class="card"><a href="readability-clarity-linguistics-lab.html" class="pill">1. Readability Lab</a><a href="media-credibility-factcheck-lab.html" class="pill">2. Media Credibility</a><a href="cross-cultural-tone-register-lab.html" class="pill">3. Audience Register</a><a href="../index.html" class="pill" style="background:#14b8a6;color:#06201e">Nexus Labs Home &rarr;</a></div>
+<script>function uC(){const c=+cS.value,m=+mS.value,r=+rS.value;cV.textContent=c+'%';mV.textContent=m+'%';rV.textContent=r+'%';const idx=Math.round((c+m+r)/3);uOut.textContent=`${idx}% High-Trust Communication & Persuasion Score`;}uC();</script></body></html>
