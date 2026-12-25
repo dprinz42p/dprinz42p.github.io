@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Product Pricing, Gross Margin &amp; Break-Even Volume Lab</title>
+<meta name="description" content="Interactive entrepreneurship and pricing strategy simulator modeling gross margin percentage, contribution margin, and exact monthly break-even sales volume.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/pricing-gross-margin-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#78350f 55%,#065f46);border:1px solid #f59e0b;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#fcd34d">NEXUS ENTREPRENEURSHIP &amp; DIGITAL COMMERCE SUITE &bull; PRICING &amp; MARGIN LAB</span>
+<h1 style="margin:6px 0;font-size:25px">Product Pricing, Gross Margin &amp; Break-Even Volume Lab</h1>
+<p style="margin:0;color:#fef3c7;font-size:14px">Break-even volume equals Fixed Overhead divided by Contribution Margin (Price minus Variable Cost)?explaining why zero-overhead digital tools reach profitability from sale #1.</p></div>
+<div class="card">
+<label>Selling Price per Unit ($): <strong id="pV" style="color:#38bdf8">$29</strong></label><input type="range" id="pS" min="5" max="250" step="5" value="29" oninput="uM()">
+<label>Variable Cost per Sale ($): <strong id="vV" style="color:#f59e0b">$2</strong></label><input type="range" id="vS" min="0" max="150" step="2" value="2" oninput="uM()">
+<label>Monthly Fixed Hosting / Overhead ($): <strong id="fV" style="color:#2dd4bf">$0 (Zero-Cost Static)</strong></label><input type="range" id="fS" min="0" max="1000" step="25" value="0" oninput="uM()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">GROSS MARGIN %, CONTRIBUTION PER SALE &amp; BREAK-EVEN UNITS</div>
+<div id="mOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Digital Leverage Principle:</strong> Keeping fixed infrastructure at $0/mo means every single sale contributes net positive cash flow immediately?with zero risk of monthly burn debt.</div></div>
+<p style="text-align:center;font-size:13px"><a href="cac-ltv-unit-economics-lab.html" style="color:#fcd34d;font-weight:700;text-decoration:none">&larr; CAC-to-LTV Lab</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uM(){const prc=+pS.value,vc=Math.min(prc-1,+vS.value),fix=+fS.value;pV.textContent='$'+prc;vV.textContent='$'+vc;fV.textContent=fix===0?'$0 (Zero-Cost Static)':'$'+fix+'/mo';const cm=prc-vc,gm=Math.round((cm/prc)*100),be=fix===0?1:Math.ceil(fix/cm);mOut.textContent=`${gm}% Gross Margin ? $${cm} Net/Sale ? Break-Even: ${be} Sale${be===1?'':'s'}`;}uM();</script></body></html>
