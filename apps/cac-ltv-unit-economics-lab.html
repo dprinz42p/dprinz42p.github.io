@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus CAC-to-LTV Customer Acquisition &amp; Payback Lab | Entrepreneurship</title>
+<meta name="description" content="Interactive entrepreneurship and unit economics simulator modeling Customer Acquisition Cost (CAC), Lifetime Value (LTV), LTV:CAC ratio, and payback period.">
+<link rel="canonical" href="https://dprinz42p.github.io/apps/cac-ltv-unit-economics-lab.html">
+<style>body{font-family:system-ui,sans-serif;background:#070c14;color:#f8fafc;max-width:940px;margin:20px auto;padding:16px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a,#78350f 55%,#065f46);border:1px solid #f59e0b;padding:24px;border-radius:16px;margin-bottom:16px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{background:#090f1d;border:1px solid #1e293b;padding:12px;border-radius:10px;margin-top:10px}
+input{width:100%;margin:6px 0 12px}</style></head><body>
+<div class="hero"><span style="font-size:11px;font-weight:800;color:#fcd34d">NEXUS ENTREPRENEURSHIP &amp; DIGITAL COMMERCE SUITE &bull; UNIT ECONOMICS LAB</span>
+<h1 style="margin:6px 0;font-size:25px">CAC-to-LTV Customer Acquisition &amp; Payback Lab</h1>
+<p style="margin:0;color:#fef3c7;font-size:14px">Sustainable ventures earn at least 3x more gross profit over a customer's lifetime (LTV) than it costs to acquire that customer (CAC).</p></div>
+<div class="card">
+<label>Customer Acquisition Cost ? CAC ($): <strong id="cV" style="color:#f59e0b">$10</strong></label><input type="range" id="cS" min="1" max="100" step="1" value="10" oninput="uU()">
+<label>Average Sale Price ($): <strong id="pV" style="color:#38bdf8">$29</strong></label><input type="range" id="pS" min="5" max="250" step="5" value="29" oninput="uU()">
+<label>Repeat Orders per Customer &amp; Gross Margin (%): <strong id="rV" style="color:#2dd4bf">2.0 orders &bull; 85% margin</strong></label><input type="range" id="rS" min="1" max="6" step="0.5" value="2" oninput="uU()">
+<div class="stat"><div style="font-size:11px;color:#94a3b8;font-weight:700">CUSTOMER LIFETIME VALUE (LTV) &amp; LTV:CAC UNIT HEALTH</div>
+<div id="uOut" style="font-size:18px;font-weight:800;color:#2dd4bf"></div></div>
+<div class="stat" style="font-size:13px;color:#cbd5e1"><strong>Founder Unit Economics Rule:</strong> Direct outreach (WhatsApp, LinkedIn, referrals) keeps CAC near $0&ndash;$5, giving digital products and white-label services an immediate profit cushion from the very first sale.</div></div>
+<p style="text-align:center;font-size:13px"><a href="../offer.html" style="color:#fcd34d;font-weight:700;text-decoration:none">Nexus Commercial Offers</a> &bull; <a href="../index.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Nexus Labs Home &rarr;</a></p>
+<script>function uU(){const cac=+cS.value,prc=+pS.value,rep=+rS.value;cV.textContent='$'+cac;pV.textContent='$'+prc;rV.textContent=rep.toFixed(1)+' orders ? 85% margin';const ltv=(prc*rep*0.85).toFixed(2),ratio=(ltv/cac).toFixed(1),verdict=ratio>=3?'Healthy Scalable Engine (3x+)':ratio>=1.5?'Profitable ? Improve Retention':'CAC Exceeds Margin';uOut.textContent=`LTV: $${ltv} ? LTV:CAC Ratio: ${ratio}x ? ${verdict}`;}uU();</script></body></html>
