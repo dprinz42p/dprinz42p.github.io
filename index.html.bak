@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2230672668063417" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Scarcity &amp; Resource Optimization Calculators | Engineering, Finance, Construction &amp; Agri</title>
+<meta name="description" content="Free multi-currency engineering, financial, construction, and agricultural calculators designed to eliminate waste and optimize scarce resources worldwide.">
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--text:#0f172a;--muted:#475569;--border:#e2e8f0;--accent:#0f766e}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:0;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#fff;padding:56px 20px 44px;text-align:center}
+.hero h1{font-size:32px;margin:0 0 12px;letter-spacing:-0.02em}
+.hero p{color:#cbd5e1;max-width:660px;margin:0 auto 24px;font-size:16px}
+.search-box{max-width:520px;margin:0 auto 18px}
+.search-box input{width:100%;padding:14px 20px;border-radius:99px;border:none;font-size:15px;box-sizing:border-box;box-shadow:0 6px 20px rgba(0,0,0,.25);outline:none}
+.hero-cta{display:inline-block;background:#14b8a6;color:#0f172a;font-weight:700;padding:11px 22px;border-radius:999px;text-decoration:none;font-size:14px;box-shadow:0 4px 12px rgba(20,184,166,.3);transition:transform .15s,background .15s}
+.hero-cta:hover{background:#2dd4bf;transform:translateY(-1px)}
+.container{max-width:1020px;margin:28px auto;padding:0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.stat strong{display:block;font-size:24px;color:var(--text)}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:600}
+.filter-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px;position:sticky;top:10px;z-index:100;background:rgba(248,250,252,.92);backdrop-filter:blur(6px);padding:10px;border-radius:12px;border:1px solid var(--border)}
+.pill{background:var(--card);color:var(--muted);border:1px solid var(--border);padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.pill:hover{border-color:var(--accent);color:var(--text)}
+.pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hub{margin-bottom:34px}
+.hub-head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--border);padding-bottom:8px;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.hub-head h2{margin:0;font-size:20px}
+.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s,box-shadow .15s;position:relative}
+.tool-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,23,42,.08);border-color:#94a3b8}
+.tag-popular{display:inline-block;background:#ccfbf1;color:#0f766e;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin-bottom:8px;text-transform:uppercase}
+.tool-card h3{margin:0 0 8px;font-size:16px;color:var(--text)}
+.tool-card p{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.tool-link{font-size:13px;font-weight:700;color:var(--accent)}
+.embed-hint{font-size:11px;color:#64748b;font-weight:600}
+.empty-state{display:none;text-align:center;padding:40px 20px;background:var(--card);border:1px dashed var(--border);border-radius:12px;margin-bottom:32px}
+.cta-banner{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#fff;border-radius:14px;padding:28px 24px;margin:40px 0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.cta-banner h3{margin:0 0 6px;font-size:20px}
+.cta-banner p{margin:0;color:#cbd5e1;font-size:14px;max-width:600px}
+footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:32px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://dprinz42p.github.io/#organization", "name": "Nexus Labs", "url": "https://dprinz42p.github.io/", "founder": {"@id": "https://dprinz42p.github.io/#founder"}, "sameAs": ["https://github.com/dprinz42p", "https://x.com/dprinz42p"]}, {"@type": "Person", "@id": "https://dprinz42p.github.io/#founder", "name": "Alugbara Prince", "jobTitle": "Founder & Software Developer", "worksFor": {"@id": "https://dprinz42p.github.io/#organization"}, "address": {"@type": "PostalAddress", "addressLocality": "Port Harcourt", "addressCountry": "NG"}}]}</script>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:image" content="https://dprinz42p.github.io/og-image.png">
+<style id="nexus-dynamic-fx">
+.card, .stat, .pill, [style*="border-radius:14px"] {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card:hover, [style*="border:1px solid #e2e8f0"]:hover, [style*="border:1px solid #cbd5e1"]:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.10);
+  border-color: #14b8a6 !important;
+}
+.nx-cluster-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0 20px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  align-items: center;
+}
+.nx-jump-btn {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  padding: 7px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+.nx-jump-btn:hover, .nx-jump-btn.active {
+  background: #0f172a;
+  color: #2dd4bf;
+  border-color: #0f172a;
+}
+</style>
+</head>
+<body>
+<nav id="nexus-top-nav" style="position:sticky;top:0;z-index:9999;background:rgba(7,12,20,0.96);backdrop-filter:blur(10px);border-bottom:1px solid #1e293b;padding:10px 14px;margin:0 0 14px 0">
+  <style>#google_translate_element,.goog-te-gadget-simple{top:60px !important;right:14px !important;z-index:9990 !important} @media(max-width:768px){#google_translate_element,.goog-te-gadget-simple{top:98px !important}}</style>
+  <div style="max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+    <a href="index.html" style="color:#2dd4bf;font-weight:900;font-size:14px;text-decoration:none;letter-spacing:.04em">NEXUS LABS</a>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+      <a href="index.html" aria-current="page" style="background:#14b8a6;color:#06201e;font-weight:800;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Hub Home</a> <a href="showcase.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Prompt Showcase</a> <a href="science.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">16 Science Labs</a> <a href="arts.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">13 Arts Labs</a> &bull; <a href="wisdom.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Wisdom & Econ Labs</a> <a href="systems.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Eng &amp; AI Labs</a> <a href="vitality.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Health &amp; Agri Labs</a> <a href="mastery.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Math &amp; Mind Labs</a> <a href="store.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Agency Bundle ($29)</a> <a href="intake.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Custom Build (&#8358;25k)</a> <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;font-weight:800;padding:6px 11px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Launch 16-Engine AI Studio &rarr;</a>
+    </div>
+  </div>
+</nav>
+<div id="nexus_lang_bar" style="position:fixed;top:10px;right:12px;z-index:9999;background:#0f172a;color:#fff;padding:5px 10px;border-radius:8px;border:1px solid #334155;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.2);">
+  <span id="google_translate_element" style="display:inline-block;"></span>
+</div>
+<style>.goog-te-banner-frame{display:none!important}body{top:0!important}.goog-te-gadget{font-size:0!important}.goog-te-gadget select{background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:5px;padding:3px 6px;font-size:12px;cursor:pointer;}</style>
+<script>
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,fr,es,pt,ar,yo,ha,ig,sw,zh-CN,hi',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<div class="hero">
+<h1>Resource &amp; Scarcity Optimization Calculators</h1>
+<p>Free, multi-currency engineering, financial, construction, and agricultural calculators built to eliminate waste and maximize every unit of energy, capital, material, and yield.</p>
+<div class="search-box"><input type="text" id="filter" placeholder="Search calculators (e.g. solar, battery, debt, concrete, feed, PAYE tax)..." oninput="filterTools()"></div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" class="hero-cta">Launch 16-Engine AI Studio &rarr;</a><a href="intake.html?service=Hire%20Nexus%20Async%20Team" class="hero-cta" style="background:#334155;color:#fff">Hire Me / Custom Tool &rarr;</a></div>
+</div>
+
+<div class="container">
+<div class="stats">
+<div class="stat"><strong>150+</strong><span>Live Tools &amp; Apps</span></div>
+<div class="stat"><strong>16</strong><span>AI Studio Engines</span></div>
+<div class="stat"><strong>8</strong><span>B2B Client Demos</span></div>
+<div class="stat"><strong>100%</strong><span>Free &amp; Zero-Calls</span></div>
+</div>
+<div class="nx-cluster-bar">
+  <span style="font-size:11px;font-weight:800;color:#0d9488;text-transform:uppercase;letter-spacing:.05em">Jump to Cluster:</span>
+  <a href="#nx-ai-studio" class="nx-jump-btn active">16-Engine AI Studio</a>
+  <a href="#nx-calculators" class="nx-jump-btn">15 Calculators</a>
+  <a href="#nx-everyday-apps" class="nx-jump-btn">13 Everyday Apps</a> &bull; <a href="science.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">16 Science Labs</a>
+  <a href="#nx-client-demos" class="nx-jump-btn">8 Client Demos (&#8358;25k)</a>
+  <a href="store.html" class="nx-jump-btn" style="background:#ecfdf5;border-color:#10b981;color:#065f46">Global Agency Bundle ($29) &rarr;</a>
+</div>
+
+<div class="filter-pills" id="categoryPills">
+<button class="pill active" onclick="selectCategory('all', this)">All Hubs (15)</button>
+<button class="pill" onclick="selectCategory('solar', this)">Solar &amp; Energy (3)</button>
+<button class="pill" onclick="selectCategory('finance', this)">Finance &amp; Debt (4)</button>
+<button class="pill" onclick="selectCategory('construction', this)">Construction (3)</button>
+<button class="pill" onclick="selectCategory('agri', this)">Agriculture (3)</button>
+<button class="pill" onclick="selectCategory('nigeria', this)">Nigeria SME &amp; Fintech (2)</button>
+</div>
+
+<div class="empty-state" id="emptyState" style="display:none">
+<p style="margin:0 0 12px;font-weight:600;color:var(--text);">No calculator matched your search.</p>
+<a href="intake.html?service=Custom%20Calculator%20or%20App%20Build" class="hero-cta">Request a Custom Calculator for Your Industry &rarr;</a>
+</div>
+
+<div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;border-radius:14px;padding:22px 24px;margin-bottom:28px;border:1px solid #334155;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+  <div style="max-width:640px">
+    <span style="display:inline-block;background:#14b8a6;color:#0f172a;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;text-transform:uppercase;margin-bottom:8px">New Live App &bull; Nexus Labs</span>
+    <h2 id="nx-ai-studio">Nexus 16-Engine Universal AI Application Studio</h2>
+<p>Describe what you need in plain English and compile a live, downloadable web application in seconds across <strong>16 specialized engines</strong>:</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0">
+  <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>1. Business App Engine</strong><br><span style="opacity:.85">Shop inventory, sales &amp; profit ledgers</span></div>
+  <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>2. Booking &amp; Order Engine</strong><br><span style="opacity:.85">Service menus &amp; WhatsApp checkout</span></div>
+  <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>3. Education &amp; CBT Engine</strong><br><span style="opacity:.85">Study notes &amp; self-grading exams</span></div>
+  <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>4. Calculator Compiler</strong><br><span style="opacity:.85">AST-verified financial &amp; solar math</span></div>
+  <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>5. AI Music Studio</strong><br><span style="opacity:.85">Afrobeats beats, lyrics &amp; .wav export</span></div>
+  <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>6. Invoice &amp; Receipt Engine</strong><br><span style="opacity:.85">VAT billing, PDF print &amp; WhatsApp</span></div>
+  <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>7. Custom App Engine</strong><br><span style="opacity:.85">Trackers, planners &amp; workflows</span></div>
+  <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>8. Storefront &amp; Menu Engine</strong><br><span style="opacity:.85">WhatsApp cart &amp; delivery checkout</span></div>
+  <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>9. Lead Funnel Engine</strong><br><span style="opacity:.85">Qualification quizzes &amp; WhatsApp leads</span></div>
+  <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>10. Proposal &amp; Contract Engine</strong><br><span style="opacity:.85">Milestone quotes &amp; client approval</span></div>
+  <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>11. AI Video Studio</strong><br><span style="opacity:.85">Animated storyboards &amp; .webm video</span></div>
+  <div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;font-size:13px"><strong>12. AI Voicing Studio</strong><br><span style="opacity:.85">Vocal booth FX &amp; master mixdown</span></div>
+<div style="background:#0f172a;border:1px solid #14b8a6;padding:12px;border-radius:10px">
+  <strong style="color:#2dd4bf;display:block;font-size:13px">13. Science Lab Engine</strong>
+  <span style="color:#cbd5e1;font-size:12px">Physics, Chem, Bio &amp; Earth labs</span>
+</div>
+<div style="background:#0f172a;border:1px solid #f43f5e;padding:12px;border-radius:10px">
+  <strong style="color:#fda4af;display:block;font-size:13px">14. Arts Studio Engine</strong>
+  <span style="color:#cbd5e1;font-size:12px">Color, music, story &amp; film labs</span>
+</div>
+<div style="background:#0f172a;border:1px solid #38bdf8;padding:12px;border-radius:10px">
+  <strong style="color:#7dd3fc;display:block;font-size:13px">15. Wisdom &amp; Econ Engine</strong>
+  <span style="color:#cbd5e1;font-size:12px">Logic, ethics, game theory &amp; markets</span>
+</div>
+<div style="background:#0f172a;border:1px solid #10b981;padding:12px;border-radius:10px"><strong style="color:#6ee7b7;display:block;font-size:13px">16. Applied STEM &amp; Math Engine</strong><span style="color:#cbd5e1;font-size:12px">Engineering, health, agri &amp; probability labs</span></div>
+</div>
+  </div>
+  <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="display:inline-block;background:#14b8a6;color:#0f172a;font-weight:700;padding:12px 20px;border-radius:999px;text-decoration:none;font-size:14px;white-space:nowrap">Open 16-Engine AI Studio &rarr;</a> &nbsp; <a href="showcase.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">Browse 1-Click Prompt Showcase &rarr;</a>
+</div>
+
+<div class="hub" data-hub data-category="solar">
+<div class="hub-head"><h2 id="nx-calculators">1. Solar &amp; Energy Scarcity Hub</h2><span class="badge" style="background:#0f766e">Energy &amp; Power</span></div>
+<div class="grid">
+<a class="tool-card" href="https://dprinz42p.github.io/solar-sizing-calculator/"><div><span class="tag-popular">Most Popular</span><h3>Off-Grid Solar, Battery &amp; Inverter Sizer</h3><p>Calculate exact solar array kW, 400W panel count, LiFePO4 vs. lead-acid battery bank (kWh &amp; Ah), and inverter rating.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/solar-sizing-calculator/appliance-wattage.html"><div><h3>Appliance Wattage &amp; Daily kWh Builder</h3><p>Sum household appliance wattages, compute monthly electricity bills in USD, GBP, EUR, AUD, or NGN, and export to solar.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/solar-sizing-calculator/solar-payback.html"><div><h3>Solar System ROI &amp; Payback Calculator</h3><p>Measure payback period in years, first-year bill savings, and 15-year net profit against rising utility tariffs.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+</div>
+</div>
+
+<!-- Hub Wrapper Pattern -->
+<div class="hub" data-hub data-category="finance">
+<div class="hub-head"><h2>2. Capital &amp; Debt Scarcity Hub</h2><span class="badge" style="background:#1d4ed8">Finance &amp; Runway</span></div>
+<div class="grid">
+<a class="tool-card" href="https://github.io"><div><span class="tag-popular">Most Popular</span><h3>Debt Avalanche vs. Snowball Optimizer</h3><p>Compare highest-APR vs. smallest-balance payoff schedules to calculate your debt-free date and interest saved.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://github.io"><div><h3>Startup Cash Runway &amp; Burn Rate</h3><p>Calculate net monthly burn rate, exact zero-cash date, and extra survival months gained from expense cuts.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://github.io"><div><h3>Inflation Purchasing Power Eroder</h3><p>Measure real future buying power of idle cash savings and the target balance required to preserve value.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="daily-utility-suite/macro-purchasing-power.html"><div><h3>Global Inflation &amp; Purchasing Power Calculator</h3><p>Measure real inflation-adjusted wealth vs. nominal investment returns across global benchmarks and Nigeria T-Bills.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+</div>
+</div>
+
+<div class="hub" data-hub data-category="construction">
+<div class="hub-head"><h2>3. Construction &amp; Material Scarcity Hub</h2><span class="badge" style="background:#b45309">Building &amp; Property</span></div>
+<div class="grid">
+<a class="tool-card" href="https://github.io"><div><span class="tag-popular">Most Popular</span><h3>Concrete Slab, Block &amp; Mortar Estimator</h3><p>Calculate 1:2:4 concrete volume, 50kg cement bags, sand, granite, and masonry blocks in Metric or Imperial.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://github.io"><div><h3>Roofing Area, Pitch &amp; Sheet Calculator</h3><p>Apply roof pitch multipliers and overlap waste percentages to order exact roofing sheets or shingle bundles.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://github.io"><div><h3>Rent vs. Buy Home Affordability Analyzer</h3><p>Model 10-year net housing wealth between renting and buying including mortgage P&amp;I and home equity growth.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+</div>
+</div>
+
+<div class="hub" data-hub data-category="agri">
+<div class="hub-head"><h2>4. Agricultural &amp; Food Input Scarcity Hub</h2><span class="badge" style="background:#15803d">Agri &amp; Livestock</span></div>
+<div class="grid">
+<a class="tool-card" href="https://github.io"><div><span class="tag-popular">Most Popular</span><h3>Livestock &amp; Poultry Feed Formulator</h3><p>Use Pearson Square crude protein balancing to formulate broiler, layer, and fish rations at lowest batch cost.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://github.io"><div><h3>Crop Fertilizer NPK &amp; Yield ROI</h3><p>Calculate exact 50kg fertilizer bags per hectare and net harvest profit return on fertilizer investment.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://github.io"><div><h3>Farm Irrigation Water &amp; Pump Sizer</h3><p>Compute daily gross water volume in liters and cubic meters across drip, sprinkler, and furrow systems.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+</div>
+</div>
+
+<div class="hub" data-hub data-category="nigeria">
+<div class="hub-head"><h2>5. Regional Fintech &amp; SME Toolkit (Nigeria)</h2><span class="badge" style="background:#6d28d9">Fintech &amp; Tax</span></div>
+<div class="grid">
+<a class="tool-card" href="invoice-link-studio/whatsapp-quote-configurator.html"><div><h3>WhatsApp Instant Quote &amp; Order Configurator</h3><p>Let customers select packages, compute instant totals, and send pre-filled quotes straight to your WhatsApp.</p></div><div class="card-footer"><span class="tool-link">Open Configurator &rarr;</span><span class="embed-hint">Available for Websites</span></div></a>
+<a class="tool-card" href="https://github.io"><div><span class="tag-popular">Most Popular</span><h3>Nigerian Fintech, PAYE Tax &amp; SME Calculators</h3><p>Calculate Flutterwave payment fees, POS agent daily net profit, PAYE income tax, short-let ROI, and SME loans.</p></div><div class="card-footer"><span class="tool-link">Open Toolkit &rarr;</span><span class="embed-hint">Available for Websites</span></div></a>
+</div>
+</div>
+
+<section style="max-width:1100px;margin:28px auto;padding:0 16px">
+  <div style="text-align:center;margin-bottom:16px">
+    <span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0d9488"><div id="nx-resume" style="display:none;max-width:1100px;margin:14px auto 0;padding:10px 16px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;font-size:13px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+  <div><strong style="color:#0f766e">Welcome back &bull; Jump back in:</strong> <span id="nx-resume-links"></span></div>
+  <button onclick="localStorage.removeItem('nx_recent');document.getElementById('nx-resume').style.display='none'" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:12px">Clear</button>
+</div>
+
+Nexus Everyday Apps Hub &bull; Free &amp; Zero-Login</span>
+    <h2 style="margin:6px 0;font-size:24px">Interactive Tools Built For Everyday Return Use</h2>
+    <p style="color:#64748b;max-width:680px;margin:0 auto;font-size:14px">Beyond calculators: persistent browser apps across Finance, Productivity, Business, and Learning with zero sign-up required.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px"><div style="font-size:11px;font-weight:800;color:#0d9488">MONEY &amp; FINANCE</div><h3 style="margin:6px 0;font-size:16px">Budget, Savings &amp; Net Worth Tracker</h3><p style="font-size:13px;color:#475569;margin-bottom:10px">Track monthly income, expenses, and savings rate privately in NGN, USD, GBP, or EUR.</p><a href="apps/budget-networth-tracker.html" style="font-weight:700;color:#0f172a;text-decoration:none">Open Finance Tracker &rarr;</a></div>
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px"><div style="font-size:11px;font-weight:800;color:#4f46e5">PRODUCTIVITY</div><h3 style="margin:6px 0;font-size:16px">Daily Focus &amp; Priority Planner</h3><p style="font-size:13px;color:#475569;margin-bottom:10px">Plan your daily top priorities and measure execution progress offline.</p><a href="apps/daily-focus-planner.html" style="font-weight:700;color:#0f172a;text-decoration:none">Open Daily Planner &rarr;</a></div>
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px"><div style="font-size:11px;font-weight:800;color:#0284c7">BUSINESS &amp; SME</div><h3 style="margin:6px 0;font-size:16px">Shop Inventory &amp; Net Profit Register</h3><p style="font-size:13px;color:#475569;margin-bottom:10px">Zero-subscription stock tracker, 1-tap sales register, and profit counter.</p><a href="apps/sme-profit-register.html" style="font-weight:700;color:#0f172a;text-decoration:none">Open Shop Register &rarr;</a></div>
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px"><div style="font-size:11px;font-weight:800;color:#0369a1">EDUCATION &amp; LEARNING</div><h3 style="margin:6px 0;font-size:16px">Active-Recall Study &amp; Flashcard Studio</h3><p style="font-size:13px;color:#475569;margin-bottom:10px">Build and test exam flashcards locally for WAEC, JAMB, and professional exams.</p><a href="apps/active-recall-cbt.html" style="font-weight:700;color:#0f172a;text-decoration:none">Open Study Studio &rarr;</a></div>
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px"><div style="font-size:11px;font-weight:800;color:#7e22ce">4C. FILM &amp; CONTENT STUDIO</div><h3 style="margin:6px 0;font-size:16px">Video, Movie &amp; Skit Studio Planner</h3><p style="font-size:13px;color:#475569;margin-bottom:10px">Price film &amp; skit shoots, calculate 50% booking deposits, and manage call sheets.</p><a href="apps/video-studio-planner.html" style="font-weight:700;color:#0f172a;text-decoration:none">Open Studio Planner &rarr;</a></div>
+<div class="card">
+  <span class="tag" style="background:#ecfdf5;color:#065f46">LIFE SCIENCES &amp; CELLULAR LAB</span>
+  <h3>Cellular Biology &amp; Living Systems Lab</h3>
+  <p>Interactive cell membrane osmosis canvas, mitochondrial ATP energy budget, and live DNA-to-protein codon workbench.</p>
+  <a href="apps/cellular-bio-lab.html" class="card-link">Open Cellular Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#eef2ff;color:#3730a3">CHRONOBIOLOGY &amp; SLEEP LAB</span>
+  <h3>Cellular Circadian Rhythm &amp; Sleep Lab</h3>
+  <p>24-hour molecular clock curve, morning sunlight vs. blue-light melatonin model, and 90-minute sleep cycle planner.</p>
+  <a href="apps/circadian-sleep-lab.html" class="card-link">Open Circadian Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#ffe4e6;color:#9f1239">CELLULAR IMMUNOLOGY LAB</span>
+  <h3>Immune Cell Defense &amp; Pathogen Lab</h3>
+  <p>Live macrophage phagocytosis, adaptive B-cell antibody surge, and primary vs. memory immune response simulator.</p>
+  <a href="apps/immune-defense-lab.html" class="card-link">Open Immune Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#f3e8ff;color:#6b21a8">CELLULAR NEUROSCIENCE LAB</span>
+  <h3>Neural Synapse, Focus &amp; Plasticity Lab</h3>
+  <p>Live myelinated action potentials, synaptic neurotransmitter release, and focus-driven synaptic plasticity simulator.</p>
+  <a href="apps/neural-synapse-lab.html" class="card-link">Open Neural Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#dcfce7;color:#166534">MICROBIOME &amp; NUTRITION LAB</span>
+  <h3>Gut Microbiome &amp; Cellular Nutrition Lab</h3>
+  <p>Fiber-to-butyrate SCFA fermentation, colonocyte ATP energy, and epithelial tight junction barrier simulator.</p>
+  <a href="apps/microbiome-nutrition-lab.html" class="card-link">Open Microbiome Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#fee2e2;color:#991b1b">CELLULAR PHYSIOLOGY LAB</span>
+  <h3>Red Blood Cell Oxygen &amp; Circulation Lab</h3>
+  <p>Hemoglobin O&#8322; transport, capillary flow viscosity, hydration, and mitochondrial oxygen delivery simulator.</p>
+  <a href="apps/oxygen-circulation-lab.html" class="card-link">Open Oxygen Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#e0f2fe;color:#075985">APPLIED CHEMISTRY LAB</span>
+  <h3>Chemistry in Everyday Living Lab</h3>
+  <p>Acid/Base pH &amp; water purification ion simulator, LiFePO&#8324; vs. lead-acid electrochemistry, and household reactions.</p>
+  <a href="apps/chemistry-everyday-lab.html" class="card-link">Open Chemistry Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#ffedd5;color:#9a3412">FOOD &amp; KITCHEN CHEMISTRY</span>
+  <h3>Food Chemistry &amp; Preservation Lab</h3>
+  <p>Maillard browning heat zones, starch gelatinization, and salt/acid food preservation simulator.</p>
+  <a href="apps/food-chemistry-lab.html" class="card-link">Open Food Chemistry Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#ccfbf1;color:#115e59">SOIL &amp; WATER CHEMISTRY</span>
+  <h3>Soil pH Lockout &amp; Hard Water Ion Lab</h3>
+  <p>Soil pH vs. N-P-K fertilizer solubility curves and hard water Ca&#178;&#8314;/Mg&#178;&#8314; soap efficiency &amp; scale simulator.</p>
+  <a href="apps/soil-water-chemistry-lab.html" class="card-link">Open Soil &amp; Water Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#fef3c7;color:#92400e">APPLIED PHYSICS LAB</span>
+  <h3>Physics in Everyday Living Lab</h3>
+  <p>Ohm's Law 48V solar circuit explorer, acoustic wave frequency oscilloscope, and gravity water tank pressure lab.</p>
+  <a href="apps/physics-everyday-lab.html" class="card-link">Open Physics Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#ffedd5;color:#9a3412">THERMODYNAMICS &amp; HEAT LAB</span>
+  <h3>Solar Heat &amp; Building Insulation Lab</h3>
+  <p>Conductive roof heat gain (Q = U&times;A&times;&Delta;T), cool-roof AC savings, and passive evaporative cooling simulator.</p>
+  <a href="apps/thermodynamics-heat-lab.html" class="card-link">Open Thermodynamics Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#e0f2fe;color:#0369a1">OPTICS &amp; PHOTONICS LAB</span>
+  <h3>Solar Photons &amp; Lens Optics Lab</h3>
+  <p>Electromagnetic spectrum eV energy, silicon solar bandgap conversion, and thin-lens focal length simulator.</p>
+  <a href="apps/optics-photons-lab.html" class="card-link">Open Optics Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#e0f2fe;color:#075985">EARTH &amp; HYDROLOGY LAB</span>
+  <h3>Water Cycle &amp; Rainwater Aquifer Lab</h3>
+  <p>Rooftop rainwater catchment yield, permeable soil aquifer recharge, and urban flood runoff simulator.</p>
+  <a href="apps/water-cycle-aquifer-lab.html" class="card-link">Open Water Cycle Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#dcfce7;color:#166534">EARTH &amp; SOIL CARBON LAB</span>
+  <h3>Soil Carbon &amp; Composting Ecosystem Lab</h3>
+  <p>Aerobic C:N composting ratio optimizer, soil humus rainwater retention, and carbon sequestration simulator.</p>
+  <a href="apps/soil-carbon-compost-lab.html" class="card-link">Open Soil Carbon Lab &rarr;</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#e0f2fe;color:#0369a1">ATMOSPHERE &amp; CLIMATE LAB</span>
+  <h3>Solar Irradiance &amp; Microgrid Resilience Lab</h3>
+  <p>Latitude Peak Sun Hours, atmospheric cloud transmittance, and multi-day microgrid battery autonomy simulator.</p>
+  <a href="apps/solar-weather-microgrid-lab.html" class="card-link">Open Atmosphere Lab &rarr;</a>
+</div>
+<div class="card" style="border:2px solid #14b8a6">
+  <span class="tag" style="background:#ccfbf1;color:#0f766e">GRAND SYNTHESIS &bull; ALL 4 SCIENCES</span>
+  <h3>Unified Living Systems Lab (Physics + Chem + Bio + Earth)</h3>
+  <p>Closed-loop simulator uniting solar photons, LiFePO&#8324; storage, water pH, soil humus, and cellular ATP vitality.</p>
+  <a href="science.html" class="card-link">Open Unified Systems Lab &rarr;</a>
+</div>
+  </div>
+</section>
+
+<section style="max-width:1100px;margin:32px auto;padding:0 16px">
+  <div style="text-align:center;margin-bottom:18px">
+    <span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0d9488">Live Interactive Client Demos</span>
+    <h2 style="margin:6px 0;font-size:24px">See What Nexus Labs Builds For Your Business in 24 Hours</h2>
+    <p style="color:#64748b;max-width:680px;margin:0 auto;font-size:14px">Test eight live sample client apps below &mdash; each delivered with your logo, Naira pricing, and direct WhatsApp checkout for <strong>&#8358;25,000 one-time</strong>.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px">
+      <div style="font-size:12px;font-weight:700;color:#0d9488">SOLAR &amp; ENERGY DEMO</div>
+      <h3 style="margin:6px 0;font-size:17px">SunPeak Solar Package &amp; Quote Sizer</h3>
+      <p style="font-size:13px;color:#475569;margin-bottom:12px">Sizes panels, batteries, and inverter kVA and sends instant quotes to WhatsApp.</p>
+      <a href="clients/sunpeak-solar-demo.html" style="font-weight:700;color:#0f172a;text-decoration:none">Try Live Solar Demo &rarr;</a>
+    </div>
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px">
+      <div style="font-size:12px;font-weight:700;color:#be185d">SPA, SALON &amp; CLINIC DEMO</div>
+      <h3 style="margin:6px 0;font-size:17px">Lekki Glow Appointment Booking Portal</h3>
+      <p style="font-size:13px;color:#475569;margin-bottom:12px">Lets clients select treatments, pick a date/time, and confirm on WhatsApp.</p>
+      <a href="clients/lekki-glow-booking-demo.html" style="font-weight:700;color:#0f172a;text-decoration:none">Try Live Booking Demo &rarr;</a>
+    </div>
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px">
+      <div style="font-size:12px;font-weight:700;color:#0284c7">RETAIL SHOP &amp; VENDOR DEMO</div>
+      <h3 style="margin:6px 0;font-size:17px">Lagos Gadget Hub Inventory &amp; Profit App</h3>
+      <p style="font-size:13px;color:#475569;margin-bottom:12px">Tracks stock, records daily sales, computes net profit, and highlights best-sellers.</p>
+      <a href="clients/lagos-gadget-shop-demo.html" style="font-weight:700;color:#0f172a;text-decoration:none">Try Live Shop Demo &rarr;</a>
+    </div>
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px">
+      <div style="font-size:12px;font-weight:700;color:#b45309">INVOICING &amp; BILLING DEMO</div>
+      <h3 style="margin:6px 0;font-size:17px">Apex Solar VAT Invoice &amp; Receipt App</h3>
+      <p style="font-size:13px;color:#475569;margin-bottom:12px">Generates itemized Naira invoices with 7.5% VAT, PDF print, and WhatsApp receipts.</p>
+      <a href="clients/apex-solar-invoice-demo.html" style="font-weight:700;color:#0f172a;text-decoration:none">Try Live Invoice Demo &rarr;</a>
+    </div>
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px">
+      <div style="font-size:12px;font-weight:700;color:#ea580c">RESTAURANT &amp; STOREFRONT DEMO</div>
+      <h3 style="margin:6px 0;font-size:17px">Ikeja Grill WhatsApp Menu &amp; Cart</h3>
+      <p style="font-size:13px;color:#475569;margin-bottom:12px">Mobile food/retail catalog with shopping cart, delivery fee, and WhatsApp order checkout.</p>
+      <a href="clients/ikeja-grill-storefront-demo.html" style="font-weight:700;color:#0f172a;text-decoration:none">Try Live Storefront Demo &rarr;</a>
+    </div>
+<div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px"><div style="font-size:11px;font-weight:800;color:#059669">DEMO 6 &bull; ABUJA &amp; LAGOS VENDORS</div><h3 style="margin:6px 0;font-size:16px">Smart WhatsApp Order &amp; Delivery Checkout</h3><p style="font-size:13px;color:#475569;margin-bottom:10px">Cart builder + Abuja/Lagos dispatch zone pricing + 1-click bank transfer &amp; WhatsApp receipt.</p><a href="clients/vendor-order-checkout.html" style="font-weight:700;color:#0f172a;text-decoration:none">Launch Vendor Demo &rarr;</a></div>
+<div class="card"><span class="tag" style="background:#e0e7ff;color:#3730a3">DEMO 7 &bull; SCHOOLS &amp; UNIVERSITIES</span><h3>81-Lab Campus Virtual Portal</h3><p>White-label virtual campus across 15 disciplines with live interactive lab preview drawer.</p><a href="clients/campus-81-lab-suite.html" class="card-link">Launch Campus Demo &rarr;</a></div>
+<div class="card"><span class="tag" style="background:#ccfbf1;color:#0f766e">DEMO 8 &bull; B2B OUTREACH KIT</span><h3>1-Click School WhatsApp Pitch Kit</h3><p>Custom school proposal generator with 1-tap WhatsApp outreach copy and demo link.</p><a href="clients/school-pitch-kit.html" class="card-link">Open Pitch Kit &rarr;</a></div>
+  </div>
+</section>
+
+<div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;border-radius:16px;padding:28px 24px;margin:36px 0 24px;border:1px solid #334155">
+  <span style="display:inline-block;background:#fef3c7;color:#92400e;font-size:11px;font-weight:800;padding:4px 12px;border-radius:99px;text-transform:uppercase;margin-bottom:10px">For Businesses, Engineers &amp; Creators</span>
+  <h2 style="margin:0 0 8px;font-size:22px;color:#fff">Turn These Calculators &amp; AI Apps Into Revenue for Your Business</h2>
+  <p style="margin:0 0 20px;color:#cbd5e1;font-size:14px;max-width:720px">Solar installers, construction suppliers, farms, and fintech startups use our custom calculators to capture buyer leads and generate instant WhatsApp quotes.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+    <div style="background:#0f172a;border:1px solid #334155;border-radius:12px;padding:18px">
+      <div style="color:#2dd4bf;font-weight:800;font-size:13px;text-transform:uppercase">Self-Serve AI Builder</div>
+      <h3 style="margin:6px 0;color:#fff;font-size:18px">Nexus Custom Tool Compiler &mdash; &#8358;2,500</h3>
+      <p style="color:#94a3b8;font-size:13px;margin:0 0 14px">Need a specific formula right now? Describe it in plain English and compile a downloadable standalone calculator in seconds.</p>
+      <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="display:inline-block;background:#14b8a6;color:#0f172a;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:13px">Build Custom Tool (&#8358;2,500) &rarr;</a>
+    </div>
+    <div style="background:#0f172a;border:1px solid #14b8a6;border-radius:12px;padding:18px">
+      <div style="color:#fbbf24;font-weight:800;font-size:13px;text-transform:uppercase">Done-For-You Business License</div>
+      <h3 style="margin:6px 0;color:#fff;font-size:18px">White-Label Website Embed &mdash; &#8358;25,000</h3>
+      <p style="color:#94a3b8;font-size:13px;margin:0 0 14px">Get any calculator from our 5 hubs branded with your company logo, Naira pricing, and direct WhatsApp order button installed on your site.</p>
+      <a href="intake.html?service=White-Label%20Business%20License%20(NGN%2025,000)" style="display:inline-block;background:#fbbf24;color:#0f172a;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:13px">License For Your Business &rarr;</a>
+    </div>
+  </div>
+</div>
+<div style="max-width:960px;margin:12px auto;padding:0 4px"><a href="intake.html?service=Custom%20Calculator%20or%20App%20Build" class="hero-cta">Request a Custom Build &rarr;</a></div>
+</div>
+</div>
+
+
+<div style="max-width:960px;margin:18px auto;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:18px">
+  <span style="font-size:11px;font-weight:800;color:#0d9488;letter-spacing:.06em">FREE EMBEDDABLE WIDGETS &amp; SEO TOOLS</span>
+  <h3 style="margin:6px 0;font-size:18px">Embed Any Nexus Calculator or Checkout on Your Site in 1 Line</h3>
+  <p style="font-size:13px;color:#475569;margin:0 0 10px">Bloggers, agencies, and businesses worldwide can embed our tools free &mdash; or order a custom white-label license with zero phone calls.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700">
+    <a href="tools/whatsapp-order-checkout-builder.html" style="color:#0f172a">WhatsApp Checkout Builder &rarr;</a>
+    <a href="tools/solar-inverter-battery-calculator.html" style="color:#0f172a">Solar &amp; Battery Sizer &rarr;</a>
+    <a href="tools/free-vat-invoice-generator.html" style="color:#0f172a">VAT Invoice Generator &rarr;</a>
+    <a href="tools/whatsapp-appointment-booking-widget.html" style="color:#0f172a">WhatsApp Booking Widget &rarr;</a>
+    <a href="tools/poultry-fish-feed-calculator.html" style="color:#0f172a">Poultry &amp; Fish Feed Sizer &rarr;</a>
+    <a href="tools/cement-block-concrete-calculator.html" style="color:#0f172a">Concrete &amp; Block Estimator &rarr;</a>
+    <a href="tools/nigeria-paye-tax-pos-calculator.html" style="color:#0f172a">Nigeria PAYE &amp; POS Toolkit &rarr;</a>
+    <a href="tools/client-proposal-contract-generator.html" style="color:#0f172a">Proposal &amp; Contract Builder &rarr;</a>
+    <a href="tools/interactive-cell-biology-lab.html" style="color:#0f172a">Interactive Cell Biology Lab &rarr;</a>
+    <a href="tools/circadian-rhythm-sleep-lab.html" style="color:#0f172a">Circadian Sleep Lab &rarr;</a>
+    <a href="tools/immune-system-virtual-lab.html" style="color:#0f172a">Immune Cell Defense Lab &rarr;</a>
+    <a href="tools/neural-synapse-virtual-lab.html" style="color:#0f172a">Neural Synapse Lab &rarr;</a>
+    <a href="tools/gut-microbiome-virtual-lab.html" style="color:#0f172a">Gut Microbiome Lab &rarr;</a>
+    <a href="tools/oxygen-circulation-virtual-lab.html" style="color:#0f172a">Oxygen &amp; Circulation Lab &rarr;</a>
+    <a href="tools/chemistry-everyday-virtual-lab.html" style="color:#0f172a">Everyday Chemistry Lab &rarr;</a>
+    <a href="tools/food-chemistry-virtual-lab.html" style="color:#0f172a">Food Chemistry Lab &rarr;</a>
+    <a href="tools/soil-water-chemistry-virtual-lab.html" style="color:#0f172a">Soil &amp; Water Chemistry Lab &rarr;</a>
+    <a href="tools/physics-everyday-virtual-lab.html" style="color:#0f172a">Everyday Physics Lab &rarr;</a>
+    <a href="tools/thermodynamics-heat-virtual-lab.html" style="color:#0f172a">Thermodynamics &amp; Heat Lab &rarr;</a>
+    <a href="tools/optics-photons-virtual-lab.html" style="color:#0f172a">Optics &amp; Photons Lab &rarr;</a>
+    <a href="tools/water-cycle-virtual-lab.html" style="color:#0f172a">Water Cycle &amp; Aquifer Lab &rarr;</a>
+    <a href="tools/soil-carbon-virtual-lab.html" style="color:#0f172a">Soil Carbon &amp; Compost Lab &rarr;</a>
+    <a href="tools/solar-weather-virtual-lab.html" style="color:#0f172a">Atmosphere &amp; Microgrid Lab &rarr;</a>
+    <a href="tools/unified-living-systems-virtual-lab.html" style="color:#0f172a">Unified Living Systems Lab &rarr;</a>
+    <a href="tools/visual-color-arts-virtual-lab.html" style="color:#0f172a">Visual &amp; Color Arts Lab &rarr;</a>
+    <a href="tools/perspective-light-arts-virtual-lab.html" style="color:#0f172a">Perspective &amp; Chiaroscuro Lab &rarr;</a>
+    <a href="tools/spatial-architecture-arts-virtual-lab.html" style="color:#0f172a">Spatial &amp; Architecture Arts Lab &rarr;</a>
+    <a href="tools/music-sonic-arts-virtual-lab.html" style="color:#0f172a">Music &amp; Sonic Arts Lab &rarr;</a>
+    <a href="tools/vocal-pitch-ear-virtual-lab.html" style="color:#0f172a">Vocal &amp; Ear Training Lab &rarr;</a>
+    <a href="tools/acoustic-mix-eq-virtual-lab.html" style="color:#0f172a">Acoustic &amp; Studio EQ Lab &rarr;</a>
+    <a href="tools/story-narrative-arts-virtual-lab.html" style="color:#0f172a">Story &amp; Narrative Arts Lab &rarr;</a>
+    <a href="tools/poetry-meter-rhyme-virtual-lab.html" style="color:#0f172a">Poetic Meter &amp; Rhyme Lab &rarr;</a>
+    <a href="tools/rhetoric-speechcraft-virtual-lab.html" style="color:#0f172a">Rhetoric &amp; Speechcraft Lab &rarr;</a>
+    <a href="tools/cinema-framing-arts-virtual-lab.html" style="color:#0f172a">Cinematography Framing Lab &rarr;</a>
+    <a href="tools/film-lighting-mood-virtual-lab.html" style="color:#0f172a">Film Lighting &amp; Mood Lab &rarr;</a>
+    <a href="tools/film-editing-pacing-virtual-lab.html" style="color:#0f172a">Film Editing &amp; Pacing Lab &rarr;</a>
+    <a href="tools/unified-creative-arts-virtual-lab.html" style="color:#0f172a">Unified Creative Arts Lab &rarr;</a>
+    <a href="tools/logic-critical-thinking-virtual-lab.html" style="color:#0f172a">Logic &amp; Critical Thinking Lab &rarr;</a>
+    <a href="tools/decision-ethics-philosophy-virtual-lab.html" style="color:#0f172a">Decision Ethics Lab &rarr;</a>
+    <a href="tools/stoic-wisdom-biases-virtual-lab.html" style="color:#0f172a">Stoic Wisdom &amp; Biases Lab &rarr;</a>
+    <a href="tools/unified-practical-wisdom-virtual-lab.html" style="color:#0f172a">Unified Practical Wisdom Lab &rarr;</a>
+    <a href="tools/supply-demand-economics-virtual-lab.html" style="color:#0f172a">Supply &amp; Demand Economics Lab &rarr;</a>
+    <a href="tools/game-theory-strategy-virtual-lab.html" style="color:#0f172a">Game Theory &amp; Payoff Matrix Lab &rarr;</a>
+    <a href="tools/opportunity-cost-utility-virtual-lab.html" style="color:#0f172a">Opportunity Cost &amp; Utility Lab &rarr;</a>
+    <a href="tools/unified-economic-systems-virtual-lab.html" style="color:#0f172a">Unified Economic Systems Lab &rarr;</a>
+    <a href="tools/structural-beam-engineering-virtual-lab.html" style="color:#0f172a">Structural Beam Engineering Lab &rarr;</a>
+    <a href="tools/microgrid-dispatch-engineering-virtual-lab.html" style="color:#0f172a">Microgrid Power Dispatch Lab &rarr;</a>
+    <a href="tools/water-filtration-hydraulics-virtual-lab.html" style="color:#0f172a">Water Filtration Engineering Lab &rarr;</a>
+    <a href="tools/unified-engineering-systems-virtual-lab.html" style="color:#0f172a">Unified Engineering Systems Lab &rarr;</a>
+    <a href="tools/algorithms-complexity-cs-virtual-lab.html" style="color:#0f172a">Sorting &amp; Big-O CS Lab &rarr;</a>
+    <a href="tools/neural-network-weights-virtual-lab.html" style="color:#0f172a">Neural Network Weights Lab &rarr;</a>
+    <a href="tools/cryptography-hashing-security-virtual-lab.html" style="color:#0f172a">Cryptography &amp; SHA-256 Lab &rarr;</a>
+    <a href="tools/unified-ai-computing-virtual-lab.html" style="color:#0f172a">Unified AI &amp; Computing Lab &rarr;</a>
+    <a href="tools/ai-app-and-music-studio.html" style="color:#0f172a">16-Engine AI &amp; Music Studio &rarr;</a>
+    <a href="tools/budget-savings-networth-tracker.html" style="color:#0f172a">Budget &amp; Net Worth Tracker &rarr;</a>
+    <a href="tools/shop-inventory-profit-register.html" style="color:#0f172a">Shop Inventory &amp; POS Register &rarr;</a>
+    <a href="tools/waec-jamb-flashcard-study-studio.html" style="color:#0f172a">WAEC/JAMB Study Studio &rarr;</a>
+    <a href="tools/daily-focus-priority-planner.html" style="color:#0f172a">Daily Focus Planner &rarr;</a>
+    <a href="store.html" style="color:#0d9488">Global Agency Bundle ($29 / &#8358;25,000) &rarr;</a>
+  </div>
+</div>
+<section style="max-width:960px;margin:24px auto;padding:20px;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;color:#1e293b;line-height:1.7">
+<h2 style="margin-top:0;font-size:21px">Practical Engineering, Financial &amp; Agricultural Methodology Behind Nexus Labs</h2>
+<p>Every tool on Nexus Labs is built to solve real resource-sizing decisions before money is spent on hardware, materials, or farm inputs. For example, when sizing an off-grid solar installation in Nigeria or Sub-Saharan Africa, undersizing battery depth-of-discharge leads to premature bank failure, while oversizing panels wastes scarce capital. Our Off-Grid Solar Sizer applies regional Peak Sun Hours (PSH), inverter efficiency losses, and LiFePO4 versus lead-acid cycle depth so homeowners and installers can compare exact kilowatt-hour requirements before purchasing.</p>
+<p>In agriculture and construction, small formula errors multiply across batches. Our Livestock Feed Formulator uses the Pearson Square crude-protein balancing method to combine local energy sources (such as maize or cassava meal) with protein concentrates (such as soybean meal or fishmeal) to hit exact target protein percentages at minimum cost per 100 kg batch. Likewise, our Concrete Slab and Masonry Estimator calculates dry-to-wet volume bulking factors (1.54x) across standard 1:2:4 and 1:3:6 mix ratios so builders order accurate quantities of 50 kg cement bags, sharp sand, and granite.</p>
+<p>Beyond standalone calculators, our 89 interactive virtual laboratories across 17 disciplines across Biology, Chemistry, Physics, Earth Science, Mathematics, Engineering, Economics, Sustainability, Sound Engineering, and Architecture give students and independent learners hands-on visual models that run completely offline in any standard web browser.</p>
+</section>
+<footer>
+<div style="margin-bottom:10px">
+<a href="about.html" style="color:#0f766e;margin:0 10px;text-decoration:none;font-weight:600">About</a> &bull;
+<a href="privacy.html" style="color:#0f766e;margin:0 10px;text-decoration:none;font-weight:600">Privacy Policy</a> &bull;
+<a href="intake.html?service=Hire%20Nexus%20Async%20Team" style="color:#0f766e;margin:0 10px;text-decoration:none;font-weight:600">Hire Me / Custom Solutions</a>
+</div>
+Built &amp; Maintained by Alugbara Prince &bull; Calculation inputs run locally in your browser; see Privacy Policy for local storage &amp; third-party disclosures.
+</footer>
+
+<script>
+let activeCategory = 'all';
+
+function selectCategory(cat, btn) {
+  activeCategory = cat;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  filterTools();
+}
+
+function filterTools() {
+  const q = document.getElementById('filter').value.toLowerCase().trim();
+  let totalVisible = 0;
+
+  document.querySelectorAll('[data-hub]').forEach(hub => {
+    const matchesCat = activeCategory === 'all' || hub.dataset.category === activeCategory;
+    let hubVisible = false;
+
+    hub.querySelectorAll('.tool-card').forEach(card => {
+      const matchesText = card.textContent.toLowerCase().includes(q);
+      const show = matchesCat && matchesText;
+      card.style.display = show ? 'flex' : 'none';
+      if (show) {
+        hubVisible = true;
+        totalVisible++;
+      }
+    });
+
+    hub.style.display = hubVisible ? 'block' : 'none';
+  });
+
+  document.getElementById('emptyState').style.display = totalVisible === 0 ? 'block' : 'none';
+}
+</script>
+
+<script>
+(function(){
+  const KEY = "nx_recent";
+  document.querySelectorAll('a[href^="apps/"], a[href^="clients/"]').forEach(a => {
+    a.addEventListener("click", () => {
+      const card = a.closest("div");
+      const title = card && card.querySelector("h3") ? card.querySelector("h3").textContent.trim() : a.textContent.trim();
+      let list = JSON.parse(localStorage.getItem(KEY) || "[]").filter(x => x.href !== a.getAttribute("href"));
+      list.unshift({ title, href: a.getAttribute("href") });
+      localStorage.setItem(KEY, JSON.stringify(list.slice(0, 3)));
+    });
+  });
+  const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+  if (saved.length) {
+    const bar = document.getElementById("nx-resume");
+    const box = document.getElementById("nx-resume-links");
+    box.innerHTML = saved.map(s => `<a href="${s.href}" style="margin-left:10px;color:#0f172a;font-weight:700;text-decoration:underline">${s.title}</a>`).join("");
+    bar.style.display = "flex";
+  }
+})();
+</script>
+
+<div id="nx-async-bar" class="no-print" style="max-width:860px;margin:18px auto;padding:12px 16px;background:#0f172a;color:#f8fafc;border-radius:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-family:system-ui,sans-serif;font-size:13px"><span><strong>Need a custom or white-label version?</strong> No phone calls needed &mdash; submit a 60-sec brief.</span><a href="intake.html?service=Global%20Scarcity%20and%20Resource%20Optimization%20Calculators" style="background:#14b8a6;color:#0f172a;padding:7px 13px;border-radius:8px;font-weight:800;text-decoration:none">24/7 Async Intake &rarr;</a></div>
+    
+
+
+</body>
+</html>
+
+    <!-- Place your <a> tool cards inside this grid -->
+  </div>
+</div>
