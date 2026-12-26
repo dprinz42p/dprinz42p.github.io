@@ -1,30 +1,30 @@
-> **Nexus ? useful technology, accessible to everyone.**
+# Nexus Labs ? Useful Technology & Applied Intelligence, Accessible to Everyone
 
-# Nexus Labs  Resource & Scarcity Optimization Calculators
+**Engineered & Maintained by Alugbara Prince**
+Live Ecosystem Hub: https://dprinz42p.github.io/
+16-Engine AI & Music Studio: https://nexus-gemini-compiler-1.onrender.com/
 
-An open-source, zero-dependency suite of **150+ multi-currency web calculators** engineered to eliminate energy, financial, agricultural, construction, and SME resource waste.
+---
 
-- **Live Deployment:** https://dprinz42p.github.io/
-- **UN SDG Impact Dossier:** https://dprinz42p.github.io/about.html
-- **Privacy & Zero-Tracking Policy:** https://dprinz42p.github.io/privacy.html
-- **License:** MIT License (`LICENSE`)
+## Vision & Institutional Architecture
+**Nexus Labs** is an integrated digital infrastructure, decision-intelligence, and AI application ecosystem designed to solve high-stakes operational, educational, and creative problems without recurring SaaS fees, expensive hardware, or constant internet dependence.
 
-## Technical Architecture
-- **Stack:** 100% pure HTML5, CSS3, and client-side Vanilla JavaScript (ECMAScript).
-- **Zero Backend / Zero Tracking:** All mathematical formulas, currency conversions (NGN, USD, GBP, EUR, ZAR, KES, GHS, MUR, AUD), and state calculations execute locally inside the user's browser with zero cookies, user accounts, or external tracking scripts.
-- **Modular Hub Structure:** The root portal (`index.html`) links across 13 specialized open-source tool repositories under `https://github.com/dprinz42p` covering Solar Sizing, Macro & Debt Scarcity, Construction Estimating, Livestock & Crop Inputs, and SME Fintech Tools.
+Built around a modular three-tier architecture?**Portfolio Governance**, **Shared Intelligence Foundation**, and **Independent Production Applications**?Nexus Labs operates as reusable decision infrastructure for businesses, schools, agencies, engineers, and creators across Nigeria and worldwide.
 
-## Quickstart: How to Run Locally
-Any developer or organization can deploy or run this suite offline in under 30 seconds:
+## Core Ecosystem Pillars
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/dprinz42p/dprinz42p.github.io.git
-   cd dprinz42p.github.io
-   ```
-2. **Launch locally:**
-   - **Option A (Direct Browser):** Double-click `index.html` to open directly in Chrome, Firefox, Edge, or Safari ? no build step required.
-   - **Option B (Local HTTP Server):** Run `python -m http.server 8080` and open `http://localhost:8080` in your browser.
+### 1. Resource & Scarcity Optimization Calculators (15+ Multi-Currency Tools)
+* **Solar & Energy Scarcity Hub:** Off-Grid Solar, LiFePO4 Battery & Inverter Sizer, Appliance Wattage Builder, and 15-Year Solar ROI Calculator.
+* **Capital & Debt Scarcity Hub:** Debt Avalanche vs. Snowball Optimizer, Startup Cash Runway & Burn-Rate Survival Calculator, and Inflation Purchasing Power Eroder.
+* **Construction & Material Hub:** 1:2:4 Concrete Slab, Block & Mortar Estimator (1.54x bulking factor), Roofing Pitch & Sheet Calculator, and Rent vs. Buy Analyzer.
+* **Agricultural & Food Input Hub:** Pearson Square Livestock & Poultry Feed Formulator, Crop Fertilizer NPK & Yield ROI, and Farm Irrigation Water & Pump Sizer.
+* **Nigerian Fintech & SME Toolkit:** Flutterwave fee calculator, POS agent daily net profit register, PAYE income tax calculator, short-let ROI, and SME loan amortization.
 
-## Contributing & Feedback
-Report formula edge cases, suggest new calculators, or submit bug reports via GitHub Issues: `https://github.com/dprinz42p/dprinz42p.github.io/issues/new`.
+### 2. The 89-Lab Virtual Campus & Offline Everyday Apps (17 Disciplines)
+Self-contained, offline-capable interactive laboratories and persistent browser tools across Physics, Chemistry, Biology, Earth Science, Engineering, AI & Computing, Economics, Practical Wisdom, Entrepreneurship, Linguistics & Media Literacy, and Creative Arts.
+
+### 3. Nexus 16-Engine Universal AI Application Studio
+Plain-English software and media compiler generating standalone Shop Inventory & POS Ledgers, WhatsApp Storefronts, Appointment Booking Portals, VAT Invoice Generators, CBT Exam Builders, Custom Formula Compilers, and Afrobeats / Highlife / Amapiano audio productions.
+
+### 4. White-Label B2B & Institutional Infrastructure (`embed.js`)
+One-line embeddable widget and instant white-label commercial licensing with zero monthly SaaS fees.
