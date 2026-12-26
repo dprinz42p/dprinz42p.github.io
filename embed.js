@@ -11,7 +11,7 @@
   ifr.loading = "lazy";
   var bar = document.createElement("div");
   bar.style.cssText = "background:#0f172a;color:#cbd5e1;padding:8px 14px;font-family:system-ui,sans-serif;font-size:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px";
-  bar.innerHTML = '<span>Interactive Tool Powered by <strong style="color:#2dd4bf">Nexus Labs</strong></span><a href="https://dprinz42p.github.io/intake.html?service=White-Label%20Widget%20License" target="_blank" rel="noopener" style="color:#2dd4bf;font-weight:700;text-decoration:none">Get Your Own Branded Widget &rarr;</a>';
+  bar.innerHTML = '<span>Interactive Tool Powered by <strong style="color:#2dd4bf">Nexus Labs</strong></span><a href="https://dprinz42p.github.io/https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="color:#2dd4bf;font-weight:700;text-decoration:none">Get Your Own Branded Widget &rarr;</a>';
   wrap.appendChild(ifr);
   wrap.appendChild(bar);
   s.parentNode.insertBefore(wrap, s.nextSibling);
