@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24/7 Customer FAQ &amp; Lead-Capture Co-Pilot Widget &mdash; White-Label Demo</title>
+<script src="/nexus-brand-banner.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 20px; }
+  .wrap { max-width: 1020px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+  @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
+  .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.05); }
+  .badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 6px 0; font-size: 20px; color: #0f172a; }
+  .sub { font-size: 13px; color: #64748b; margin: 0 0 16px 0; line-height: 1.45; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab { flex: 1; min-width: 110px; padding: 9px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f1f5f9; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .tab.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+  label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin: 10px 0 4px 0; }
+  input, textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-family: inherit; }
+  .chat-box { background: #0f172a; color: #f8fafc; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; height: 470px; border: 1px solid #1e293b; }
+  .chat-head { background: #0284c7; color: #fff; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .chat-msgs { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.45; }
+  .msg { padding: 10px 12px; border-radius: 10px; max-width: 88%; white-space: pre-wrap; }
+  .bot { background: #1e293b; color: #f1f5f9; align-self: flex-start; border: 1px solid #334155; }
+  .usr { background: #0284c7; color: #fff; align-self: flex-end; }
+  .chips { padding: 8px 12px; background: #0b1120; border-top: 1px solid #1e293b; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: #1e293b; color: #7dd3fc; border: 1px solid #334155; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .chip:hover { background: #0284c7; color: #fff; }
+  .in-row { display: flex; border-top: 1px solid #334155; background: #1e293b; }
+  .in-row input { border: none; background: transparent; color: #fff; border-radius: 0; outline: none; }
+  .in-row button { background: #0284c7; color: #fff; border: none; padding: 0 16px; font-weight: 700; cursor: pointer; }
+  .lead-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-top: 12px; }
+  .wa-btn { width: 100%; margin-top: 10px; padding: 11px; border: none; border-radius: 9px; background: #25d366; color: #0b141a; font-weight: 800; font-size: 13px; cursor: pointer; }
+  .copy-btn { margin-top: 8px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f1f5f9; font-weight: 700; font-size: 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <span class="badge">Zero-Dependency Client Co-Pilot &bull; &#8358;25,000 / $49 One-Time</span>
+    <h1 id="pageTitle">24/7 Customer FAQ &amp; Lead-Capture Co-Pilot</h1>
+    <p class="sub">Answers repetitive parent, patient, or buyer questions instantly and routes qualified leads straight to your WhatsApp desk&mdash;zero monthly AI token bills.</p>
+
+    <div class="tabs">
+      <button class="tab active" id="tSchool" onclick="setIndustry('school')">School / University</button>
+      <button class="tab" id="tClinic" onclick="setIndustry('clinic')">Clinic / Diagnostics</button>
+      <button class="tab" id="tSolar" onclick="setIndustry('solar')">Solar &amp; Inverter</button>
+    </div>
+
+    <label>Business / Institution Name</label>
+    <input type="text" id="orgName" value="Crestview International Academy" oninput="syncBrand()">
+
+    <label>WhatsApp Desk Number (+234...)</label>
+    <input type="text" id="orgWa" value="2348000000000" oninput="syncEmbed()">
+
+    <div class="lead-card">
+      <strong style="font-size:13px;">Direct Lead Handover Form (Embedded in Chat)</strong>
+      <label>Visitor Name</label>
+      <input type="text" id="leadName" placeholder="e.g. Mrs. Adebayo">
+      <label>Visitor Phone / WhatsApp</label>
+      <input type="text" id="leadPhone" placeholder="e.g. 0803 123 4567">
+      <label>Inquiry / Program / Service Needed</label>
+      <input type="text" id="leadNote" placeholder="e.g. JSS1 Admission &amp; Boarding Fee Schedule">
+      <button class="wa-btn" onclick="dispatchLead()">Send Qualified Lead to WhatsApp &rarr;</button>
+    </div>
+
+    <label style="margin-top:14px;">1-Line Website Embed Code (WordPress, Wix, Custom HTML)</label>
+    <textarea id="embedCode" rows="2" readonly></textarea>
+    <button class="copy-btn" onclick="copyEmbed()">Copy Website Embed Snippet</button>
+  </div>
+
+  <div class="card" style="padding:14px;background:#090d16;">
+    <div class="chat-box">
+      <div class="chat-head" id="chatHead">
+        <div>
+          <strong id="botTitle" style="font-size:14px;">Crestview Admissions Desk</strong>
+          <div style="font-size:11px;opacity:0.9;">Online &bull; Instant Answers &amp; Booking</div>
+        </div>
+        <span style="font-size:11px;background:rgba(0,0,0,0.22);padding:3px 8px;border-radius:999px;">24/7 Co-Pilot</span>
+      </div>
+      <div class="chat-msgs" id="chatMsgs"></div>
+      <div class="chips" id="chatChips"></div>
+      <div class="in-row">
+        <input type="text" id="chatIn" placeholder="Ask a question (e.g. fees, hours, location)...">
+        <button onclick="sendUserMsg()">Ask</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRESETS = {
+  school: {
+    defaultOrg: "Crestview International Academy",
+    role: "Admissions & Bursary Desk",
+    welcome: "Welcome! I can help with 2026/2027 admission requirements, tuition & boarding fees, entrance exam dates, or campus tours.",
+    chips: [
+      ["Tuition & Fees", "fees"],
+      ["Admission Steps", "admission"],
+      ["Hostel & Boarding", "hostel"],
+      ["Scholarships", "scholarship"]
+    ],
+    qa: [
+      { keys: ["fee", "tuition", "cost", "pay", "bursary"], ans: "Tuition varies by level/faculty with flexible 60/40 installment plans available per term/semester. Share your child's class or intended course in the Lead Form on the left and our Bursary team will send the exact PDF fee breakdown on WhatsApp." },
+      { keys: ["admi", "apply", "exam", "form", "entry"], ans: "2026/2027 admissions are currently open! Entry requires completed online registration, academic transcripts/birth certificate, and a Saturday placement screening. Enter your details on the left to book this Saturday's screening slot." },
+      { keys: ["hostel", "board", "accom", "room"], ans: "We provide secure 24/7 supervised on-campus hostels with uninterrupted solar/inverter power, sickbay access, and feeding plans included." },
+      { keys: ["scholar", "discount", "sibling"], ans: "Merit scholarships (up to 50% tuition waiver) and a 10% sibling discount are available for qualified applicants." }
+    ]
+  },
+  clinic: {
+    defaultOrg: "PrimeCare Specialist Clinic & Diagnostics",
+    role: "Patient Triage & Booking Desk",
+    welcome: "Hello! Ask about lab test prices, HMO coverage, specialist consultation hours, or book a same-day appointment.",
+    chips: [
+      ["Lab & Scan Prices", "lab"],
+      ["HMO Plans Accepted", "hmo"],
+      ["Opening Hours", "hours"],
+      ["Book Appointment", "book"]
+    ],
+    qa: [
+      { keys: ["lab", "test", "scan", "price", "cost", "checkup"], ans: "Full Wellness Checkup packages start from ₦35,000, with same-day digital results for blood work, ultrasound, and ECG. Enter your requested test on the left for an instant itemized quote." },
+      { keys: ["hmo", "insur", "hygeia", "reliance", "axa"], ans: "We accept Hygeia, Reliance HMO, AXA Mansard, Leadway Health, and NHIA enrollees. Please bring your HMO ID card or authorization code upon arrival." },
+      { keys: ["hour", "open", "time", "locat", "address"], ans: "Our Outpatient & Diagnostics center is open Mon–Sat (7:30 AM – 7:00 PM) with 24/7 emergency urgent care coverage." },
+      { keys: ["book", "appoint", "doctor", "consult"], ans: "Fill in your name, WhatsApp number, and preferred time on the left to lock in a priority doctor consultation slot with zero waiting room queue." }
+    ]
+  },
+  solar: {
+    defaultOrg: "SunGrid Energy & Inverter Systems",
+    role: "Solar Engineering & Quote Desk",
+    welcome: "Welcome! Ask about 3.5kVA–15kVA inverter packages, lithium battery lifespan, installation timelines, or installment plans.",
+    chips: [
+      ["Package Prices", "price"],
+      ["What Can 5kVA Run?", "load"],
+      ["Install Timeline", "install"],
+      ["Warranty & Battery", "warranty"]
+    ],
+    qa: [
+      { keys: ["price", "cost", "package", "kva", "quote"], ans: "Complete hybrid solar packages start from ₦980,000 (3.5kVA) up to ₦4.8M (10kVA Lithium). Enter your appliances in the Lead Form on the left for a custom engineering load sheet." },
+      { keys: ["load", "run", "ac", "fridge", "5kva"], ans: "A 5kVA Lithium system comfortably powers 1–2 inverter ACs, a refrigerator, lighting, TVs, laptops, and security cameras silently 24/7." },
+      { keys: ["install", "day", "long", "time"], ans: "Standard residential and office installations are completed cleanly within 24 to 48 hours of site audit by COREN-certified engineers." },
+      { keys: ["warrant", "batter", "lithium", "lifepo4"], ans: "Our LiFePO4 lithium battery banks carry a 5-year warranty with a 10+ year design life (4,000+ cycles)." }
+    ]
+  }
+};
+
+let activeKey = "school";
+const params = new URLSearchParams(window.location.search);
+const clientParam = params.get("client");
+const sectorParam = (params.get("sector") || "").toLowerCase();
+const accentParam = (params.get("accent") || "").replace(/[^0-9a-fA-F]/g, "");
+
+function addMsg(text, who) {
+  const box = document.getElementById("chatMsgs");
+  const d = document.createElement("div");
+  d.className = "msg " + who;
+  d.textContent = text;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function setIndustry(key, preserveClient) {
+  activeKey = key;
+  document.getElementById("tSchool").classList.toggle("active", key === "school");
+  document.getElementById("tClinic").classList.toggle("active", key === "clinic");
+  document.getElementById("tSolar").classList.toggle("active", key === "solar");
+
+  const p = PRESETS[key];
+  if (!preserveClient && !clientParam) {
+    document.getElementById("orgName").value = p.defaultOrg;
+  }
+  syncBrand();
+
+  document.getElementById("chatMsgs").innerHTML = "";
+  addMsg(p.welcome, "bot");
+
+  document.getElementById("chatChips").innerHTML = p.chips.map(([label, kw]) =>
+    `<button class="chip" onclick="quickAsk('${label}', '${kw}')">${label}</button>`
+  ).join("");
+}
+
+function syncBrand() {
+  const name = document.getElementById("orgName").value.trim() || "Partner Organization";
+  document.getElementById("pageTitle").textContent = name + " — 24/7 Customer FAQ & Lead Co-Pilot";
+  document.getElementById("botTitle").textContent = name + " — " + PRESETS[activeKey].role;
+  syncEmbed();
+}
+
+function syncEmbed() {
+  const name = encodeURIComponent(document.getElementById("orgName").value.trim() || "Client");
+  const url = `https://github.io{name}&sector=${activeKey}`;
+  document.getElementById("embedCode").value = `<iframe src="${url}" width="100%" height="560" frameborder="0" style="border-radius:14px;"></iframe>`;
+}
+
+function copyEmbed() {
+  const el = document.getElementById("embedCode");
+  el.select();
+  navigator.clipboard.writeText(el.value);
+  alert("Copied 1-line website embed code!");
+}
+
+function replyFor(query) {
+  const q = query.toLowerCase();
+  const list = PRESETS[activeKey].qa;
+  for (const item of list) {
+    if (item.keys.some(k => q.includes(k))) {
+      addMsg(item.ans, "bot");
+      return;
+    }
+  }
+  addMsg("Great question! Fill in your Name, WhatsApp number, and specific inquiry in the form on the left so a specialist from " + document.getElementById("orgName").value + " can reply directly on WhatsApp.", "bot");
+}
+
+function quickAsk(label, kw) {
+  addMsg(label, "usr");
+  replyFor(kw);
+}
+
+function sendUserMsg() {
+  const inp = document.getElementById("chatIn");
+  if (!inp.value.trim()) return;
+  const v = inp.value.trim();
+  inp.value = "";
+  addMsg(v, "usr");
+  replyFor(v);
+}
+
+document.getElementById("chatIn").addEventListener("keydown", e => {
+  if (e.key === "Enter") sendUserMsg();
+});
+
+function dispatchLead() {
+  const org = document.getElementById("orgName").value.trim() || "Partner Desk";
+  const name = document.getElementById("leadName").value.trim() || "Website Visitor";
+  const phone = document.getElementById("leadPhone").value.trim() || "Not provided";
+  const note = document.getElementById("leadNote").value.trim() || "General Enquiry";
+  const wa = document.getElementById("orgWa").value.replace(/\D/g, "") || "2348000000000";
+
+  const msg = [
+    `*NEW WEBSITE LEAD — ${org.toUpperCase()}*`,
+    `Name: ${name}`,
+    `Phone: ${phone}`,
+    `Enquiry: ${note}`
+  ].join("
+");
+
+  window.open("https://wa.me" + wa + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+if (accentParam.length === 6 || accentParam.length === 3) {
+  document.getElementById("chatHead").style.background = "#" + accentParam;
+}
+if (clientParam) {
+  document.getElementById("orgName").value = clientParam;
+}
+const startSector = PRESETS[sectorParam] ? sectorParam : "school";
+setIndustry(startSector, !!clientParam);
+</script>
+</body>
+</html>
