@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Instant WhatsApp Order &amp; Quote Builder ? White-Label Demo</title>
-<script src="nexus-brand-banner.js"></script>
+<title>Instant WhatsApp Order &amp; Quote Builder &mdash; White-Label Demo</title>
+<script src="/nexus-brand-banner.js"></script>
 <style>
   * { box-sizing: border-box; }
   body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 20px; }
@@ -55,10 +55,10 @@
 
     <label>Delivery / Site Zone</label>
     <select id="zone" onchange="renderSummary()">
-      <option value="2500">Lagos Mainland (?2,500)</option>
-      <option value="3500">Lagos Island / Lekki / VI (?3,500)</option>
-      <option value="5500">Abuja / Port Harcourt Express (?5,500)</option>
-      <option value="0">In-Store Pickup / Site Inspection (?0)</option>
+      <option value="2500">Lagos Mainland (&#8358;2,500)</option>
+      <option value="3500">Lagos Island / Lekki / VI (&#8358;3,500)</option>
+      <option value="5500">Abuja / Port Harcourt Express (&#8358;5,500)</option>
+      <option value="0">In-Store Pickup / Site Inspection (&#8358;0)</option>
     </select>
 
     <label>Promo / Discount Code (Try: NEXUS10)</label>
@@ -68,10 +68,10 @@
     <input type="text" id="bizPhone" value="2348000000000" oninput="renderSummary()">
 
     <div style="margin-top:14px;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #e2e8f0;">
-      <div class="summary-row"><span>Items Subtotal</span><strong id="subVal">?0</strong></div>
-      <div class="summary-row"><span>Delivery / Logistics</span><strong id="delVal">?2,500</strong></div>
-      <div class="summary-row"><span>Promo Discount</span><strong id="discVal" style="color:#16a34a">-?0</strong></div>
-      <div class="total-row"><span>Total Payable</span><span id="totVal">?0</span></div>
+      <div class="summary-row"><span>Items Subtotal</span><strong id="subVal">&#8358;0</strong></div>
+      <div class="summary-row"><span>Delivery / Logistics</span><strong id="delVal">&#8358;2,500</strong></div>
+      <div class="summary-row"><span>Promo Discount</span><strong id="discVal" style="color:#16a34a">-&#8358;0</strong></div>
+      <div class="total-row"><span>Total Payable</span><span id="totVal">&#8358;0</span></div>
     </div>
 
     <button class="wa-btn" onclick="sendWhatsApp()">Send Order to WhatsApp &rarr;</button>
@@ -102,11 +102,11 @@ const qty = { r1: 1, r2: 0, r3: 1, r4: 0, r5: 0, s1: 1, s2: 4, s3: 1, s4: 1, s5:
 
 const clientParam = new URLSearchParams(window.location.search).get("client");
 if (clientParam) {
-  document.getElementById("storeTitle").textContent = clientParam + " ? WhatsApp Order & Quote Builder";
+  document.getElementById("storeTitle").textContent = clientParam + " — WhatsApp Order & Quote Builder";
 }
 
 function fmt(n) {
-  return "?" + Math.round(n).toLocaleString("en-NG");
+  return "₦" + Math.round(n).toLocaleString("en-NG");
 }
 
 function switchCatalog(mode) {
@@ -156,10 +156,10 @@ function buildReceipt() {
   const cust = document.getElementById("custName").value.trim() || "Walk-In / Online Customer";
   const zoneLabel = document.getElementById("zone").selectedOptions[0].text;
   const store = clientParam || "Nexus Partner Store";
-  const lines = items.map(it => `? ${it.name} x${qty[it.id]} = ${fmt(it.price * qty[it.id])}`);
+  const lines = items.map(it => `• ${it.name} x${qty[it.id]} = ${fmt(it.price * qty[it.id])}`);
 
   const text = [
-    `*NEW ORDER / QUOTE ? ${store.toUpperCase()}*`,
+    `*NEW ORDER / QUOTE — ${store.toUpperCase()}*`,
     `Customer: ${cust}`,
     `Delivery: ${zoneLabel}`,
     `------------------------`,
@@ -200,4 +200,3 @@ renderSummary();
 </script>
 </body>
 </html>
-

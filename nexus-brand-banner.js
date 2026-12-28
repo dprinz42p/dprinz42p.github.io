@@ -5,7 +5,7 @@
 
   const rawAccent = (params.get("accent") || "0284c7").replace(/[^0-9a-fA-F]/g, "");
   const accent = (rawAccent.length === 6 || rawAccent.length === 3) ? "#" + rawAccent : "#0284c7";
-  const checkout = params.get("checkout") || "https://nexus-gemini-compiler-1.onrender.com/#agency-instant-card";
+  const checkout = params.get("checkout") || "https://onrender.com";
 
   const bar = document.createElement("div");
   bar.id = "nexus-client-preview-bar";
@@ -22,15 +22,19 @@
   const left = document.createElement("div");
   left.style.cssText = "font-size:13px;line-height:1.4;";
   left.innerHTML = `<span style="background:${accent};color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;margin-right:8px;text-transform:uppercase;">Live Client Preview</span>` +
-    `Prepared for <strong style="color:#38bdf8;">${client.replace(/</g, "&lt;")}</strong> ? Zero-Dependency Standalone Build`;
+    `Prepared for <strong style="color:#38bdf8;">${client.replace(/</g, "&lt;")}</strong> — Zero-Dependency Standalone Build`;
 
   const right = document.createElement("div");
   right.style.cssText = "display:flex;gap:8px;align-items:center;";
-  right.innerHTML = `<a href="${checkout}" target="_blank" style="background:${accent};color:#fff;text-decoration:none;font-weight:700;font-size:12px;padding:7px 13px;border-radius:7px;">Claim White-Label License (?25,000) &rarr;</a>`;
+  right.innerHTML = `<a href="${checkout}" target="_blank" style="background:${accent};color:#fff;text-decoration:none;font-weight:700;font-size:12px;padding:7px 13px;border-radius:7px;">Claim White-Label License (₦25,000) &rarr;</a>`;
 
   bar.appendChild(left);
   bar.appendChild(right);
-  document.addEventListener("DOMContentLoaded", function () {
+  if (document.body) {
     document.body.insertBefore(bar, document.body.firstChild);
-  });
+  } else {
+    document.addEventListener("DOMContentLoaded", function () {
+      document.body.insertBefore(bar, document.body.firstChild);
+    });
+  }
 })();
