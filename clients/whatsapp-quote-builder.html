@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instant WhatsApp Order &amp; Quote Builder ? White-Label Demo</title>
+<script src="nexus-brand-banner.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 20px; }
+  .wrap { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
+  @media (max-width: 780px) { .wrap { grid-template-columns: 1fr; } }
+  .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.05); }
+  h1 { margin: 0 0 4px 0; font-size: 20px; color: #0f172a; }
+  .sub { font-size: 13px; color: #64748b; margin: 0 0 16px 0; }
+  .mode-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tab { flex: 1; padding: 9px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f1f5f9; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .tab.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .item { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #f1f5f9; gap: 10px; }
+  .item:last-child { border-bottom: none; }
+  .iname { font-weight: 600; font-size: 14px; }
+  .iprice { font-size: 12px; color: #0284c7; font-weight: 700; }
+  .qty-box { display: flex; align-items: center; gap: 8px; }
+  .qbtn { width: 28px; height: 28px; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 800; cursor: pointer; }
+  .qval { min-width: 20px; text-align: center; font-weight: 700; font-size: 14px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin: 10px 0 4px 0; }
+  input, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; }
+  .summary-row { display: flex; justify-content: space-between; font-size: 13px; margin: 7px 0; color: #334155; }
+  .total-row { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; color: #0f172a; border-top: 2px solid #e2e8f0; padding-top: 10px; margin-top: 10px; }
+  .wa-btn { width: 100%; margin-top: 14px; padding: 13px; border: none; border-radius: 10px; background: #25d366; color: #0b141a; font-size: 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .copy-btn { width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; color: #0f172a; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .badge { display: inline-block; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <span class="badge">Zero-Dependency White-Label Module</span>
+    <h1 id="storeTitle">Instant WhatsApp Order &amp; Quote Builder</h1>
+    <p class="sub">Select quantities, choose delivery zone, and send a formatted Naira invoice straight to WhatsApp.</p>
+
+    <div class="mode-tabs">
+      <button class="tab active" id="tabRetail" onclick="switchCatalog('retail')">Retail / Pharmacy Catalog</button>
+      <button class="tab" id="tabService" onclick="switchCatalog('service')">Solar / Service Quote</button>
+    </div>
+
+    <div id="catalogList"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 10px 0;font-size:16px;">Order Summary &amp; WhatsApp Dispatch</h2>
+
+    <label>Customer Name</label>
+    <input type="text" id="custName" placeholder="e.g. Chinedu Okafor" oninput="renderSummary()">
+
+    <label>Delivery / Site Zone</label>
+    <select id="zone" onchange="renderSummary()">
+      <option value="2500">Lagos Mainland (?2,500)</option>
+      <option value="3500">Lagos Island / Lekki / VI (?3,500)</option>
+      <option value="5500">Abuja / Port Harcourt Express (?5,500)</option>
+      <option value="0">In-Store Pickup / Site Inspection (?0)</option>
+    </select>
+
+    <label>Promo / Discount Code (Try: NEXUS10)</label>
+    <input type="text" id="promo" placeholder="Optional code" oninput="renderSummary()">
+
+    <label>Business WhatsApp Receiver (+234...)</label>
+    <input type="text" id="bizPhone" value="2348000000000" oninput="renderSummary()">
+
+    <div style="margin-top:14px;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #e2e8f0;">
+      <div class="summary-row"><span>Items Subtotal</span><strong id="subVal">?0</strong></div>
+      <div class="summary-row"><span>Delivery / Logistics</span><strong id="delVal">?2,500</strong></div>
+      <div class="summary-row"><span>Promo Discount</span><strong id="discVal" style="color:#16a34a">-?0</strong></div>
+      <div class="total-row"><span>Total Payable</span><span id="totVal">?0</span></div>
+    </div>
+
+    <button class="wa-btn" onclick="sendWhatsApp()">Send Order to WhatsApp &rarr;</button>
+    <button class="copy-btn" onclick="copyReceipt()">Copy Formatted Receipt Text</button>
+  </div>
+</div>
+
+<script>
+const CATALOGS = {
+  retail: [
+    { id: "r1", name: "Wellness & Multivitamin Pack (30 Tabs)", price: 14500 },
+    { id: "r2", name: "Digital Blood Pressure Monitor", price: 42000 },
+    { id: "r3", name: "Hydration & Skincare Essentials Kit", price: 26800 },
+    { id: "r4", name: "First-Aid & Home Diagnostic Bundle", price: 19500 },
+    { id: "r5", name: "20,000mAh Fast-Charge Power Bank", price: 27000 }
+  ],
+  service: [
+    { id: "s1", name: "3.5kVA Hybrid Inverter + Tubular Battery", price: 980000 },
+    { id: "s2", name: "550W Monocrystalline Solar Panel (Per Unit)", price: 185000 },
+    { id: "s3", name: "Heavy-Duty Surge & Changeover Protection Kit", price: 65000 },
+    { id: "s4", name: "Full Roof Mounting & DC Cabling Package", price: 120000 },
+    { id: "s5", name: "Preventive Annual Maintenance & Audit", price: 35000 }
+  ]
+};
+
+let currentMode = "retail";
+const qty = { r1: 1, r2: 0, r3: 1, r4: 0, r5: 0, s1: 1, s2: 4, s3: 1, s4: 1, s5: 0 };
+
+const clientParam = new URLSearchParams(window.location.search).get("client");
+if (clientParam) {
+  document.getElementById("storeTitle").textContent = clientParam + " ? WhatsApp Order & Quote Builder";
+}
+
+function fmt(n) {
+  return "?" + Math.round(n).toLocaleString("en-NG");
+}
+
+function switchCatalog(mode) {
+  currentMode = mode;
+  document.getElementById("tabRetail").classList.toggle("active", mode === "retail");
+  document.getElementById("tabService").classList.toggle("active", mode === "service");
+  renderCatalog();
+  renderSummary();
+}
+
+function changeQty(id, delta) {
+  qty[id] = Math.max(0, (qty[id] || 0) + delta);
+  renderCatalog();
+  renderSummary();
+}
+
+function renderCatalog() {
+  const items = CATALOGS[currentMode];
+  document.getElementById("catalogList").innerHTML = items.map(it => `
+    <div class="item">
+      <div>
+        <div class="iname">${it.name}</div>
+        <div class="iprice">${fmt(it.price)}</div>
+      </div>
+      <div class="qty-box">
+        <button class="qbtn" onclick="changeQty('${it.id}', -1)">-</button>
+        <span class="qval">${qty[it.id] || 0}</span>
+        <button class="qbtn" onclick="changeQty('${it.id}', 1)">+</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function buildReceipt() {
+  const items = CATALOGS[currentMode].filter(it => (qty[it.id] || 0) > 0);
+  const sub = items.reduce((acc, it) => acc + it.price * qty[it.id], 0);
+  const del = sub > 0 ? Number(document.getElementById("zone").value) : 0;
+  const code = document.getElementById("promo").value.trim().toUpperCase();
+  const disc = (code === "NEXUS10") ? Math.round(sub * 0.10) : 0;
+  const total = Math.max(0, sub + del - disc);
+
+  document.getElementById("subVal").textContent = fmt(sub);
+  document.getElementById("delVal").textContent = fmt(del);
+  document.getElementById("discVal").textContent = "-" + fmt(disc);
+  document.getElementById("totVal").textContent = fmt(total);
+
+  const cust = document.getElementById("custName").value.trim() || "Walk-In / Online Customer";
+  const zoneLabel = document.getElementById("zone").selectedOptions[0].text;
+  const store = clientParam || "Nexus Partner Store";
+  const lines = items.map(it => `? ${it.name} x${qty[it.id]} = ${fmt(it.price * qty[it.id])}`);
+
+  const text = [
+    `*NEW ORDER / QUOTE ? ${store.toUpperCase()}*`,
+    `Customer: ${cust}`,
+    `Delivery: ${zoneLabel}`,
+    `------------------------`,
+    ...(lines.length ? lines : ["(No items selected)"]),
+    `------------------------`,
+    `Subtotal: ${fmt(sub)}`,
+    `Delivery: ${fmt(del)}`,
+    disc > 0 ? `Discount (NEXUS10): -${fmt(disc)}` : null,
+    `*TOTAL: ${fmt(total)}*`
+  ].filter(Boolean).join("
+");
+
+  return { text, sub };
+}
+
+function renderSummary() {
+  buildReceipt();
+}
+
+function sendWhatsApp() {
+  const { text, sub } = buildReceipt();
+  if (sub === 0) {
+    alert("Select at least one item before dispatching to WhatsApp.");
+    return;
+  }
+  const phone = document.getElementById("bizPhone").value.replace(/\D/g, "") || "2348000000000";
+  window.open("https://wa.me" + phone + "?text=" + encodeURIComponent(text), "_blank");
+}
+
+function copyReceipt() {
+  const { text } = buildReceipt();
+  navigator.clipboard.writeText(text);
+  alert("Copied formatted WhatsApp receipt to clipboard!");
+}
+
+renderCatalog();
+renderSummary();
+</script>
+</body>
+</html>
+
