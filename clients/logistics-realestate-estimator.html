@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logistics Waybill &amp; Real Estate Installment Calculator &mdash; White-Label Demo</title>
+<script src="/nexus-brand-banner.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 20px; }
+  .wrap { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+  @media (max-width: 780px) { .wrap { grid-template-columns: 1fr; } }
+  .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.05); }
+  .badge { display: inline-block; background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 4px 0; font-size: 20px; color: #0f172a; }
+  .sub { font-size: 13px; color: #64748b; margin: 0 0 16px 0; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .tab { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f1f5f9; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .tab.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin: 10px 0 4px 0; }
+  input, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; }
+  .sum-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-top: 10px; }
+  .srow { display: flex; justify-content: space-between; font-size: 13px; margin: 7px 0; color: #334155; }
+  .trow { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; color: #0f172a; border-top: 2px solid #e2e8f0; padding-top: 10px; margin-top: 10px; }
+  .wa-btn { width: 100%; margin-top: 14px; padding: 13px; border: none; border-radius: 10px; background: #25d366; color: #0b141a; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .copy-btn { width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; color: #0f172a; font-size: 13px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <span class="badge">Zero-Dependency White-Label Module &bull; &#8358;25,000 / $49</span>
+    <h1 id="mainTitle">Logistics Waybill &amp; Property Installment Calculator</h1>
+    <p class="sub">Switch between Cargo/Waybill Freight Pricing and Real Estate Payment Plan Estimator with instant WhatsApp dispatch.</p>
+
+    <div class="tabs">
+      <button class="tab active" id="btnLog" onclick="setMode('logistics')">1. Logistics &amp; Waybill Quote</button>
+      <button class="tab" id="btnEst" onclick="setMode('realestate')">2. Real Estate Installment Plan</button>
+    </div>
+
+    <div id="panelLogistics">
+      <div class="grid2">
+        <div>
+          <label>Origin Hub</label>
+          <select id="origin" onchange="calc()">
+            <option value="Lagos">Lagos (Ikeja / Lekki / Apapa)</option>
+            <option value="Abuja">Abuja (FCT)</option>
+            <option value="Port Harcourt">Port Harcourt / Onne</option>
+            <option value="Kano">Kano / Kaduna</option>
+          </select>
+        </div>
+        <div>
+          <label>Destination Zone</label>
+          <select id="dest" onchange="calc()">
+            <option value="2500">Intra-City Express (&#8358;2,500 base)</option>
+            <option value="4500">South-West Inter-State (&#8358;4,500 base)</option>
+            <option value="6500">Abuja / North-Central Air-Cargo (&#8358;6,500 base)</option>
+            <option value="7000">South-East / South-South Haulage (&#8358;7,000 base)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <label>Shipment Weight (kg)</label>
+          <input type="number" id="weight" value="12" min="1" step="0.5" oninput="calc()">
+        </div>
+        <div>
+          <label>Service Speed &amp; Insurance</label>
+          <select id="speed" onchange="calc()">
+            <option value="1">Standard 48&ndash;72hr Road (1.0x)</option>
+            <option value="1.35">Next-Day Air Express (1.35x)</option>
+            <option value="1.55">Same-Day Priority + Goods-in-Transit Cover (1.55x)</option>
+          </select>
+        </div>
+      </div>
+      <label>Declared Cargo Value (&#8358; &mdash; 1.5% optional insurance)</label>
+      <input type="number" id="cargoVal" value="150000" min="0" step="10000" oninput="calc()">
+    </div>
+
+    <div id="panelRealEstate" style="display:none;">
+      <label>Property / Plot Package</label>
+      <select id="propType" onchange="applyPresetPrice()">
+        <option value="18500000">300 SQM Residential Plot &mdash; Lekki / Epe Corridor (&#8358;18.5M)</option>
+        <option value="32000000">500 SQM Serviced Estate Plot &mdash; Ibeju-Lekki / Abuja (&#8358;32.0M)</option>
+        <option value="65000000">3-Bedroom Terrace Duplex + BQ (&#8358;65.0M)</option>
+        <option value="110000000">4-Bedroom Semi-Detached Smart Duplex (&#8358;110.0M)</option>
+      </select>
+      <div class="grid2">
+        <div>
+          <label>Property Price (&#8358;)</label>
+          <input type="number" id="propPrice" value="18500000" min="1000000" step="500000" oninput="calc()">
+        </div>
+        <div>
+          <label>Initial Down Payment (%)</label>
+          <select id="downPct" onchange="calc()">
+            <option value="20">20% Initial Deposit</option>
+            <option value="30" selected>30% Initial Deposit</option>
+            <option value="40">40% Initial Deposit</option>
+            <option value="50">50% Outright / Half-Down</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <label>Installment Tenor</label>
+          <select id="months" onchange="calc()">
+            <option value="6">6 Months (0% Interest)</option>
+            <option value="12" selected>12 Months (6% Admin/Markup)</option>
+            <option value="18">18 Months (10% Admin/Markup)</option>
+            <option value="24">24 Months (15% Admin/Markup)</option>
+          </select>
+        </div>
+        <div>
+          <label>Legal, Survey &amp; Dev Levy (&#8358;)</label>
+          <input type="number" id="legalFee" value="1500000" min="0" step="100000" oninput="calc()">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 8px 0;font-size:16px;" id="sumTitle">Instant Quote Breakdown</h2>
+    <label>Client / Prospect Name</label>
+    <input type="text" id="custName" placeholder="e.g. Engr. Musa Abdullahi" oninput="calc()">
+    <label>Company WhatsApp Desk (+234...)</label>
+    <input type="text" id="bizWa" value="2348000000000" oninput="calc()">
+
+    <div class="sum-box" id="sumLines"></div>
+
+    <button class="wa-btn" onclick="sendWa()">Send Official Quote to WhatsApp &rarr;</button>
+    <button class="copy-btn" onclick="copyQuote()">Copy Formatted Quote Text</button>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const clientParam = params.get("client");
+const modeParam = (params.get("mode") || "").toLowerCase();
+let currentMode = modeParam === "realestate" ? "realestate" : "logistics";
+let latestReceipt = "";
+
+if (clientParam) {
+  document.getElementById("mainTitle").textContent = clientParam + " — Instant Quote & Payment Estimator";
+}
+
+function fmt(n) {
+  return "₦" + Math.round(n).toLocaleString("en-NG");
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById("btnLog").classList.toggle("active", mode === "logistics");
+  document.getElementById("btnEst").classList.toggle("active", mode === "realestate");
+  document.getElementById("panelLogistics").style.display = mode === "logistics" ? "block" : "none";
+  document.getElementById("panelRealEstate").style.display = mode === "realestate" ? "block" : "none";
+  calc();
+}
+
+function applyPresetPrice() {
+  document.getElementById("propPrice").value = document.getElementById("propType").value;
+  calc();
+}
+
+function calc() {
+  const org = clientParam || "Nexus Partner Desk";
+  const cust = document.getElementById("custName").value.trim() || "Valued Client";
+
+  if (currentMode === "logistics") {
+    document.getElementById("sumTitle").textContent = "Waybill & Freight Quote Summary";
+    const origin = document.getElementById("origin").value;
+    const destLabel = document.getElementById("dest").selectedOptions[0].text.split("(")[0].trim();
+    const base = Number(document.getElementById("dest").value) || 2500;
+    const wt = Math.max(1, Number(document.getElementById("weight").value) || 1);
+    const mult = Number(document.getElementById("speed").value) || 1;
+    const val = Math.max(0, Number(document.getElementById("cargoVal").value) || 0);
+
+    const extraKgCost = wt > 5 ? (wt - 5) * 650 : 0;
+    const freight = Math.round((base + extraKgCost) * mult);
+    const ins = Math.round(val * 0.015);
+    const vat = Math.round(freight * 0.075);
+    const total = freight + ins + vat;
+
+    document.getElementById("sumLines").innerHTML = `
+      <div class="srow"><span>Base + Weight (${wt} kg)</span><strong>${fmt(freight)}</strong></div>
+      <div class="srow"><span>Goods-in-Transit Cover (1.5%)</span><strong>${fmt(ins)}</strong></div>
+      <div class="srow"><span>VAT (7.5%)</span><strong>${fmt(vat)}</strong></div>
+      <div class="trow"><span>Total Waybill</span><span>${fmt(total)}</span></div>
+    `;
+
+    latestReceipt = [
+      `*WAYBILL & FREIGHT QUOTE — ${org.toUpperCase()}*`,
+      `Client: ${cust}`,
+      `Route: ${origin} → ${destLabel}`,
+      `Weight: ${wt} kg`,
+      `Freight Charge: ${fmt(freight)}`,
+      `Transit Insurance: ${fmt(ins)}`,
+      `VAT (7.5%): ${fmt(vat)}`,
+      `*TOTAL PAYABLE: ${fmt(total)}*`
+    ].join("
+");
+  } else {
+    document.getElementById("sumTitle").textContent = "Property Payment Plan Breakdown";
+    const propLabel = document.getElementById("propType").selectedOptions[0].text.split("—")[0].trim();
+    const price = Math.max(500000, Number(document.getElementById("propPrice").value) || 18500000);
+    const downPct = Number(document.getElementById("downPct").value) || 30;
+    const months = Number(document.getElementById("months").value) || 12;
+    const legal = Math.max(0, Number(document.getElementById("legalFee").value) || 0);
+
+    const rateMap = { 6: 0, 12: 0.06, 18: 0.10, 24: 0.15 };
+    const markup = Math.round(price * (rateMap[months] || 0));
+    const totalContract = price + markup + legal;
+    const downPay = Math.round((price * downPct) / 100);
+    const balance = Math.max(0, totalContract - downPay);
+    const monthly = Math.round(balance / months);
+
+    document.getElementById("sumLines").innerHTML = `
+      <div class="srow"><span>Initial Deposit (${downPct}%)</span><strong>${fmt(downPay)}</strong></div>
+      <div class="srow"><span>Legal, Survey &amp; Dev Levy</span><strong>${fmt(legal)}</strong></div>
+      <div class="srow"><span>Tenor Markup (${months} mos)</span><strong>${fmt(markup)}</strong></div>
+      <div class="srow"><span>Remaining Balance</span><strong>${fmt(balance)}</strong></div>
+      <div class="trow"><span>Monthly (${months}x)</span><span>${fmt(monthly)}/mo</span></div>
+    `;
+
+    latestReceipt = [
+      `*PROPERTY PAYMENT PLAN — ${org.toUpperCase()}*`,
+      `Client: ${cust}`,
+      `Unit: ${propLabel}`,
+      `Property Value: ${fmt(price)}`,
+      `Initial Deposit (${downPct}%): ${fmt(downPay)}`,
+      `Legal & Dev Fees: ${fmt(legal)}`,
+      `Tenor: ${months} Months`,
+      `*MONTHLY INSTALLMENT: ${fmt(monthly)} / month*`
+    ].join("
+");
+  }
+}
+
+function sendWa() {
+  const phone = document.getElementById("bizWa").value.replace(/\D/g, "") || "2348000000000";
+  window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(latestReceipt), "_blank");
+}
+
+function copyQuote() {
+  navigator.clipboard.writeText(latestReceipt);
+  alert("Copied formatted quote to clipboard!");
+}
+
+setMode(currentMode);
+</script>
+</body>
+</html>
