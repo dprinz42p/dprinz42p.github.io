@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poultry & Catfish Feed Formulation & FCR Calculator</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+  label{display:block;font-size:12px;color:#94a3b8;margin-bottom:4px}
+  input,select{width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff;box-sizing:border-box}
+  .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:#020617;padding:14px;border-radius:12px;border:1px solid #1e293b}
+  .kpi{font-size:22px;font-weight:900;color:#2dd4bf}
+</style>
+</head>
+<body>
+<div class="grid">
+  <div><label>Stock Type</label><select id="fType" onchange="calcFeed()"><option value="broiler">Broiler Chickens (FCR 1.65)</option><option value="catfish">Catfish Juveniles (FCR 1.15)</option><option value="layer">Layer Hens (Daily Ration)</option></select></div>
+  <div><label>Number of Birds / Fish</label><input id="fQty" type="number" value="1000" oninput="calcFeed()"></div>
+  <div><label>Target Weight Gain / Bird (kg)</label><input id="fWt" type="number" value="2.2" step="0.1" oninput="calcFeed()"></div>
+  <div><label>25kg Feed Bag Cost (₦)</label><input id="fBag" type="number" value="18500" oninput="calcFeed()"></div>
+</div>
+<div class="res">
+  <div><div style="font-size:11px;color:#94a3b8">TOTAL FEED NEEDED</div><div class="kpi" id="kKg">0 kg</div></div>
+  <div><div style="font-size:11px;color:#94a3b8">25KG FEED BAGS</div><div class="kpi" id="kBags">0 bags</div></div>
+  <div><div style="font-size:11px;color:#94a3b8">TOTAL FEED BUDGET</div><div class="kpi" id="kBudget">₦0</div></div>
+</div>
+<script>
+function calcFeed(){
+  const t=document.getElementById("fType").value;
+  const q=parseFloat(document.getElementById("fQty").value)||0;
+  const w=parseFloat(document.getElementById("fWt").value)||0;
+  const p=parseFloat(document.getElementById("fBag").value)||0;
+  const fcr=t==="catfish"?1.15:(t==="layer"?1.85:1.65);
+  const kg=Math.round(q*w*fcr);
+  const bags=Math.ceil(kg/25);
+  document.getElementById("kKg").textContent=kg.toLocaleString()+" kg";
+  document.getElementById("kBags").textContent=bags.toLocaleString()+" bags";
+  document.getElementById("kBudget").textContent="₦"+(bags*p).toLocaleString();
+}
+calcFeed();
+</script>
+</body>
+</html>
