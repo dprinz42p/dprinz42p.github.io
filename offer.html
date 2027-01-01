@@ -15,4 +15,52 @@
 <div class="card"><strong style="color:#fcd34d">3. Global Agency Bundle (201 Files) &mdash; $29 / 29 USDC / &#8358;25,000</strong><p style="font-size:13px;color:#cbd5e1">Full commercial source archive with SHA-256 manifest for web designers and agencies.</p><a href="store.html" class="btn" style="background:#f59e0b;color:#061224">Get Agency Bundle ($29) &rarr;</a></div>
 <p style="text-align:center;font-size:13px"><a href="index.html" style="color:#94a3b8;text-decoration:none">&larr; Explore 150+ Free Public Tools on Nexus Labs</a></p>
 <footer style="margin-top:36px;padding:18px 16px;border-top:1px solid rgba(148,163,184,0.2);text-align:center;font-size:12px;color:#94a3b8;font-family:system-ui,sans-serif;">Built &amp; Maintained by <strong style="color:#e2e8f0;">Alugbara Prince</strong> &bull; <a href="https://dprinz42p.github.io/" style="color:#2dd4bf;text-decoration:none;">Nexus Labs Ecosystem</a></footer>
+
+<!-- DIRECT BASE MAINNET USDC ZERO-MIDDLEMAN CHECKOUT -->
+<section id="baseUsdcCheckout" style="max-width:720px;margin:28px auto;padding:22px;border-radius:16px;border:1px solid #2563eb;background:#0b1220;color:#f8fafc;font-family:system-ui,sans-serif">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+    <strong style="font-size:17px;color:#60a5fa">Instant Global Settlement &mdash; Base Mainnet USDC ($49 One-Time)</strong>
+    <span style="font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(37,99,235,.2);color:#93c5fd">Zero Gateways &bull; 60-Sec Auto-Delivery</span>
+  </div>
+  <p style="font-size:13px;color:#cbd5e1;margin:0 0 12px">Send <strong>49 USDC</strong> on <strong>Base Network</strong> directly to our treasury wallet below, then paste your transaction hash (<code>0x...</code>) to receive your standalone branded application automatically by email:</p>
+  <div id="nxBaseWalletBox" style="background:#020617;border:1px solid #1e293b;padding:10px 12px;border-radius:10px;font-family:monospace;font-size:12px;word-break:break-all;margin-bottom:12px;color:#38bdf8">Loading Base USDC receiving address...</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px">
+    <input id="nxBuyBrand" placeholder="Your Business / Brand Name" style="padding:10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff">
+    <input id="nxBuyEmail" type="email" placeholder="Your Delivery Email" style="padding:10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff">
+    <input id="nxBuyWa" placeholder="Your WhatsApp Number (+1 / +44 / +234)" style="padding:10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff">
+    <input id="nxBuyTx" placeholder="Base Tx Hash (0x...)" style="padding:10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff">
+  </div>
+  <button type="button" onclick="verifyBaseUsdcOrder()" style="width:100%;padding:12px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:700;font-size:14px;cursor:pointer">Verify Base USDC Transfer &amp; Email My Build &rarr;</button>
+  <div id="nxBuyStatus" style="margin-top:10px;font-size:12px;color:#4ade80"></div>
+</section>
+<script>
+(async function(){
+  const api = "https://" + ["leverage-engine-o659","onrender","com"].join(".");
+  try {
+    const r = await fetch(api + "/api/public/base-checkout-info");
+    const d = await r.json();
+    const box = document.getElementById("nxBaseWalletBox");
+    if (box) box.textContent = d.wallet ? ("Base Mainnet USDC Wallet: " + d.wallet) : "Set NEXUS_BASE_WALLET on Render to activate direct Base USDC checkout.";
+  } catch(_) {}
+})();
+async function verifyBaseUsdcOrder(){
+  const api = "https://" + ["leverage-engine-o659","onrender","com"].join(".");
+  const st = document.getElementById("nxBuyStatus");
+  st.textContent = "Verifying on-chain Base Mainnet receipt...";
+  const r = await fetch(api + "/api/public/verify-base-usdc", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      client_name: document.getElementById("nxBuyBrand").value,
+      client_email: document.getElementById("nxBuyEmail").value,
+      whatsapp: document.getElementById("nxBuyWa").value,
+      tx_hash: document.getElementById("nxBuyTx").value
+    })
+  });
+  const d = await r.json();
+  st.style.color = d.ok ? "#4ade80" : "#f87171";
+  st.textContent = d.message || "Verification complete.";
+}
+</script>
+
 </body></html>
