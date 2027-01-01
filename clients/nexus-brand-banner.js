@@ -26,7 +26,7 @@
 
   const right = document.createElement("div");
   right.style.cssText = "display:flex;gap:8px;align-items:center;";
-  right.innerHTML = `<a href="${checkout}" target="_blank" style="background:${accent};color:#fff;text-decoration:none;font-weight:700;font-size:12px;padding:7px 13px;border-radius:7px;">Claim White-Label License (₦25,000) &rarr;</a>`;
+  right.innerHTML = `<a href="${checkout}" target="_blank" style="background:${accent};color:#fff;text-decoration:none;font-weight:700;font-size:12px;padding:7px 13px;border-radius:7px;">Claim White-Label License ($49) &rarr;</a>`;
 
   bar.appendChild(left);
   bar.appendChild(right);

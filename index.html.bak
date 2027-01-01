@@ -47,8 +47,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:32px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://dprinz42p.github.io/#organization", "name": "Nexus Labs", "url": "https://dprinz42p.github.io/", "founder": {"@id": "https://dprinz42p.github.io/#founder"}, "sameAs": ["https://github.com/dprinz42p", "https://x.com/dprinz42p"]}, {"@type": "Person", "@id": "https://dprinz42p.github.io/#founder", "name": "Alugbara Prince", "jobTitle": "Founder & Software Developer", "worksFor": {"@id": "https://dprinz42p.github.io/#organization"}, "address": {"@type": "PostalAddress", "addressLocality": "Port Harcourt", "addressCountry": "NG"}}]}</script>
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
 <meta property="og:image" content="https://dprinz42p.github.io/og-image.png">
 <style id="nexus-dynamic-fx">
 .card, .stat, .pill, [style*="border-radius:14px"] {
@@ -88,14 +86,40 @@ footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px;bor
   border-color: #0f172a;
 }
 </style>
+
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="shortcut icon" type="image/png" href="https://dprinz42p.github.io/favicon.png?v=2">
+<link rel="apple-touch-icon" href="favicon.png?v=2">
 </head>
 <body>
+
+<!-- NEXUS AUDIENCE ROUTER -->
+<section id="nexus-audience-router" style="max-width:1120px;margin:20px auto 28px;padding:0 16px;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+    <a href="#client-demos" onclick="const el=document.querySelector('[id*=demo],[id*=client]')||document.querySelectorAll('section')[2];if(el){el.scrollIntoView({behavior:'smooth'});return false;}" style="text-decoration:none;background:linear-gradient(135deg,#0f172a,#134e4a);border:1px solid #14b8a6;border-radius:14px;padding:18px;color:#f8fafc;display:block;">
+      <div style="font-size:11px;font-weight:800;color:#5eead4;letter-spacing:.06em;text-transform:uppercase;">1. Business &amp; SME Owners</div>
+      <div style="font-size:17px;font-weight:800;margin:4px 0;">WhatsApp Stores, Invoices &amp; Sizers</div>
+      <div style="font-size:13px;color:#cbd5e1;">Launch POS registers, VAT receipts, solar/feed sizers, or order a branded &#8358;25k setup &rarr;</div>
+    </a>
+    <a href="clients/campus-89-lab-suite.html" style="text-decoration:none;background:linear-gradient(135deg,#0f172a,#1e1b4b);border:1px solid #6366f1;border-radius:14px;padding:18px;color:#f8fafc;display:block;">
+      <div style="font-size:11px;font-weight:800;color:#a5b4fc;letter-spacing:.06em;text-transform:uppercase;">2. Schools &amp; Students</div>
+      <div style="font-size:17px;font-weight:800;margin:4px 0;">89-Lab Virtual Campus &amp; CBT</div>
+      <div style="font-size:13px;color:#cbd5e1;">Explore offline Physics, Chem, Bio, Arts &amp; WAEC/JAMB interactive laboratories &rarr;</div>
+    </a>
+    <a href="https://nexus-gemini-compiler-1.onrender.com/" target="_blank" rel="noopener" style="text-decoration:none;background:linear-gradient(135deg,#0f172a,#4c1d95);border:1px solid #a855f7;border-radius:14px;padding:18px;color:#f8fafc;display:block;">
+      <div style="font-size:11px;font-weight:800;color:#e9d5ff;letter-spacing:.06em;text-transform:uppercase;">3. Creators &amp; Studios</div>
+      <div style="font-size:17px;font-weight:800;margin:4px 0;">AI Music, Vocal Booth &amp; Video</div>
+      <div style="font-size:13px;color:#cbd5e1;">Produce Afrobeats &amp; Afro-dancehall beats, record vocals, and export .wav/.html &rarr;</div>
+    </a>
+  </div>
+</section>
+
 <nav id="nexus-top-nav" style="position:sticky;top:0;z-index:9999;background:rgba(7,12,20,0.96);backdrop-filter:blur(10px);border-bottom:1px solid #1e293b;padding:10px 14px;margin:0 0 14px 0">
   <style>#google_translate_element,.goog-te-gadget-simple{top:60px !important;right:14px !important;z-index:9990 !important} @media(max-width:768px){#google_translate_element,.goog-te-gadget-simple{top:98px !important}}</style>
   <div style="max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
     <a href="index.html" style="color:#2dd4bf;font-weight:900;font-size:14px;text-decoration:none;letter-spacing:.04em">NEXUS LABS</a>
     <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
-      <a href="index.html" aria-current="page" style="background:#14b8a6;color:#06201e;font-weight:800;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Hub Home</a> <a href="showcase.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Prompt Showcase</a> <a href="science.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">16 Science Labs</a> <a href="arts.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">13 Arts Labs</a> &bull; <a href="wisdom.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Wisdom & Econ Labs</a> <a href="systems.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Eng &amp; AI Labs</a> <a href="vitality.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Health &amp; Agri Labs</a> <a href="mastery.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Math &amp; Mind Labs</a> <a href="store.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Agency Bundle ($29)</a> <a href="intake.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Custom Build (&#8358;25k)</a> <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;font-weight:800;padding:6px 11px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Launch 16-Engine AI Studio &rarr;</a>
+      <a href="index.html" aria-current="page" style="background:#14b8a6;color:#06201e;font-weight:800;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Hub Home</a> <a href="showcase.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Prompt Showcase</a> <a href="science.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">16 Science Labs</a> <a href="arts.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">13 Arts Labs</a> &bull; <a href="wisdom.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Wisdom & Econ Labs</a> <a href="systems.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Eng &amp; AI Labs</a> <a href="vitality.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Health &amp; Agri Labs</a> <a href="mastery.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Math &amp; Mind Labs</a> <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Agency Bundle ($29)</a> <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Custom Build (&#8358;25k)</a> <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;font-weight:800;padding:6px 11px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Launch 16-Engine AI Studio &rarr;</a>
     </div>
   </div>
 </nav>
@@ -128,7 +152,7 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
   <a href="#nx-calculators" class="nx-jump-btn">15 Calculators</a>
   <a href="#nx-everyday-apps" class="nx-jump-btn">13 Everyday Apps</a> &bull; <a href="science.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">16 Science Labs</a>
   <a href="#nx-client-demos" class="nx-jump-btn">8 Client Demos (&#8358;25k)</a>
-  <a href="store.html" class="nx-jump-btn" style="background:#ecfdf5;border-color:#10b981;color:#065f46">Global Agency Bundle ($29) &rarr;</a>
+  <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" class="nx-jump-btn" style="background:#ecfdf5;border-color:#10b981;color:#065f46">Global Agency Bundle ($29) &rarr;</a>
 </div>
 
 <div class="filter-pills" id="categoryPills">
@@ -194,36 +218,36 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
 <div class="hub" data-hub data-category="finance">
 <div class="hub-head"><h2>2. Capital &amp; Debt Scarcity Hub</h2><span class="badge" style="background:#1d4ed8">Finance &amp; Runway</span></div>
 <div class="grid">
-<a class="tool-card" href="https://github.io"><div><span class="tag-popular">Most Popular</span><h3>Debt Avalanche vs. Snowball Optimizer</h3><p>Compare highest-APR vs. smallest-balance payoff schedules to calculate your debt-free date and interest saved.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
-<a class="tool-card" href="https://github.io"><div><h3>Startup Cash Runway &amp; Burn Rate</h3><p>Calculate net monthly burn rate, exact zero-cash date, and extra survival months gained from expense cuts.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
-<a class="tool-card" href="https://github.io"><div><h3>Inflation Purchasing Power Eroder</h3><p>Measure real future buying power of idle cash savings and the target balance required to preserve value.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
-<a class="tool-card" href="daily-utility-suite/macro-purchasing-power.html"><div><h3>Global Inflation &amp; Purchasing Power Calculator</h3><p>Measure real inflation-adjusted wealth vs. nominal investment returns across global benchmarks and Nigeria T-Bills.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/capital-debt-optimizer/"><div><span class="tag-popular">Most Popular</span><h3>Debt Avalanche vs. Snowball Optimizer</h3><p>Compare highest-APR vs. smallest-balance payoff schedules to calculate your debt-free date and interest saved.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/capital-debt-optimizer/startup-runway.html"><div><h3>Startup Cash Runway &amp; Burn Rate</h3><p>Calculate net monthly burn rate, exact zero-cash date, and extra survival months gained from expense cuts.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/capital-debt-optimizer/inflation-calculator.html"><div><h3>Inflation Purchasing Power Eroder</h3><p>Measure real future buying power of idle cash savings and the target balance required to preserve value.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/daily-utility-suite/macro-purchasing-power.html"><div><h3>Global Inflation &amp; Purchasing Power Calculator</h3><p>Measure real inflation-adjusted wealth vs. nominal investment returns across global benchmarks and Nigeria T-Bills.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
 </div>
 </div>
 
 <div class="hub" data-hub data-category="construction">
 <div class="hub-head"><h2>3. Construction &amp; Material Scarcity Hub</h2><span class="badge" style="background:#b45309">Building &amp; Property</span></div>
 <div class="grid">
-<a class="tool-card" href="https://github.io"><div><span class="tag-popular">Most Popular</span><h3>Concrete Slab, Block &amp; Mortar Estimator</h3><p>Calculate 1:2:4 concrete volume, 50kg cement bags, sand, granite, and masonry blocks in Metric or Imperial.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
-<a class="tool-card" href="https://github.io"><div><h3>Roofing Area, Pitch &amp; Sheet Calculator</h3><p>Apply roof pitch multipliers and overlap waste percentages to order exact roofing sheets or shingle bundles.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
-<a class="tool-card" href="https://github.io"><div><h3>Rent vs. Buy Home Affordability Analyzer</h3><p>Model 10-year net housing wealth between renting and buying including mortgage P&amp;I and home equity growth.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/construction-material-estimator/"><div><span class="tag-popular">Most Popular</span><h3>Concrete Slab, Block &amp; Mortar Estimator</h3><p>Calculate 1:2:4 concrete volume, 50kg cement bags, sand, granite, and masonry blocks in Metric or Imperial.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/construction-material-estimator/roofing-lumber.html"><div><h3>Roofing Area, Pitch &amp; Sheet Calculator</h3><p>Apply roof pitch multipliers and overlap waste percentages to order exact roofing sheets or shingle bundles.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/construction-material-estimator/rent-vs-buy.html"><div><h3>Rent vs. Buy Home Affordability Analyzer</h3><p>Model 10-year net housing wealth between renting and buying including mortgage P&amp;I and home equity growth.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
 </div>
 </div>
 
 <div class="hub" data-hub data-category="agri">
 <div class="hub-head"><h2>4. Agricultural &amp; Food Input Scarcity Hub</h2><span class="badge" style="background:#15803d">Agri &amp; Livestock</span></div>
 <div class="grid">
-<a class="tool-card" href="https://github.io"><div><span class="tag-popular">Most Popular</span><h3>Livestock &amp; Poultry Feed Formulator</h3><p>Use Pearson Square crude protein balancing to formulate broiler, layer, and fish rations at lowest batch cost.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
-<a class="tool-card" href="https://github.io"><div><h3>Crop Fertilizer NPK &amp; Yield ROI</h3><p>Calculate exact 50kg fertilizer bags per hectare and net harvest profit return on fertilizer investment.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
-<a class="tool-card" href="https://github.io"><div><h3>Farm Irrigation Water &amp; Pump Sizer</h3><p>Compute daily gross water volume in liters and cubic meters across drip, sprinkler, and furrow systems.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/farm-input-calculator/"><div><span class="tag-popular">Most Popular</span><h3>Livestock &amp; Poultry Feed Formulator</h3><p>Use Pearson Square crude protein balancing to formulate broiler, layer, and fish rations at lowest batch cost.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/farm-input-calculator/fertilizer-roi.html"><div><h3>Crop Fertilizer NPK &amp; Yield ROI</h3><p>Calculate exact 50kg fertilizer bags per hectare and net harvest profit return on fertilizer investment.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/farm-input-calculator/irrigation-planner.html"><div><h3>Farm Irrigation Water &amp; Pump Sizer</h3><p>Compute daily gross water volume in liters and cubic meters across drip, sprinkler, and furrow systems.</p></div><div class="card-footer"><span class="tool-link">Open Calculator &rarr;</span></div></a>
 </div>
 </div>
 
 <div class="hub" data-hub data-category="nigeria">
 <div class="hub-head"><h2>5. Regional Fintech &amp; SME Toolkit (Nigeria)</h2><span class="badge" style="background:#6d28d9">Fintech &amp; Tax</span></div>
 <div class="grid">
-<a class="tool-card" href="invoice-link-studio/whatsapp-quote-configurator.html"><div><h3>WhatsApp Instant Quote &amp; Order Configurator</h3><p>Let customers select packages, compute instant totals, and send pre-filled quotes straight to your WhatsApp.</p></div><div class="card-footer"><span class="tool-link">Open Configurator &rarr;</span><span class="embed-hint">Available for Websites</span></div></a>
-<a class="tool-card" href="https://github.io"><div><span class="tag-popular">Most Popular</span><h3>Nigerian Fintech, PAYE Tax &amp; SME Calculators</h3><p>Calculate Flutterwave payment fees, POS agent daily net profit, PAYE income tax, short-let ROI, and SME loans.</p></div><div class="card-footer"><span class="tool-link">Open Toolkit &rarr;</span><span class="embed-hint">Available for Websites</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/invoice-link-studio/whatsapp-quote-configurator.html"><div><h3>WhatsApp Instant Quote &amp; Order Configurator</h3><p>Let customers select packages, compute instant totals, and send pre-filled quotes straight to your WhatsApp.</p></div><div class="card-footer"><span class="tool-link">Open Configurator &rarr;</span><span class="embed-hint">Available for Websites</span></div></a>
+<a class="tool-card" href="https://dprinz42p.github.io/nigeria-finance-calculators/"><div><span class="tag-popular">Most Popular</span><h3>Nigerian Fintech, PAYE Tax &amp; SME Calculators</h3><p>Calculate Flutterwave payment fees, POS agent daily net profit, PAYE income tax, short-let ROI, and SME loans.</p></div><div class="card-footer"><span class="tool-link">Open Toolkit &rarr;</span><span class="embed-hint">Available for Websites</span></div></a>
 </div>
 </div>
 
@@ -347,7 +371,7 @@ Nexus Everyday Apps Hub &bull; Free &amp; Zero-Login</span>
   <div style="text-align:center;margin-bottom:18px">
     <span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0d9488">Live Interactive Client Demos</span>
     <h2 style="margin:6px 0;font-size:24px">See What Nexus Labs Builds For Your Business in 24 Hours</h2>
-    <p style="color:#64748b;max-width:680px;margin:0 auto;font-size:14px">Test eight live sample client apps below &mdash; each delivered with your logo, Naira pricing, and direct WhatsApp checkout for <strong>&#8358;25,000 one-time</strong>.</p>
+    <p style="color:#64748b;max-width:680px;margin:0 auto;font-size:14px">Test eight live sample client apps below &mdash; each delivered with your logo, multi-currency pricing (USD / GBP / EUR / NGN), and instant order routing for <strong>$29 / &#8358;25,000 one-time</strong>.</p>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
     <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px">
@@ -358,30 +382,30 @@ Nexus Everyday Apps Hub &bull; Free &amp; Zero-Login</span>
     </div>
     <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px">
       <div style="font-size:12px;font-weight:700;color:#be185d">SPA, SALON &amp; CLINIC DEMO</div>
-      <h3 style="margin:6px 0;font-size:17px">Lekki Glow Appointment Booking Portal</h3>
+      <h3 style="margin:6px 0;font-size:17px">AuraGlow Clinic &amp; Studio Booking Portal</h3>
       <p style="font-size:13px;color:#475569;margin-bottom:12px">Lets clients select treatments, pick a date/time, and confirm on WhatsApp.</p>
       <a href="clients/lekki-glow-booking-demo.html" style="font-weight:700;color:#0f172a;text-decoration:none">Try Live Booking Demo &rarr;</a>
     </div>
     <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px">
       <div style="font-size:12px;font-weight:700;color:#0284c7">RETAIL SHOP &amp; VENDOR DEMO</div>
-      <h3 style="margin:6px 0;font-size:17px">Lagos Gadget Hub Inventory &amp; Profit App</h3>
+      <h3 style="margin:6px 0;font-size:17px">Apex Retail Inventory &amp; Profit POS</h3>
       <p style="font-size:13px;color:#475569;margin-bottom:12px">Tracks stock, records daily sales, computes net profit, and highlights best-sellers.</p>
       <a href="clients/lagos-gadget-shop-demo.html" style="font-weight:700;color:#0f172a;text-decoration:none">Try Live Shop Demo &rarr;</a>
     </div>
     <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px">
       <div style="font-size:12px;font-weight:700;color:#b45309">INVOICING &amp; BILLING DEMO</div>
-      <h3 style="margin:6px 0;font-size:17px">Apex Solar VAT Invoice &amp; Receipt App</h3>
+      <h3 style="margin:6px 0;font-size:17px">Apex Global Tax &amp; VAT Invoice App</h3>
       <p style="font-size:13px;color:#475569;margin-bottom:12px">Generates itemized Naira invoices with 7.5% VAT, PDF print, and WhatsApp receipts.</p>
       <a href="clients/apex-solar-invoice-demo.html" style="font-weight:700;color:#0f172a;text-decoration:none">Try Live Invoice Demo &rarr;</a>
     </div>
     <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px">
       <div style="font-size:12px;font-weight:700;color:#ea580c">RESTAURANT &amp; STOREFRONT DEMO</div>
-      <h3 style="margin:6px 0;font-size:17px">Ikeja Grill WhatsApp Menu &amp; Cart</h3>
+      <h3 style="margin:6px 0;font-size:17px">UrbanBite Express Menu &amp; Order Cart</h3>
       <p style="font-size:13px;color:#475569;margin-bottom:12px">Mobile food/retail catalog with shopping cart, delivery fee, and WhatsApp order checkout.</p>
       <a href="clients/ikeja-grill-storefront-demo.html" style="font-weight:700;color:#0f172a;text-decoration:none">Try Live Storefront Demo &rarr;</a>
     </div>
-<div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px"><div style="font-size:11px;font-weight:800;color:#059669">DEMO 6 &bull; ABUJA &amp; LAGOS VENDORS</div><h3 style="margin:6px 0;font-size:16px">Smart WhatsApp Order &amp; Delivery Checkout</h3><p style="font-size:13px;color:#475569;margin-bottom:10px">Cart builder + Abuja/Lagos dispatch zone pricing + 1-click bank transfer &amp; WhatsApp receipt.</p><a href="clients/vendor-order-checkout.html" style="font-weight:700;color:#0f172a;text-decoration:none">Launch Vendor Demo &rarr;</a></div>
-<div class="card"><span class="tag" style="background:#e0e7ff;color:#3730a3">DEMO 7 &bull; SCHOOLS &amp; UNIVERSITIES</span><h3>81-Lab Campus Virtual Portal</h3><p>White-label virtual campus across 15 disciplines with live interactive lab preview drawer.</p><a href="clients/campus-81-lab-suite.html" class="card-link">Launch Campus Demo &rarr;</a></div>
+<div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px"><div style="font-size:11px;font-weight:800;color:#059669">DEMO 6 &bull; GLOBAL &amp; LOCAL VENDORS</div><h3 style="margin:6px 0;font-size:16px">Smart WhatsApp Order &amp; Delivery Checkout</h3><p style="font-size:13px;color:#475569;margin-bottom:10px">Cart builder + multi-zone delivery pricing + 1-click bank transfer &amp; WhatsApp receipt.</p><a href="clients/vendor-order-checkout.html" style="font-weight:700;color:#0f172a;text-decoration:none">Launch Vendor Demo &rarr;</a></div>
+<div class="card"><span class="tag" style="background:#e0e7ff;color:#3730a3">DEMO 7 &bull; SCHOOLS &amp; UNIVERSITIES</span><h3>89-Lab Campus Virtual Portal</h3><p>White-label virtual campus across 17 disciplines with live interactive lab preview drawer.</p><a href="clients/campus-89-lab-suite.html" class="card-link">Launch Campus Demo &rarr;</a></div>
 <div class="card"><span class="tag" style="background:#ccfbf1;color:#0f766e">DEMO 8 &bull; B2B OUTREACH KIT</span><h3>1-Click School WhatsApp Pitch Kit</h3><p>Custom school proposal generator with 1-tap WhatsApp outreach copy and demo link.</p><a href="clients/school-pitch-kit.html" class="card-link">Open Pitch Kit &rarr;</a></div>
   </div>
 </section>
@@ -395,13 +419,13 @@ Nexus Everyday Apps Hub &bull; Free &amp; Zero-Login</span>
       <div style="color:#2dd4bf;font-weight:800;font-size:13px;text-transform:uppercase">Self-Serve AI Builder</div>
       <h3 style="margin:6px 0;color:#fff;font-size:18px">Nexus Custom Tool Compiler &mdash; &#8358;2,500</h3>
       <p style="color:#94a3b8;font-size:13px;margin:0 0 14px">Need a specific formula right now? Describe it in plain English and compile a downloadable standalone calculator in seconds.</p>
-      <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="display:inline-block;background:#14b8a6;color:#0f172a;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:13px">Build Custom Tool (&#8358;2,500) &rarr;</a>
+      <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" target="_blank" rel="noopener" style="display:inline-block;background:#14b8a6;color:#0f172a;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:13px">Build Custom Tool (&#8358;2,500) &rarr;</a>
     </div>
     <div style="background:#0f172a;border:1px solid #14b8a6;border-radius:12px;padding:18px">
       <div style="color:#fbbf24;font-weight:800;font-size:13px;text-transform:uppercase">Done-For-You Business License</div>
       <h3 style="margin:6px 0;color:#fff;font-size:18px">White-Label Website Embed &mdash; &#8358;25,000</h3>
       <p style="color:#94a3b8;font-size:13px;margin:0 0 14px">Get any calculator from our 5 hubs branded with your company logo, Naira pricing, and direct WhatsApp order button installed on your site.</p>
-      <a href="intake.html?service=White-Label%20Business%20License%20(NGN%2025,000)" style="display:inline-block;background:#fbbf24;color:#0f172a;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:13px">License For Your Business &rarr;</a>
+      <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="display:inline-block;background:#fbbf24;color:#0f172a;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:13px">License For Your Business &rarr;</a>
     </div>
   </div>
 </div>
@@ -413,7 +437,7 @@ Nexus Everyday Apps Hub &bull; Free &amp; Zero-Login</span>
 <div style="max-width:960px;margin:18px auto;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:18px">
   <span style="font-size:11px;font-weight:800;color:#0d9488;letter-spacing:.06em">FREE EMBEDDABLE WIDGETS &amp; SEO TOOLS</span>
   <h3 style="margin:6px 0;font-size:18px">Embed Any Nexus Calculator or Checkout on Your Site in 1 Line</h3>
-  <p style="font-size:13px;color:#475569;margin:0 0 10px">Bloggers, agencies, and businesses worldwide can embed our tools free &mdash; or order a custom white-label license with zero phone calls.</p>
+  <details id="nx-widget-drawer" style="margin-top:10px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:12px 16px;"><summary style="cursor:pointer;font-weight:700;color:#2dd4bf;font-size:14px;">Browse &amp; Copy Embeds for All 80+ Free Calculators &amp; Virtual Labs (Click to Expand)</summary><div style="margin-top:12px;"><p style="font-size:13px;color:#475569;margin:0 0 10px">Bloggers, agencies, and businesses worldwide can embed our tools free &mdash; or order a custom white-label license with zero phone calls.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700">
     <a href="tools/whatsapp-order-checkout-builder.html" style="color:#0f172a">WhatsApp Checkout Builder &rarr;</a>
     <a href="tools/solar-inverter-battery-calculator.html" style="color:#0f172a">Solar &amp; Battery Sizer &rarr;</a>
@@ -474,7 +498,7 @@ Nexus Everyday Apps Hub &bull; Free &amp; Zero-Login</span>
     <a href="tools/waec-jamb-flashcard-study-studio.html" style="color:#0f172a">WAEC/JAMB Study Studio &rarr;</a>
     <a href="tools/daily-focus-priority-planner.html" style="color:#0f172a">Daily Focus Planner &rarr;</a>
     <a href="store.html" style="color:#0d9488">Global Agency Bundle ($29 / &#8358;25,000) &rarr;</a>
-  </div>
+  </div></div></details>
 </div>
 <section style="max-width:960px;margin:24px auto;padding:20px;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;color:#1e293b;line-height:1.7">
 <h2 style="margin-top:0;font-size:21px">Practical Engineering, Financial &amp; Agricultural Methodology Behind Nexus Labs</h2>
