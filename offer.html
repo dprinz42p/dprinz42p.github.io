@@ -19,15 +19,16 @@
 <!-- DIRECT BASE MAINNET USDC ZERO-MIDDLEMAN CHECKOUT -->
 <section id="baseUsdcCheckout" style="max-width:720px;margin:28px auto;padding:22px;border-radius:16px;border:1px solid #2563eb;background:#0b1220;color:#f8fafc;font-family:system-ui,sans-serif">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-    <strong style="font-size:17px;color:#60a5fa">Instant Global Settlement &mdash; Base Mainnet USDC ($49 One-Time)</strong>
+    <strong style="font-size:17px;color:#60a5fa">Instant Global Settlement &mdash; Base Mainnet USDC / USDT / EURC / ETH ($49)</strong>
     <span style="font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(37,99,235,.2);color:#93c5fd">Zero Gateways &bull; 60-Sec Auto-Delivery</span>
   </div>
-  <p style="font-size:13px;color:#cbd5e1;margin:0 0 12px">Send <strong>49 USDC</strong> on <strong>Base Network</strong> directly to our treasury wallet below, then paste your transaction hash (<code>0x...</code>) to receive your standalone branded application automatically by email:</p>
+  <p style="font-size:13px;color:#cbd5e1;margin:0 0 12px">Send <strong>49 USDC / 49 USDT / 45 EURC / $49 ETH</strong> on <strong>Base Network</strong> directly to our treasury wallet below, then paste your transaction hash (<code>0x...</code>) to receive your standalone branded application automatically by email:</p>
   <div id="nxBaseWalletBox" style="background:#020617;border:1px solid #1e293b;padding:10px 12px;border-radius:10px;font-family:monospace;font-size:12px;word-break:break-all;margin-bottom:12px;color:#38bdf8">Loading Base USDC receiving address...</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px">
     <input id="nxBuyBrand" placeholder="Your Business / Brand Name" style="padding:10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff">
     <input id="nxBuyEmail" type="email" placeholder="Your Delivery Email" style="padding:10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff">
     <input id="nxBuyWa" placeholder="Your WhatsApp Number (+1 / +44 / +234)" style="padding:10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff">
+    <select id="nxBuyToken" style="padding:10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff"><option value="USDC">USDC (Base)</option><option value="USDT">USDT (Base)</option><option value="EURC">EURC (Base)</option><option value="ETH">ETH (Base)</option></select>
     <input id="nxBuyTx" placeholder="Base Tx Hash (0x...)" style="padding:10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff">
   </div>
   <button type="button" onclick="verifyBaseUsdcOrder()" style="width:100%;padding:12px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:700;font-size:14px;cursor:pointer">Verify Base USDC Transfer &amp; Email My Build &rarr;</button>
@@ -54,6 +55,7 @@ async function verifyBaseUsdcOrder(){
       client_name: document.getElementById("nxBuyBrand").value,
       client_email: document.getElementById("nxBuyEmail").value,
       whatsapp: document.getElementById("nxBuyWa").value,
+      token: (document.getElementById("nxBuyToken")?.value || "USDC"),
       tx_hash: document.getElementById("nxBuyTx").value
     })
   });
