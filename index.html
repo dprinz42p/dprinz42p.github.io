@@ -90,6 +90,100 @@ footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px;bor
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="shortcut icon" type="image/png" href="https://dprinz42p.github.io/favicon.png?v=2">
 <link rel="apple-touch-icon" href="favicon.png?v=2">
+<style id="nexusExecutiveDeclutterCSS">
+  /* Clean Executive Storefront Spacing & Declutter */
+  header nav a:nth-child(n+6):not(:last-child) { display: none !important; }
+  .nx-compact-details {
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 18px auto;
+    background: rgba(15, 23, 42, 0.45);
+  }
+  .nx-compact-details > summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nx-compact-details > summary::-webkit-details-marker { display: none; }
+  .nx-compact-details > summary::after {
+    content: "Expand ↓";
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(20, 184, 166, 0.16);
+    color: #2dd4bf;
+  }
+  .nx-compact-details[open] > summary::after { content: "Collapse ↑"; }
+  .nx-hidden-card { display: none !important; }
+  #nxShowMoreToolsBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px auto 6px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    border: 1px solid #14b8a6;
+    background: rgba(20, 184, 166, 0.14);
+    color: #2dd4bf;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+<script id="nexusExecutiveDeclutterJS">
+document.addEventListener("DOMContentLoaded", function () {
+  // 1. Collapse bulky secondary walls into clean executive accordions while keeping 100% of links & SEO text
+  const wrapHeadings = [
+    "Nexus 16-Engine Universal AI Application Studio",
+    "Interactive Tools Built For Everyday Return Use",
+    "Practical Engineering, Financial & Agricultural Methodology Behind Nexus Labs"
+  ];
+  document.querySelectorAll("section").forEach(sec => {
+    const h = sec.querySelector("h2, h3");
+    if (!h) return;
+    const title = h.textContent.trim();
+    if (wrapHeadings.some(w => title.includes(w)) && !sec.closest("details")) {
+      const det = document.createElement("details");
+      det.className = "nx-compact-details";
+      const sum = document.createElement("summary");
+      sum.textContent = title;
+      sec.parentNode.insertBefore(det, sec);
+      det.appendChild(sum);
+      det.appendChild(sec);
+      h.style.display = "none";
+    }
+  });
+
+  // 2. Show only the top 6 flagship calculator cards on initial load with a 1-click "Show All" toggle
+  const allToolCards = Array.from(document.querySelectorAll("main section a[href*='tools/'], main section article, main section .card, main section .tool-card"))
+    .filter(el => el.querySelector("h3") && (el.innerHTML.includes("Open Calculator") || el.innerHTML.includes("Open Configurator") || el.innerHTML.includes("Open Toolkit")));
+
+  if (allToolCards.length > 6) {
+    allToolCards.slice(6).forEach(c => c.classList.add("nx-hidden-card"));
+    const anchorParent = allToolCards[5].parentElement;
+    if (anchorParent && !document.getElementById("nxShowMoreToolsBtn")) {
+      const wrap = document.createElement("div");
+      wrap.style.textAlign = "center";
+      const btn = document.createElement("button");
+      btn.id = "nxShowMoreToolsBtn";
+      btn.type = "button";
+      btn.textContent = "Browse All " + allToolCards.length + " Core Calculators & Toolkits ↓";
+      let expanded = false;
+      btn.onclick = function () {
+        expanded = !expanded;
+        allToolCards.slice(6).forEach(c => c.classList.toggle("nx-hidden-card", !expanded));
+        btn.textContent = expanded ? "Show Top 6 Flagship Tools Only ↑" : ("Browse All " + allToolCards.length + " Core Calculators & Toolkits ↓");
+      };
+      wrap.appendChild(btn);
+      anchorParent.parentNode.insertBefore(wrap, anchorParent.nextSibling);
+    }
+  }
+});
+</script>
 </head>
 <body>
 
@@ -119,7 +213,7 @@ footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px;bor
   <div style="max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
     <a href="index.html" style="color:#2dd4bf;font-weight:900;font-size:14px;text-decoration:none;letter-spacing:.04em">NEXUS LABS</a>
     <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
-      <a href="index.html" aria-current="page" style="background:#14b8a6;color:#06201e;font-weight:800;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Hub Home</a> <a href="showcase.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Prompt Showcase</a> <a href="science.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">16 Science Labs</a> <a href="arts.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">13 Arts Labs</a> &bull; <a href="wisdom.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Wisdom & Econ Labs</a> <a href="systems.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Eng &amp; AI Labs</a> <a href="vitality.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Health &amp; Agri Labs</a> <a href="mastery.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Math &amp; Mind Labs</a> <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Agency Bundle ($29)</a> <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Custom Build (&#8358;25k)</a> <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;font-weight:800;padding:6px 11px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Launch 16-Engine AI Studio &rarr;</a>
+      <a href="index.html" aria-current="page" style="background:#14b8a6;color:#06201e;font-weight:800;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Hub Home</a> <a href="showcase.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Prompt Showcase</a> <a href="science.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">16 Science Labs</a> <a href="arts.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">13 Arts Labs</a> &bull; <a href="wisdom.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Wisdom & Econ Labs</a> <a href="systems.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Eng &amp; AI Labs</a> <a href="vitality.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Health &amp; Agri Labs</a> <a href="mastery.html" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">8 Math &amp; Mind Labs</a> <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Agency Bundle ($49)</a> <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="background:#1e293b;color:#e2e8f0;font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Custom Build (&#8358;25k)</a> <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;font-weight:800;padding:6px 11px;border-radius:8px;font-size:12px;text-decoration:none;white-space:nowrap">Launch 16-Engine AI Studio &rarr;</a>
     </div>
   </div>
 </nav>
@@ -152,7 +246,7 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
   <a href="#nx-calculators" class="nx-jump-btn">15 Calculators</a>
   <a href="#nx-everyday-apps" class="nx-jump-btn">13 Everyday Apps</a> &bull; <a href="science.html" style="color:#2dd4bf;font-weight:700;text-decoration:none">16 Science Labs</a>
   <a href="#nx-client-demos" class="nx-jump-btn">8 Client Demos (&#8358;25k)</a>
-  <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" class="nx-jump-btn" style="background:#ecfdf5;border-color:#10b981;color:#065f46">Global Agency Bundle ($29) &rarr;</a>
+  <a href="https://nexus-gemini-compiler-1.onrender.com" target="_blank" rel="noopener" class="nx-jump-btn" style="background:#ecfdf5;border-color:#10b981;color:#065f46">Global Agency Bundle ($49) &rarr;</a>
 </div>
 
 <div class="filter-pills" id="categoryPills">
@@ -371,7 +465,7 @@ Nexus Everyday Apps Hub &bull; Free &amp; Zero-Login</span>
   <div style="text-align:center;margin-bottom:18px">
     <span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0d9488">Live Interactive Client Demos</span>
     <h2 style="margin:6px 0;font-size:24px">See What Nexus Labs Builds For Your Business in 24 Hours</h2>
-    <p style="color:#64748b;max-width:680px;margin:0 auto;font-size:14px">Test eight live sample client apps below &mdash; each delivered with your logo, multi-currency pricing (USD / GBP / EUR / NGN), and instant order routing for <strong>$29 / &#8358;25,000 one-time</strong>.</p>
+    <p style="color:#64748b;max-width:680px;margin:0 auto;font-size:14px">Test eight live sample client apps below &mdash; each delivered with your logo, multi-currency pricing (USD / GBP / EUR / NGN), and instant order routing for <strong>$49 / &#8358;25,000 one-time</strong>.</p>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
     <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px">
@@ -497,7 +591,7 @@ Nexus Everyday Apps Hub &bull; Free &amp; Zero-Login</span>
     <a href="tools/shop-inventory-profit-register.html" style="color:#0f172a">Shop Inventory &amp; POS Register &rarr;</a>
     <a href="tools/waec-jamb-flashcard-study-studio.html" style="color:#0f172a">WAEC/JAMB Study Studio &rarr;</a>
     <a href="tools/daily-focus-priority-planner.html" style="color:#0f172a">Daily Focus Planner &rarr;</a>
-    <a href="store.html" style="color:#0d9488">Global Agency Bundle ($29 / &#8358;25,000) &rarr;</a>
+    <a href="store.html" style="color:#0d9488">Global Agency Bundle ($49 / &#8358;25,000) &rarr;</a>
   </div></div></details>
 </div>
 <section style="max-width:960px;margin:24px auto;padding:20px;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;color:#1e293b;line-height:1.7">
